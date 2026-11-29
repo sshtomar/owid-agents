@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Overweight Prevalence Among Adults, 1980 vs 2024</h1>
+<p class="subtitle">Share of adults with BMI ≥ 25 (age-standardized). The overweight epidemic has spread to every region — American Samoa was already at 77% in 1980; Afghanistan and Bangladesh each saw rates rise more than sixfold.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: WHO Global Health Observatory — NCD_BMI_25A (age-standardized estimates)</p>
+<script>
+// Data exported from notebook — do not modify (first-recorded estimate per country/year, ISO country codes)
+const data = [{"n":"ASM","a":76.8,"b":89.6},{"n":"ARG","a":40.5,"b":73.1},{"n":"ARE","a":43.6,"b":70.7},{"n":"AUS","a":43.8,"b":70.2},{"n":"BHS","a":27.9,"b":70.0},{"n":"ALB","a":46.6,"b":66.8},{"n":"BIH","a":43.3,"b":66.5},{"n":"BLZ","a":27.3,"b":66.1},{"n":"BHR","a":36.0,"b":65.0},{"n":"BRA","a":23.5,"b":63.4},{"n":"BOL","a":24.3,"b":62.6},{"n":"BLR","a":43.6,"b":61.4},{"n":"BGR","a":40.1,"b":61.1},{"n":"AZE","a":34.4,"b":60.6},{"n":"AUT","a":43.9,"b":57.8},{"n":"BEL","a":46.2,"b":55.4},{"n":"AND","a":43.6,"b":55.2},{"n":"BMU","a":21.5,"b":54.8},{"n":"ATG","a":21.5,"b":54.7},{"n":"ARM","a":28.2,"b":53.5},{"n":"AFG","a":6.6,"b":45.5},{"n":"AGO","a":7.2,"b":23.6},{"n":"BEN","a":4.5,"b":23.6},{"n":"BDI","a":6.1,"b":22.2},{"n":"BGD","a":2.4,"b":22.2},{"n":"BFA","a":2.5,"b":18.2}];
+// Display name lookup
+const names = {"ASM":"American Samoa","BHS":"Bahamas","BLZ":"Belize","ARE":"UAE","ARG":"Argentina","BHR":"Bahrain","BOL":"Bolivia","AUS":"Australia","ATG":"Antigua & Barbuda","BMU":"Bermuda","BRA":"Brazil","AZE":"Azerbaijan","ALB":"Albania","ARM":"Armenia","BIH":"Bosnia & Herz.","BLR":"Belarus","BEL":"Belgium","BGR":"Bulgaria","AFG":"Afghanistan","AND":"Andorra","AUT":"Austria","AGO":"Angola","BEN":"Benin","BGD":"Bangladesh","BFA":"Burkina Faso","BDI":"Burundi"};
+
+const W = 700, H = 620;
+const pad = { left: 136, right: 142, top: 44, bottom: 20 };
+const plotH = H - pad.top - pad.bottom;
+
+const minV = 0, maxV = 95;
+const scale = v => pad.top + (maxV - v) / (maxV - minV) * plotH;
+
+const xLeft = pad.left;
+const xRight = W - pad.right;
+
+function mkEl(tag, attrs = {}) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+function colorFor(change) {
+  if (change > 40) return '#EA5E33';
+  if (change > 30) return '#F29A44';
+  if (change > 20) return '#F5D38A';
+  if (change > 10) return '#C49A45';
+  return '#A6C4A2';
+}
+
+const svg = mkEl('svg');
+svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+svg.setAttribute('width', '100%');
+svg.style.maxWidth = W + 'px';
+document.getElementById('chart').appendChild(svg);
+
+// Axis labels
+const colHdr = mkEl('text');
+colHdr.setAttribute('x', xLeft); colHdr.setAttribute('y', pad.top - 24);
+colHdr.setAttribute('text-anchor', 'middle');
+colHdr.setAttribute('font-family', "'JetBrains Mono', monospace");
+colHdr.setAttribute('font-size', '10'); colHdr.setAttribute('fill', '#7A786F');
+colHdr.textContent = '1980';
+svg.appendChild(colHdr);
+
+const colHdr2 = mkEl('text');
+colHdr2.setAttribute('x', xRight); colHdr2.setAttribute('y', pad.top - 24);
+colHdr2.setAttribute('text-anchor', 'middle');
+colHdr2.setAttribute('font-family', "'JetBrains Mono', monospace");
+colHdr2.setAttribute('font-size', '10'); colHdr2.setAttribute('fill', '#7A786F');
+colHdr2.textContent = '2024';
+svg.appendChild(colHdr2);
+
+// Grid lines
+[0, 20, 40, 60, 80].forEach(v => {
+  svg.appendChild(mkEl('line', {
+    x1: xLeft - 8, y1: scale(v), x2: xRight + 8, y2: scale(v),
+    stroke: '#E2E0D5', 'stroke-width': '0.5'
+  }));
+  const lbl = mkEl('text');
+  lbl.setAttribute('x', xLeft - 10); lbl.setAttribute('y', scale(v) + 3);
+  lbl.setAttribute('text-anchor', 'end');
+  lbl.setAttribute('font-family', "'JetBrains Mono', monospace");
+  lbl.setAttribute('font-size', '8'); lbl.setAttribute('fill', '#9A9890');
+  lbl.textContent = v + '%';
+  svg.appendChild(lbl);
+});
+
+// Resolve label collisions
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 40; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i - 1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i - 1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  const yMin = pad.top, yMax = H - pad.bottom;
+  for (const item of sorted) item.y = Math.max(yMin, Math.min(yMax, item.y));
+  return sorted;
+}
+
+const leftLabels = data.map(d => ({ name: d.n, val: d.a, y: scale(d.a), origY: scale(d.a) }));
+const rightLabels = data.map(d => ({ name: d.n, val: d.b, y: scale(d.b), origY: scale(d.b) }));
+const resolvedLeft = resolveCollisions(leftLabels, 11);
+const resolvedRight = resolveCollisions(rightLabels, 11);
+
+const tip = document.getElementById('tip');
+function showTip(text, e) { tip.textContent = text; tip.style.opacity = '1'; tip.style.left = (e.clientX + 12) + 'px'; tip.style.top = (e.clientY - 20) + 'px'; }
+function hideTip() { tip.style.opacity = '0'; }
+
+const allGroups = [];
+
+data.forEach((d, idx) => {
+  const change = d.b - d.a;
+  const color = colorFor(change);
+  const ya = scale(d.a);
+  const yb = scale(d.b);
+
+  const lLeft = resolvedLeft.find(r => r.name === d.n);
+  const lRight = resolvedRight.find(r => r.name === d.n);
+
+  const g = mkEl('g');
+  g.style.opacity = '1';
+  g.style.transition = 'opacity 0.15s';
+
+  // Connecting line
+  const line = mkEl('line', { x1: xLeft, y1: ya, x2: xRight, y2: yb, stroke: color, 'stroke-width': '1.4', opacity: '0.85' });
+  g.appendChild(line);
+
+  // Dots
+  g.appendChild(mkEl('circle', { cx: xLeft, cy: ya, r: '3', fill: color }));
+  g.appendChild(mkEl('circle', { cx: xRight, cy: yb, r: '3', fill: color }));
+
+  // Left label
+  if (lLeft) {
+    if (Math.abs(lLeft.y - lLeft.origY) > 1.5) {
+      g.appendChild(mkEl('line', { x1: xLeft - 4, y1: ya, x2: xLeft - 4, y2: lLeft.y, stroke: color, 'stroke-width': '0.5', opacity: '0.4' }));
+    }
+    const lt = mkEl('text');
+    lt.setAttribute('x', xLeft - 8); lt.setAttribute('y', lLeft.y + 3);
+    lt.setAttribute('text-anchor', 'end');
+    lt.setAttribute('font-family', "'JetBrains Mono', monospace");
+    lt.setAttribute('font-size', '8.5'); lt.setAttribute('fill', '#2B2A27');
+    const dname = names[d.n] || d.n;
+    lt.textContent = `${dname}  ${d.a}%`;
+    g.appendChild(lt);
+  }
+
+  // Right label
+  if (lRight) {
+    if (Math.abs(lRight.y - lRight.origY) > 1.5) {
+      g.appendChild(mkEl('line', { x1: xRight + 4, y1: yb, x2: xRight + 4, y2: lRight.y, stroke: color, 'stroke-width': '0.5', opacity: '0.4' }));
+    }
+    const rt = mkEl('text');
+    rt.setAttribute('x', xRight + 8); rt.setAttribute('y', lRight.y + 3);
+    rt.setAttribute('text-anchor', 'start');
+    rt.setAttribute('font-family', "'JetBrains Mono', monospace");
+    rt.setAttribute('font-size', '8.5'); rt.setAttribute('fill', '#2B2A27');
+    const dname2 = names[d.n] || d.n;
+    rt.textContent = `${d.b}%  ${dname2}`;
+    g.appendChild(rt);
+  }
+
+  // Invisible hit area
+  const hit = mkEl('line', { x1: xLeft - 60, y1: ya, x2: xRight + 60, y2: yb, stroke: 'transparent', 'stroke-width': '10', cursor: 'pointer' });
+  g.appendChild(hit);
+
+  hit.addEventListener('mouseenter', () => {
+    allGroups.forEach((gg, gi) => { gg.style.opacity = gi === idx ? '1' : '0.08'; });
+  });
+  hit.addEventListener('mousemove', e => {
+    const dname3 = names[d.n] || d.n;
+    showTip(`${dname3}: ${d.a}% → ${d.b}% (+${change.toFixed(1)}pp)`, e);
+  });
+  hit.addEventListener('mouseleave', () => {
+    allGroups.forEach(gg => { gg.style.opacity = '1'; });
+    hideTip();
+  });
+
+  svg.appendChild(g);
+  allGroups.push(g);
+});
+
+// Legend
+const legendData = [
+  { label: '>40pp rise', color: '#EA5E33' },
+  { label: '30-40pp', color: '#F29A44' },
+  { label: '20-30pp', color: '#F5D38A' },
+  { label: '10-20pp', color: '#C49A45' },
+  { label: '<10pp', color: '#A6C4A2' },
+];
+let lx = pad.left;
+legendData.forEach(item => {
+  const r = mkEl('rect', { x: lx, y: pad.top - 18, width: 9, height: 9, fill: item.color });
+  svg.appendChild(r);
+  const t = mkEl('text');
+  t.setAttribute('x', lx + 12); t.setAttribute('y', pad.top - 10);
+  t.setAttribute('font-size', '8'); t.setAttribute('font-family', "'Inter', sans-serif");
+  t.setAttribute('fill', '#7A786F');
+  t.textContent = item.label;
+  svg.appendChild(t);
+  lx += item.label.length * 5 + 20;
+});
+</script>
+</body></html>

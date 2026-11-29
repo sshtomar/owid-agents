@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Industry Value Added (% of GDP)</h1>
+<p class="subtitle">How industry's share of economic output has shifted across major economies since 1994. Some advanced economies have deindustrialized sharply while South Asian manufacturing has expanded.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — NV.IND.TOTL.ZS</p>
+<script>
+// Data exported from notebook — do not modify
+const data = [{"n":"China","s":[45.95,46.52,46.85,46.8,45.44,44.96,45.07,44.28,43.88,44.98,45.23,46.38,46.89,46.19,46.24,45.18,45.71,45.8,44.68,43.39,42.28,40.05,38.81,39.13,38.98,37.76,36.91,38.09,37.89,36.77],"y0":1994,"step":1},{"n":"Indonesia","s":[40.64,41.8,43.46,44.33,45.23,43.36,41.97,47.89,47.75,43.75,44.63,46.54,46.94,46.8,48.06,47.65,42.78,43.91,43.59,42.64,41.93,40.05,39.31,39.38,39.73,38.95,38.24,39.84,41.43,40.22],"y0":1994,"step":1},{"n":"Bangladesh","s":[23.47,23.58,21.68,21.86,22.66,22.38,22.28,22.58,22.84,22.47,22.78,23.3,24.1,24.5,24.73,25.3,24.96,25.05,25.31,26.31,26.31,26.83,31.07,31.25,31.98,32.85,32.91,33.32,33.92,34.59],"y0":1994,"step":1},{"n":"Korea, Rep.","s":[36.2,36.53,35.46,35.34,35.08,34.27,34.42,33.08,32.69,32.99,34.6,34.08,33.53,33.49,32.58,33.07,34.41,34.87,34.7,35.2,35.02,35.11,35.23,35.63,34.98,33.65,33.36,33.15,32.51,32.52],"y0":1994,"step":1},{"n":"Japan","s":[34.76,34.59,34.71,34.22,33.41,32.59,32.48,31.34,30.39,30.03,29.86,29.42,29.41,29.6,29.05,27.51,28.84,27.22,27.15,27.13,28.1,29.31,29.31,29.44,29.45,29.12,28.99,28.45,27.06,27.65],"y0":1994,"step":1},{"n":"Germany","s":[29.78,29.31,28.37,28.09,27.91,27.27,27.25,26.58,25.8,25.62,25.84,25.69,26.26,26.46,26.04,23.84,26.04,26.28,26.55,25.88,25.99,25.87,26.17,25.98,25.85,25.54,25.24,25.16,25.56,26.8],"y0":1994,"step":1},{"n":"India","s":[27.63,28.6,27.91,27.84,27.3,26.52,27.33,26.49,27.66,27.47,29.22,29.53,30.93,30.9,31.14,31.12,30.73,30.16,29.4,28.4,27.66,27.35,26.62,26.5,26.41,24.59,25.12,26.47,25.6,25.55],"y0":1994,"step":1},{"n":"Brazil","s":[35.42,23.38,22.34,22.59,22.12,21.75,23.01,22.64,22.5,23.08,24.31,24.17,23.54,23.13,23.09,21.88,23.27,23.1,22.13,21.22,20.47,19.36,18.35,18.19,18.75,18.75,19.51,22.12,22.82,22.14],"y0":1994,"step":1},{"n":"France","s":[22.0,22.1,21.44,21.33,21.24,21.01,21.13,20.76,20.36,19.92,19.67,19.36,19.02,18.9,18.63,18.02,17.59,17.68,17.47,17.57,17.34,17.24,16.94,16.75,16.73,16.91,16.27,16.09,15.77,18.11],"y0":1994,"step":1}];
+
+// Color by trajectory: rising, stable, declining, sharp decline
+function colorFor(name) {
+  const rising = new Set(['Bangladesh']);
+  const stableHigh = new Set(['Indonesia', 'China']);
+  const stableMid = new Set(['Korea, Rep.']);
+  const gentleDecline = new Set(['Germany', 'India', 'Japan']);
+  if (rising.has(name)) return '#EA5E33';
+  if (stableHigh.has(name)) return '#F29A44';
+  if (stableMid.has(name)) return '#C49A45';
+  if (gentleDecline.has(name)) return '#8BAD72';
+  return '#A6C4A2'; // Brazil, France — sharpest declines
+}
+
+const W = 800, H = 460;
+const margin = { top: 30, right: 130, bottom: 36, left: 50 };
+const plotW = W - margin.left - margin.right;
+const plotH = H - margin.top - margin.bottom;
+
+const yearMin = 1994, yearMax = 2023;
+const valMin = 14, valMax = 50;
+
+const xScale = y => margin.left + (y - yearMin) / (yearMax - yearMin) * plotW;
+const yScale = v => margin.top + (valMax - v) / (valMax - valMin) * plotH;
+
+function mkEl(tag, attrs = {}) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+const svg = mkEl('svg');
+svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+svg.setAttribute('width', '100%');
+svg.style.maxWidth = W + 'px';
+svg.style.cursor = 'crosshair';
+document.getElementById('chart').appendChild(svg);
+
+// Grid lines
+[20, 25, 30, 35, 40, 45].forEach(v => {
+  svg.appendChild(mkEl('line', {
+    x1: margin.left, y1: yScale(v),
+    x2: W - margin.right, y2: yScale(v),
+    stroke: '#E2E0D5', 'stroke-width': '0.5'
+  }));
+  const lbl = mkEl('text');
+  lbl.setAttribute('x', margin.left - 6);
+  lbl.setAttribute('y', yScale(v) + 3);
+  lbl.setAttribute('text-anchor', 'end');
+  lbl.setAttribute('font-family', "'JetBrains Mono', monospace");
+  lbl.setAttribute('font-size', '9');
+  lbl.setAttribute('fill', '#7A786F');
+  lbl.textContent = v + '%';
+  svg.appendChild(lbl);
+});
+
+// X-axis ticks
+[1994, 1999, 2004, 2009, 2014, 2019, 2023].forEach(y => {
+  const lbl = mkEl('text');
+  lbl.setAttribute('x', xScale(y));
+  lbl.setAttribute('y', H - margin.bottom + 14);
+  lbl.setAttribute('text-anchor', 'middle');
+  lbl.setAttribute('font-family', "'JetBrains Mono', monospace");
+  lbl.setAttribute('font-size', '9');
+  lbl.setAttribute('fill', '#7A786F');
+  lbl.textContent = y;
+  svg.appendChild(lbl);
+});
+
+// Resolve label collisions
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 30; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i - 1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i - 1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  // Clamp to plot bounds
+  const yMin = margin.top + 2, yMax = H - margin.bottom - 2;
+  for (const item of sorted) {
+    item.y = Math.max(yMin, Math.min(yMax, item.y));
+  }
+  return sorted;
+}
+
+const tip = document.getElementById('tip');
+function showTip(text, e) {
+  tip.textContent = text;
+  tip.style.opacity = '1';
+  tip.style.left = (e.clientX + 12) + 'px';
+  tip.style.top = (e.clientY - 20) + 'px';
+}
+function hideTip() { tip.style.opacity = '0'; }
+
+// Build endpoint labels for collision resolution
+const endLabels = data.map(d => {
+  const lastVal = d.s[d.s.length - 1];
+  return { name: d.n, val: lastVal, y: yScale(lastVal), origY: yScale(lastVal) };
+});
+const resolved = resolveCollisions(endLabels, 11);
+
+// Draw lines and labels
+const groups = [];
+data.forEach((d, idx) => {
+  const color = colorFor(d.n);
+  const pts = d.s.map((v, i) => v !== null ? { year: d.y0 + i * d.step, value: v } : null).filter(Boolean);
+  if (pts.length < 2) return;
+
+  const g = mkEl('g');
+  g.style.opacity = '1';
+  g.style.transition = 'opacity 0.15s';
+
+  // Build path
+  let pathD = '';
+  pts.forEach((p, i) => {
+    pathD += (i === 0 ? 'M' : 'L') + ' ' + xScale(p.year).toFixed(1) + ' ' + yScale(p.value).toFixed(1) + ' ';
+  });
+
+  const line = mkEl('path', { d: pathD, stroke: color, 'stroke-width': '1.8', fill: 'none', 'stroke-linejoin': 'round' });
+  g.appendChild(line);
+
+  // Invisible hit path
+  const hit = mkEl('path', { d: pathD, stroke: 'transparent', 'stroke-width': '12', fill: 'none', 'stroke-linejoin': 'round', cursor: 'pointer' });
+  g.appendChild(hit);
+
+  // Endpoint label
+  const linfo = resolved.find(r => r.name === d.n);
+  const labelY = linfo ? linfo.y : yScale(pts[pts.length - 1].value);
+  const lastPt = pts[pts.length - 1];
+
+  // Leader line if displaced
+  if (linfo && Math.abs(linfo.y - linfo.origY) > 2) {
+    g.appendChild(mkEl('line', {
+      x1: xScale(lastPt.year), y1: yScale(lastPt.value),
+      x2: xScale(lastPt.year) + 4, y2: labelY,
+      stroke: color, 'stroke-width': '0.6', opacity: '0.5'
+    }));
+  }
+
+  const lbl = mkEl('text');
+  lbl.setAttribute('x', xScale(lastPt.year) + 7);
+  lbl.setAttribute('y', labelY + 3);
+  lbl.setAttribute('font-size', '9');
+  lbl.setAttribute('font-weight', '500');
+  lbl.setAttribute('fill', '#2B2A27');
+  lbl.setAttribute('font-family', "'JetBrains Mono', monospace");
+  const displayName = d.n === 'Korea, Rep.' ? 'Korea' : d.n;
+  lbl.textContent = `${lastPt.value.toFixed(1)}% ${displayName}`;
+  g.appendChild(lbl);
+
+  // Hover interaction
+  hit.addEventListener('mousemove', e => {
+    const rect = svg.getBoundingClientRect();
+    const mx = (e.clientX - rect.left) * (W / rect.width);
+    const ratio = (mx - margin.left) / plotW;
+    const yearIdx = Math.round(Math.max(0, Math.min(1, ratio)) * (d.s.length - 1));
+    const year = d.y0 + yearIdx * d.step;
+    const val = d.s[yearIdx];
+    if (val !== null) {
+      groups.forEach((gg, gi) => { gg.style.opacity = gi === idx ? '1' : '0.1'; });
+      line.setAttribute('stroke-width', '3');
+      showTip(`${displayName}: ${val.toFixed(1)}% (${year})`, e);
+    }
+  });
+  hit.addEventListener('mouseout', () => {
+    groups.forEach(gg => { gg.style.opacity = '1'; });
+    line.setAttribute('stroke-width', '1.8');
+    hideTip();
+  });
+
+  svg.appendChild(g);
+  groups.push(g);
+});
+
+// Legend
+const legendItems = [
+  { label: 'Industrializing', color: '#EA5E33' },
+  { label: 'High & stable', color: '#F29A44' },
+  { label: 'Moderate', color: '#C49A45' },
+  { label: 'Gradual decline', color: '#8BAD72' },
+  { label: 'Sharp decline', color: '#A6C4A2' },
+];
+let lx = margin.left;
+legendItems.forEach(item => {
+  const r = mkEl('rect', { x: lx, y: margin.top - 20, width: 10, height: 10, fill: item.color });
+  svg.appendChild(r);
+  const t = mkEl('text');
+  t.setAttribute('x', lx + 13);
+  t.setAttribute('y', margin.top - 11);
+  t.setAttribute('font-size', '9');
+  t.setAttribute('font-family', "'Inter', sans-serif");
+  t.setAttribute('fill', '#7A786F');
+  t.textContent = item.label;
+  svg.appendChild(t);
+  lx += item.label.length * 5.5 + 20;
+});
+</script>
+</body></html>
