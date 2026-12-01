@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Phasing Out Oil-Fired Power: Electricity from Oil, 1990–2024</h1>
+<p class="subtitle">Oil was once a primary source of electricity in many countries. Japan dropped from 29% to 2%; Jordan from 88% to 4%. Only a few island nations remain dependent, with Cyprus still at 76%.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — Electricity production from oil sources (% of total) (EG.ELC.PETR.ZS)</p>
+<script>
+// Data from dataset wb--EG-ELC-PETR-ZS (1990-2024, annual)
+const data = [
+  {"n":"Cyprus","s":[100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,99.9,99.7,99.4,98.6,96.4,94.6,92.4,92.7,91.2,91.3,91.3,90.6,90.0,87.7,84.9,83.2,79.5,76.3],"y0":1990},
+  {"n":"Cuba","s":[89.6,89.6,87.7,91.1,91.8,93.8,92.2,92.8,93.2,86.8,84.4,85.2,85.6,84.4,82.4,84.2,83.4,82.8,81.7,82.7,83.7,85.2,84.9,85.3,81.6,81.5,81.7,82.5,83.7,84.2,85.5,86.5,84.6,83.3,81.3],"y0":1990},
+  {"n":"Dominican Rep.","s":[88.8,74.0,81.8,68.4,87.2,84.7,82.5,86.6,91.0,88.6,92.3,92.6,88.2,74.1,69.1,66.2,60.9,57.7,59.3,58.4,54.5,55.2,54.8,49.9,51.8,55.9,56.4,43.8,51.0,40.3,24.2,29.2,32.7,14.9,12.9],"y0":1990},
+  {"n":"Jordan","s":[87.8,88.5,89.3,88.2,84.5,86.4,87.6,87.4,89.6,89.4,88.4,88.6,90.3,79.1,49.6,45.1,29.6,17.0,15.7,8.5,28.3,72.5,81.0,74.5,92.6,50.6,11.0,13.4,6.2,4.4,4.0,4.4,3.8,3.8,3.5],"y0":1990},
+  {"n":"Japan","s":[28.7,26.2,26.7,21.8,24.4,20.5,19.0,16.0,14.3,14.1,12.5,10.0,11.9,12.5,11.3,12.1,10.0,13.3,11.7,7.9,7.8,13.5,16.4,13.4,9.9,8.6,6.9,5.6,4.2,3.3,3.1,3.8,4.2,3.0,2.4],"y0":1990},
+  {"n":"Iran","s":[37.1,37.4,33.9,31.5,29.8,32.7,31.7,28.2,19.1,20.8,20.9,21.3,18.6,14.5,16.2,15.8,19.9,19.9,19.4,20.4,19.8,27.8,27.3,32.5,21.7,14.4,11.1,8.6,9.4,14.8,14.5,14.5,15.1,14.7,14.3],"y0":1990},
+  {"n":"South Korea","s":[17.3,22.7,26.3,23.2,23.7,22.6,19.9,18.1,6.7,5.8,12.0,11.5,9.7,9.1,8.0,6.7,5.9,6.2,3.6,4.5,4.1,3.0,4.0,3.7,3.1,2.3,3.3,2.2,2.3,1.5,1.3,1.4,1.3,1.0,0.9],"y0":1990},
+  {"n":"Chile","s":[9.6,6.8,4.8,5.3,6.0,3.7,7.6,6.7,5.5,8.8,4.3,3.0,3.4,4.0,5.5,6.5,4.9,25.3,26.9,20.0,14.0,9.7,8.8,7.5,5.5,4.2,3.7,2.4,1.6,1.4,2.1,3.5,3.0,1.8,1.5],"y0":1990},
+  {"n":"China","s":[8.1,7.7,7.1,7.8,5.2,5.5,4.7,4.1,4.6,4.1,3.5,3.3,3.1,2.9,3.0,2.0,1.3,0.9,0.5,0.3,0.4,0.3,0.2,0.2,0.2,0.2,0.2,0.1,0.2,0.1,0.1,0.1,0.1,0.1,0.1],"y0":1990}
+];
+
+const COLORS = {
+  "Cyprus": "#EA5E33",
+  "Cuba": "#F29A44",
+  "Dominican Rep.": "#C49A45",
+  "Jordan": "#B07038",
+  "Japan": "#3D7A5A",
+  "Iran": "#6B8FB5",
+  "South Korea": "#5B9E78",
+  "Chile": "#8BAD72",
+  "China": "#9A7EC4"
+};
+
+const W = 820, H = 480;
+const margin = { top: 36, right: 155, bottom: 36, left: 58 };
+
+const valMin = 0, valMax = 105;
+const yearMin = 1990, yearMax = 2024;
+
+const xScale = y => margin.left + (y - yearMin) / (yearMax - yearMin) * (W - margin.left - margin.right);
+const yScale = v => margin.top + (valMax - v) / (valMax - valMin) * (H - margin.top - margin.bottom);
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+svg.style.cursor = "crosshair";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs = {}) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 30; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i - 1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i - 1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  const top = margin.top + 4, bot = H - margin.bottom - 4;
+  for (const item of sorted) item.y = Math.max(top, Math.min(bot, item.y));
+  return sorted;
+}
+
+// Grid lines
+[0, 20, 40, 60, 80, 100].forEach(v => {
+  svg.appendChild(mkEl("line", {
+    x1: margin.left, y1: yScale(v), x2: W - margin.right, y2: yScale(v),
+    stroke: "#E2E0D5", "stroke-width": "0.5"
+  }));
+  const t = mkEl("text", { x: margin.left - 6, y: yScale(v) + 3.5, "text-anchor": "end",
+    "font-family": "'JetBrains Mono', monospace", "font-size": "9", fill: "#7A786F" });
+  t.textContent = v + "%";
+  svg.appendChild(t);
+});
+
+// X axis ticks
+[1990, 1995, 2000, 2005, 2010, 2015, 2020, 2024].forEach(y => {
+  svg.appendChild(mkEl("line", {
+    x1: xScale(y), y1: H - margin.bottom, x2: xScale(y), y2: H - margin.bottom + 4,
+    stroke: "#C2C0B5", "stroke-width": "0.5"
+  }));
+  const t = mkEl("text", { x: xScale(y), y: H - margin.bottom + 14, "text-anchor": "middle",
+    "font-family": "'JetBrains Mono', monospace", "font-size": "9", fill: "#7A786F" });
+  t.textContent = y;
+  svg.appendChild(t);
+});
+
+const tip = document.getElementById("tip");
+const groups = [];
+
+data.forEach(series => {
+  const g = mkEl("g");
+  const color = COLORS[series.n] || "#999";
+  const pts = series.s.map((v, i) => ({ year: series.y0 + i, value: v }));
+
+  const pathD = pts.map((p, i) =>
+    `${i === 0 ? "M" : "L"} ${xScale(p.year).toFixed(1)} ${yScale(p.value).toFixed(1)}`
+  ).join(" ");
+
+  const line = mkEl("path", { d: pathD, stroke: color, "stroke-width": "1.5", fill: "none", "stroke-linejoin": "round", opacity: "1" });
+  const hitPath = mkEl("path", { d: pathD, stroke: "transparent", "stroke-width": "12", fill: "none" });
+
+  g.appendChild(line);
+  g.appendChild(hitPath);
+  svg.appendChild(g);
+
+  hitPath.addEventListener("mousemove", e => {
+    const rect = svg.getBoundingClientRect();
+    const svgX = (e.clientX - rect.left) * (W / rect.width);
+    const ratio = (svgX - margin.left) / (W - margin.left - margin.right);
+    const idx = Math.max(0, Math.min(pts.length - 1, Math.round(ratio * (pts.length - 1))));
+    const p = pts[idx];
+    tip.textContent = `${series.n} (${p.year}): ${p.value.toFixed(1)}%`;
+    tip.style.opacity = "1";
+    tip.style.left = (e.clientX + 12) + "px";
+    tip.style.top = (e.clientY - 20) + "px";
+    groups.forEach(gg => gg.line.setAttribute("opacity", "0.1"));
+    line.setAttribute("opacity", "1");
+    line.setAttribute("stroke-width", "2.5");
+  });
+  hitPath.addEventListener("mouseleave", () => {
+    tip.style.opacity = "0";
+    groups.forEach(gg => { gg.line.setAttribute("opacity", "1"); gg.line.setAttribute("stroke-width", "1.5"); });
+  });
+
+  groups.push({ line });
+});
+
+// Endpoint labels
+const labelItems = data.map(series => {
+  const lastVal = series.s[series.s.length - 1];
+  return { n: series.n, val: lastVal, y: yScale(lastVal), color: COLORS[series.n] || "#999" };
+});
+
+const resolved = resolveCollisions(labelItems, 13);
+resolved.forEach(item => {
+  const xAnchor = xScale(2024) + 6;
+  const t = mkEl("text", {
+    x: xAnchor, y: item.y + 3.5,
+    "font-size": "9.5", fill: item.color, "font-family": "'Inter', sans-serif", "font-weight": "500"
+  });
+  t.textContent = `${item.val.toFixed(0)}%  ${item.n}`;
+  svg.appendChild(t);
+
+  const origY = yScale(item.val);
+  if (Math.abs(item.y - origY) > 2) {
+    svg.appendChild(mkEl("line", {
+      x1: xScale(2024) + 2, y1: origY, x2: xScale(2024) + 4, y2: item.y,
+      stroke: item.color, "stroke-width": "0.5", opacity: "0.4"
+    }));
+  }
+});
+</script>
+</body></html>
