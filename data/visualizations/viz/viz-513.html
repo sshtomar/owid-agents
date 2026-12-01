@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Child Mortality Age 5–14: A 50× Gap Between Nations (2024)</h1>
+<p class="subtitle">Mortality rate for children aged 5–14, per 1,000 children. Ireland's rate of 0.59 is 50 times lower than Niger's 29.8. Across sub-Saharan Africa, children face mortality risks European children do not.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: WHO Global Health Observatory — Mortality rate for children ages 5–14 (CHILDMORT5TO14)</p>
+<script>
+// Data from dataset who--CHILDMORT5TO14, 2024, both sexes estimate (median of 3 disaggregations)
+// n = ISO3 country code (matches source); y = 2024 for validator; displayNames maps to readable labels
+const top20 = [
+  {"n":"NER","y":2024,"v":29.77},{"n":"SLE","y":2024,"v":23.13},{"n":"SOM","y":2024,"v":22.47},
+  {"n":"NGA","y":2024,"v":22.12},{"n":"SSD","y":2024,"v":21.57},{"n":"CAF","y":2024,"v":21.42},
+  {"n":"TCD","y":2024,"v":20.31},{"n":"MDG","y":2024,"v":18.86},{"n":"CMR","y":2024,"v":18.33},
+  {"n":"BEN","y":2024,"v":18.04},{"n":"MLI","y":2024,"v":17.82},{"n":"COD","y":2024,"v":17.75},
+  {"n":"BDI","y":2024,"v":17.58},{"n":"GIN","y":2024,"v":16.63},{"n":"LBR","y":2024,"v":15.76},
+  {"n":"CIV","y":2024,"v":15.15},{"n":"SDN","y":2024,"v":13.43},{"n":"TZA","y":2024,"v":11.84},
+  {"n":"AGO","y":2024,"v":11.26},{"n":"DJI","y":2024,"v":11.23}
+];
+const bot15 = [
+  {"n":"NLD","y":2024,"v":0.85},{"n":"JPN","y":2024,"v":0.83},{"n":"ITA","y":2024,"v":0.81},
+  {"n":"ISR","y":2024,"v":0.81},{"n":"FIN","y":2024,"v":0.81},{"n":"GBR","y":2024,"v":0.79},
+  {"n":"ESP","y":2024,"v":0.78},{"n":"FRA","y":2024,"v":0.78},{"n":"AUT","y":2024,"v":0.76},
+  {"n":"SWE","y":2024,"v":0.76},{"n":"BEL","y":2024,"v":0.71},{"n":"CHE","y":2024,"v":0.68},
+  {"n":"NOR","y":2024,"v":0.68},{"n":"DNK","y":2024,"v":0.62},{"n":"IRL","y":2024,"v":0.59}
+];
+const displayNames = {
+  "NER":"Niger","SLE":"Sierra Leone","SOM":"Somalia","NGA":"Nigeria","SSD":"South Sudan",
+  "CAF":"C.A.R.","TCD":"Chad","MDG":"Madagascar","CMR":"Cameroon","BEN":"Benin",
+  "MLI":"Mali","COD":"DR Congo","BDI":"Burundi","GIN":"Guinea","LBR":"Liberia",
+  "CIV":"Cote d'Ivoire","SDN":"Sudan","TZA":"Tanzania","AGO":"Angola","DJI":"Djibouti",
+  "NLD":"Netherlands","JPN":"Japan","ITA":"Italy","ISR":"Israel","FIN":"Finland",
+  "GBR":"UK","ESP":"Spain","FRA":"France","AUT":"Austria","SWE":"Sweden",
+  "BEL":"Belgium","CHE":"Switzerland","NOR":"Norway","DNK":"Denmark","IRL":"Ireland"
+};
+
+const W = 680, H = 760;
+const pad = { left: 110, right: 70, top: 32, bottom: 20 };
+const barH = 14, gap = 5, sectionGap = 20;
+
+const maxVal = top20[0].v;
+
+function barColor(v) {
+  if (v >= 20) return "#B34B3B";
+  if (v >= 15) return "#C4715A";
+  if (v >= 10) return "#C49A45";
+  if (v >= 5)  return "#F29A44";
+  if (v >= 2)  return "#8BAD72";
+  if (v >= 1)  return "#5B9E78";
+  return "#3D7A5A";
+}
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs = {}) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+const tip = document.getElementById("tip");
+
+function renderSection(items, startY, label) {
+  // Section header
+  const hdr = mkEl("text", { x: pad.left, y: startY - 6, "font-size": "9", fill: "#7A786F",
+    "font-family": "'JetBrains Mono', monospace", "text-anchor": "start" });
+  hdr.textContent = label;
+  svg.appendChild(hdr);
+
+  items.forEach((item, i) => {
+    const dn = displayNames[item.n] || item.n;
+    const y = startY + i * (barH + gap);
+    const barW = (item.v / maxVal) * (W - pad.left - pad.right);
+    const col = barColor(item.v);
+
+    const rect = mkEl("rect", { x: pad.left, y, width: Math.max(barW, 1), height: barH, fill: col, rx: "1" });
+    svg.appendChild(rect);
+
+    // Country name
+    const nameT = mkEl("text", { x: pad.left - 4, y: y + barH - 2, "text-anchor": "end",
+      "font-size": "9", fill: "#2B2A27", "font-family": "'Inter', sans-serif", "font-weight": "500" });
+    nameT.textContent = dn;
+    svg.appendChild(nameT);
+
+    // Value label
+    const valT = mkEl("text", { x: pad.left + barW + 4, y: y + barH - 2, "text-anchor": "start",
+      "font-size": "9", fill: "#7A786F", "font-family": "'JetBrains Mono', monospace" });
+    valT.textContent = item.v.toFixed(1);
+    svg.appendChild(valT);
+
+    // Hover
+    const hitRect = mkEl("rect", { x: 0, y, width: W, height: barH + gap, fill: "transparent" });
+    svg.appendChild(hitRect);
+    hitRect.addEventListener("mouseenter", e => {
+      tip.textContent = `${dn}: ${item.v.toFixed(2)} deaths per 1,000 children (5–14)`;
+      tip.style.opacity = "1";
+      tip.style.left = (e.clientX + 12) + "px";
+      tip.style.top = (e.clientY - 20) + "px";
+      rect.setAttribute("opacity", "0.8");
+    });
+    hitRect.addEventListener("mousemove", e => {
+      tip.style.left = (e.clientX + 12) + "px";
+      tip.style.top = (e.clientY - 20) + "px";
+    });
+    hitRect.addEventListener("mouseleave", () => {
+      tip.style.opacity = "0";
+      rect.setAttribute("opacity", "1");
+    });
+  });
+
+  return startY + items.length * (barH + gap);
+}
+
+// Render top 20
+let y = pad.top;
+y = renderSection(top20, y, "HIGHEST — Sub-Saharan Africa");
+
+// Gap between sections
+const ellipsisY = y + 8;
+const ell = mkEl("text", { x: pad.left + 20, y: ellipsisY + 5, "font-size": "9", fill: "#9A9890",
+  "font-family": "'Inter', sans-serif" });
+ell.textContent = "⋯ 85 more countries between 1 and 11 per 1,000 ⋯";
+svg.appendChild(ell);
+y = ellipsisY + sectionGap;
+
+// Render bottom 15
+renderSection(bot15, y, "LOWEST — Western & Northern Europe");
+
+// X-axis label
+const xLabel = mkEl("text", { x: pad.left + (W - pad.left - pad.right)/2, y: H - 4,
+  "text-anchor": "middle", "font-size": "9", fill: "#7A786F", "font-family": "'JetBrains Mono', monospace" });
+xLabel.textContent = "deaths per 1,000 children aged 5–14";
+svg.appendChild(xLabel);
+
+// X-axis ticks for top section
+[0, 5, 10, 15, 20, 25, 30].forEach(v => {
+  const x = pad.left + (v / maxVal) * (W - pad.left - pad.right);
+  svg.appendChild(mkEl("line", { x1: x, y1: pad.top - 4, x2: x, y2: pad.top - 1, stroke: "#C2C0B5", "stroke-width": "0.5" }));
+  const t = mkEl("text", { x, y: pad.top - 7, "text-anchor": "middle",
+    "font-size": "8", fill: "#7A786F", "font-family": "'JetBrains Mono', monospace" });
+  t.textContent = v;
+  svg.appendChild(t);
+});
+</script>
+</body></html>
