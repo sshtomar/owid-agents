@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 760px; }
+  .cell { padding: 10px; border-bottom: 1px solid #E2E0D5; border-right: 1px solid #E2E0D5; cursor: crosshair; }
+  .cell-name { font-size: 9px; font-weight: 500; color: #2B2A27; margin-bottom: 4px; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Measles Vaccination Coverage (% of Children 12–23 Months), 1990–2023</h1>
+<p class="subtitle">Bangladesh reached 96% coverage, while Congo DR and Afghanistan remain below 60%. Brazil and Ghana saw dips after reaching near-universal coverage, raising re-emergence risks.</p>
+<div class="grid" id="grid"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — Immunization, measles (SH.IMM.MEAS)</p>
+<script>
+// Data from catalog: wb--SH-IMM-MEAS — 1990-2023
+const data = [
+  {"n":"Bangladesh","s":[65,68,69,74,78,79,69,72,71,71,74,77,75,76,81,88,83,89,92,93,88,93,88,91,94,97,97,97,97,97,97,97,96,96],"e":65,"l":96,"y0":1990},
+  {"n":"China","s":[98,92,87,81,75,80,84,83,83,84,84,85,85,85,86,86,93,94,97,99,99,99,99,99,99,99,99,99,99,99,99,99,99,95],"e":98,"l":95,"y0":1990},
+  {"n":"India","s":[56,43,51,59,67,72,66,55,53,56,56,57,56,60,64,68,69,70,72,78,82,84,83,83,85,87,88,90,93,95,89,89,95,93],"e":56,"l":93,"y0":1990},
+  {"n":"Ghana","s":[61,63,64,66,68,70,71,73,78,81,90,78,78,80,83,83,85,95,86,93,93,91,89,89,92,89,89,95,92,92,88,94,95,90],"e":61,"l":90,"y0":1990},
+  {"n":"Kenya","s":[78,81,84,84,84,83,81,79,78,76,78,77,78,72,73,69,77,80,90,88,86,87,93,94,95,96,93,84,92,92,89,90,89,91],"e":78,"l":91,"y0":1990},
+  {"n":"Germany","s":[75,75,75,89,90,92,91,91,92,92,92,94,94,95,96,96,96,97,97,97,97,97,97,97,97,97,97,97,97,97,97,98,96,96],"e":75,"l":96,"y0":1990},
+  {"n":"France","s":[71,74,76,78,80,83,84,83,82,83,84,85,86,87,88,87,89,90,89,89,89,89,91,90,91,91,90,90,91,92,94,94,95,95],"e":71,"l":95,"y0":1990},
+  {"n":"Brazil","s":[78,85,91,85,77,87,80,99,95,99,99,99,96,97,97,98,99,99,99,99,99,99,99,98,97,96,95,87,92,91,79,73,81,87],"e":78,"l":87,"y0":1990},
+  {"n":"Indonesia","s":[58,61,65,68,66,63,79,77,77,77,76,76,72,74,76,77,79,76,76,74,78,80,82,87,86,87,88,90,89,88,76,72,92,82],"e":58,"l":82,"y0":1990},
+  {"n":"Ethiopia","s":[38,17,12,22,54,38,54,51,39,27,28,29,32,33,35,40,44,49,54,59,64,68,62,55,54,56,57,59,54,56,57,60,62,68],"e":38,"l":68,"y0":1990},
+  {"n":"Afghanistan","s":[20,19,22,25,40,41,42,38,31,31,27,37,35,39,48,50,53,55,59,60,62,64,59,57,60,62,64,64,66,57,57,51,56,55],"e":20,"l":55,"y0":1990},
+  {"n":"Congo, Dem. Rep.","s":[38,17,25,33,39,27,21,20,20,15,26,34,41,48,57,61,63,64,64,65,66,66,69,68,69,65,63,65,64,65,62,55,56,52],"e":38,"l":52,"y0":1990}
+];
+
+// Sort by final value descending
+data.sort((a, b) => b.l - a.l);
+
+const SPARK_H = 36;
+const grid = document.getElementById("grid");
+const tip = document.getElementById("tip");
+
+data.forEach(d => {
+  const cell = document.createElement("div");
+  cell.className = "cell";
+
+  const nameDiv = document.createElement("div");
+  nameDiv.className = "cell-name";
+  nameDiv.textContent = d.n;
+  cell.appendChild(nameDiv);
+
+  const canvas = document.createElement("canvas");
+  const dpr = window.devicePixelRatio || 1;
+  canvas.height = SPARK_H * dpr;
+  canvas.style.width = "100%";
+  canvas.style.height = SPARK_H + "px";
+  canvas.style.display = "block";
+  cell.appendChild(canvas);
+
+  const labels = document.createElement("div");
+  labels.style.cssText = "display:flex;justify-content:space-between;margin-top:2px;";
+  const lbl0 = document.createElement("span");
+  lbl0.style.cssText = "font-family:'JetBrains Mono',monospace;font-size:8px;color:#7A786F;";
+  lbl0.textContent = d.e + "%";
+  const lblL = document.createElement("span");
+  lblL.style.cssText = "font-family:'JetBrains Mono',monospace;font-size:8px;color:#7A786F;";
+  lblL.textContent = d.l + "%";
+  labels.appendChild(lbl0);
+  labels.appendChild(lblL);
+  cell.appendChild(labels);
+
+  grid.appendChild(cell);
+
+  function drawSpark(highlightIdx) {
+    const cw = canvas.getBoundingClientRect().width || 160;
+    if (canvas.width !== Math.round(cw * dpr)) canvas.width = Math.round(cw * dpr);
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, cw, SPARK_H);
+
+    const series = d.s;
+    const minV = 0, maxV = 105;
+
+    function norm(v) {
+      return SPARK_H - ((v - minV) / (maxV - minV)) * (SPARK_H - 4) - 2;
+    }
+
+    // 95% WHO target dashed line
+    const targetY = norm(95);
+    ctx.strokeStyle = "rgba(43,42,39,0.15)";
+    ctx.lineWidth = 0.6;
+    ctx.setLineDash([2, 2]);
+    ctx.beginPath();
+    ctx.moveTo(0, targetY);
+    ctx.lineTo(cw, targetY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Fill area
+    ctx.beginPath();
+    let started = false;
+    series.forEach((v, i) => {
+      const x = (i / (series.length - 1)) * cw;
+      const y = norm(v);
+      if (!started) { ctx.moveTo(x, SPARK_H); ctx.lineTo(x, y); started = true; }
+      else ctx.lineTo(x, y);
+    });
+    ctx.lineTo(cw, SPARK_H);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(91, 158, 120, 0.12)";
+    ctx.fill();
+
+    // Line
+    ctx.strokeStyle = "#5B9E78";
+    ctx.lineWidth = 1.3;
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    started = false;
+    series.forEach((v, i) => {
+      const x = (i / (series.length - 1)) * cw;
+      const y = norm(v);
+      if (!started) { ctx.moveTo(x, y); started = true; }
+      else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+
+    // Highlight dot
+    if (highlightIdx !== undefined) {
+      const hx = (highlightIdx / (series.length - 1)) * cw;
+      const hy = norm(series[highlightIdx]);
+      ctx.beginPath();
+      ctx.arc(hx, hy, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = "#5B9E78";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(43,42,39,0.2)";
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.moveTo(hx, 0);
+      ctx.lineTo(hx, SPARK_H);
+      ctx.stroke();
+    }
+  }
+
+  cell.addEventListener("mousemove", e => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const idx = Math.min(Math.max(Math.round((mx / rect.width) * (d.s.length - 1)), 0), d.s.length - 1);
+    drawSpark(idx);
+    const year = d.y0 + idx;
+    tip.textContent = `${d.n}  ${year}: ${d.s[idx]}%`;
+    tip.style.opacity = "1";
+    tip.style.left = (e.clientX + 14) + "px";
+    tip.style.top = (e.clientY - 24) + "px";
+  });
+  cell.addEventListener("mouseleave", () => { drawSpark(); tip.style.opacity = "0"; });
+
+  setTimeout(() => drawSpark(), 50);
+});
+</script>
+</body></html>
