@@ -1,23 +1,21 @@
 {
   "meta": {
     "id": "wb--SH-IMM-MEAS",
-    "title": "Measles Immunization (% of Children Ages 12-23 Months)",
+    "title": "Measles Immunization Coverage (% of children 12-23 months)",
     "description": "Immunization, measles (% of children ages 12-23 months) from world-bank",
     "source": {
       "provider": "world-bank",
       "indicatorId": "SH.IMM.MEAS",
       "indicatorName": "Immunization, measles (% of children ages 12-23 months)",
       "sourceUrl": "https://data.worldbank.org/indicator/SH.IMM.MEAS",
-      "lastFetched": "2026-09-23T01:14:52.485Z"
+      "lastFetched": "2026-12-02T00:31:56.415Z"
     },
     "topics": [
       "immunization",
       "vaccination",
-      "health",
       "child health",
-      "disease",
-      "children",
-      "development"
+      "health",
+      "measles"
     ],
     "countries": [
       "ZH",
@@ -31,6 +29,7 @@
       "T4",
       "XC",
       "EU",
+      "F2",
       "XE",
       "XD",
       "XF",
@@ -163,7 +162,7 @@
       "start": "1980",
       "end": "2024"
     },
-    "dataPointCount": 5888,
+    "dataPointCount": 5933,
     "dataFilePath": "datasets/wb--SH-IMM-MEAS.json"
   },
   "data": [
@@ -232,6 +231,12 @@
       "countryName": "European Union",
       "year": 1980,
       "value": 27.6936408131407
+    },
+    {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 1980,
+      "value": 8.59054840378826
     },
     {
       "country": "XE",
@@ -724,6 +729,12 @@
       "countryName": "European Union",
       "year": 1981,
       "value": 35.2691102733918
+    },
+    {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 1981,
+      "value": 11.8557898259527
     },
     {
       "country": "XE",
@@ -1252,6 +1263,12 @@
       "countryName": "European Union",
       "year": 1982,
       "value": 37.3625423716929
+    },
+    {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 1982,
+      "value": 15.0882789020296
     },
     {
       "country": "XE",
@@ -1834,6 +1851,12 @@
       "countryName": "European Union",
       "year": 1983,
       "value": 47.41390296051
+    },
+    {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 1983,
+      "value": 13.5238160250168
     },
     {
       "country": "XE",
@@ -2476,6 +2499,12 @@
       "countryName": "European Union",
       "year": 1984,
       "value": 55.0216979540857
+    },
+    {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 1984,
+      "value": 17.4336745819343
     },
     {
       "country": "XE",
@@ -3154,6 +3183,12 @@
       "countryName": "European Union",
       "year": 1985,
       "value": 59.8225469337101
+    },
+    {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 1985,
+      "value": 27.8315395762658
     },
     {
       "country": "XE",
@@ -3876,6 +3911,12 @@
       "value": 63.7105092227666
     },
     {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 1986,
+      "value": 31.3966012791913
+    },
+    {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 1986,
@@ -4594,6 +4635,12 @@
       "countryName": "European Union",
       "year": 1987,
       "value": 67.9650332051877
+    },
+    {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 1987,
+      "value": 35.1646941058237
     },
     {
       "country": "XE",
@@ -5328,6 +5375,12 @@
       "value": 68.7446214748288
     },
     {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 1988,
+      "value": 46.0074356400199
+    },
+    {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 1988,
@@ -6058,6 +6111,12 @@
       "countryName": "European Union",
       "year": 1989,
       "value": 71.8940217837092
+    },
+    {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 1989,
+      "value": 52.5427077763475
     },
     {
       "country": "XE",
@@ -6796,6 +6855,12 @@
       "countryName": "European Union",
       "year": 1990,
       "value": 79.3024568082539
+    },
+    {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 1990,
+      "value": 56.3092776027011
     },
     {
       "country": "XE",
@@ -7540,6 +7605,12 @@
       "countryName": "European Union",
       "year": 1991,
       "value": 79.1214422226561
+    },
+    {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 1991,
+      "value": 50.5394063340006
     },
     {
       "country": "XE",
@@ -8302,6 +8373,12 @@
       "countryName": "European Union",
       "year": 1992,
       "value": 79.9177981680727
+    },
+    {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 1992,
+      "value": 48.671304358586
     },
     {
       "country": "XE",
@@ -9106,6 +9183,12 @@
       "countryName": "European Union",
       "year": 1993,
       "value": 81.8811148056454
+    },
+    {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 1993,
+      "value": 49.8351388900698
     },
     {
       "country": "XE",
@@ -9930,6 +10013,12 @@
       "value": 83.8854663565104
     },
     {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 1994,
+      "value": 54.8415883126996
+    },
+    {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 1994,
@@ -10750,6 +10839,12 @@
       "countryName": "European Union",
       "year": 1995,
       "value": 85.0966495920372
+    },
+    {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 1995,
+      "value": 53.3638381714832
     },
     {
       "country": "XE",
@@ -11574,6 +11669,12 @@
       "value": 86.7148615138925
     },
     {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 1996,
+      "value": 53.2112284482499
+    },
+    {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 1996,
@@ -12394,6 +12495,12 @@
       "countryName": "European Union",
       "year": 1997,
       "value": 86.9870163176486
+    },
+    {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 1997,
+      "value": 52.1598947438323
     },
     {
       "country": "XE",
@@ -13224,6 +13331,12 @@
       "value": 86.6714623040397
     },
     {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 1998,
+      "value": 50.6824489125675
+    },
+    {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 1998,
@@ -14050,6 +14163,12 @@
       "countryName": "European Union",
       "year": 1999,
       "value": 88.4456086107579
+    },
+    {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 1999,
+      "value": 48.3474895191807
     },
     {
       "country": "XE",
@@ -14880,6 +14999,12 @@
       "value": 89.1245240174356
     },
     {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 2000,
+      "value": 48.8208598270057
+    },
+    {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2000,
@@ -15706,6 +15831,12 @@
       "countryName": "European Union",
       "year": 2001,
       "value": 90.2889621830221
+    },
+    {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 2001,
+      "value": 49.4133291606345
     },
     {
       "country": "XE",
@@ -16536,6 +16667,12 @@
       "value": 91.2642815100957
     },
     {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 2002,
+      "value": 50.4057406801681
+    },
+    {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2002,
@@ -17362,6 +17499,12 @@
       "countryName": "European Union",
       "year": 2003,
       "value": 92.2455089669484
+    },
+    {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 2003,
+      "value": 53.356784547845
     },
     {
       "country": "XE",
@@ -18192,6 +18335,12 @@
       "value": 92.6988981671203
     },
     {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 2004,
+      "value": 56.463865770958
+    },
+    {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2004,
@@ -19018,6 +19167,12 @@
       "countryName": "European Union",
       "year": 2005,
       "value": 92.8431959243272
+    },
+    {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 2005,
+      "value": 58.9512264086655
     },
     {
       "country": "XE",
@@ -19848,6 +20003,12 @@
       "value": 93.6670149965167
     },
     {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 2006,
+      "value": 60.4700655454827
+    },
+    {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2006,
@@ -20674,6 +20835,12 @@
       "countryName": "European Union",
       "year": 2007,
       "value": 94.2237702946361
+    },
+    {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 2007,
+      "value": 61.4451381389227
     },
     {
       "country": "XE",
@@ -21504,6 +21671,12 @@
       "value": 94.2331424964
     },
     {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 2008,
+      "value": 66.2577338586321
+    },
+    {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2008,
@@ -22330,6 +22503,12 @@
       "countryName": "European Union",
       "year": 2009,
       "value": 94.156086346478
+    },
+    {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 2009,
+      "value": 70.2722238330036
     },
     {
       "country": "XE",
@@ -23160,6 +23339,12 @@
       "value": 94.0624948034311
     },
     {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 2010,
+      "value": 69.2925512326829
+    },
+    {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2010,
@@ -23986,6 +24171,12 @@
       "countryName": "European Union",
       "year": 2011,
       "value": 94.1415698266007
+    },
+    {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 2011,
+      "value": 68.9459778231761
     },
     {
       "country": "XE",
@@ -24816,6 +25007,12 @@
       "value": 94.6175194172192
     },
     {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 2012,
+      "value": 64.6687664266985
+    },
+    {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2012,
@@ -25642,6 +25839,12 @@
       "countryName": "European Union",
       "year": 2013,
       "value": 94.2752758212057
+    },
+    {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 2013,
+      "value": 63.6673448329973
     },
     {
       "country": "XE",
@@ -26472,6 +26675,12 @@
       "value": 93.9470191131682
     },
     {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 2014,
+      "value": 63.5049095125159
+    },
+    {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2014,
@@ -27298,6 +27507,12 @@
       "countryName": "European Union",
       "year": 2015,
       "value": 93.4801346437433
+    },
+    {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 2015,
+      "value": 63.4371091768448
     },
     {
       "country": "XE",
@@ -28128,6 +28343,12 @@
       "value": 93.576786477989
     },
     {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 2016,
+      "value": 65.1976365387557
+    },
+    {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2016,
@@ -28954,6 +29175,12 @@
       "countryName": "European Union",
       "year": 2017,
       "value": 94.1606923745244
+    },
+    {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 2017,
+      "value": 67.7175904008278
     },
     {
       "country": "XE",
@@ -29784,6 +30011,12 @@
       "value": 94.4541273454936
     },
     {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 2018,
+      "value": 67.4276960989664
+    },
+    {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2018,
@@ -30610,6 +30843,12 @@
       "countryName": "European Union",
       "year": 2019,
       "value": 94.7320085095223
+    },
+    {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 2019,
+      "value": 67.7498377195636
     },
     {
       "country": "XE",
@@ -31440,6 +31679,12 @@
       "value": 94.3286460270367
     },
     {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 2020,
+      "value": 67.3051810605027
+    },
+    {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2020,
@@ -32266,6 +32511,12 @@
       "countryName": "European Union",
       "year": 2021,
       "value": 94.5311417502503
+    },
+    {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 2021,
+      "value": 63.2042630672624
     },
     {
       "country": "XE",
@@ -33096,6 +33347,12 @@
       "value": 93.9722024091492
     },
     {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 2022,
+      "value": 63.4845902282275
+    },
+    {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2022,
@@ -33924,6 +34181,12 @@
       "value": 93.3855934031486
     },
     {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 2023,
+      "value": 63.4604617567602
+    },
+    {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2023,
@@ -34750,6 +35013,12 @@
       "countryName": "European Union",
       "year": 2024,
       "value": 93.6356121610432
+    },
+    {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 2024,
+      "value": 64.6270636672725
     },
     {
       "country": "XE",

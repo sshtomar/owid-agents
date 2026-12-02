@@ -16352,13 +16352,14 @@
         "indicatorId": "GB.XPD.RSDV.GD.ZS",
         "indicatorName": "Research and development expenditure (% of GDP)",
         "sourceUrl": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS",
-        "lastFetched": "2026-03-20T13:34:57.897Z"
+        "lastFetched": "2026-12-02T00:31:51.203Z"
       },
       "topics": [
         "science",
-        "technology",
         "innovation",
-        "research"
+        "research",
+        "development",
+        "technology"
       ],
       "countries": [
         "B8",
@@ -16433,7 +16434,6 @@
         "GL",
         "IR",
         "JM",
-        "XN",
         "S4",
         "BN",
         "KH",
@@ -16445,6 +16445,7 @@
         "FO",
         "GU",
         "CD",
+        "XN",
         "ZQ",
         "XQ",
         "T3",
@@ -16452,7 +16453,6 @@
         "ET",
         "GT",
         "ZI",
-        "F1",
         "XH",
         "ZG",
         "ZF",
@@ -16472,13 +16472,16 @@
         "AO",
         "TD",
         "CI",
-        "CG"
+        "F2",
+        "AD",
+        "CG",
+        "BT"
       ],
       "dateRange": {
         "start": "1996",
-        "end": "2023"
+        "end": "2024"
       },
-      "dataPointCount": 1829,
+      "dataPointCount": 1916,
       "dataFilePath": "datasets/wb--GB-XPD-RSDV-GD-ZS.json"
     },
     {
@@ -19747,14 +19750,14 @@
         "indicatorId": "IT.CEL.SETS.P2",
         "indicatorName": "Mobile cellular subscriptions (per 100 people)",
         "sourceUrl": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2",
-        "lastFetched": "2026-03-20T18:17:02.731Z"
+        "lastFetched": "2026-12-02T00:31:55.590Z"
       },
       "topics": [
-        "technology",
-        "connectivity",
         "mobile",
-        "infrastructure",
-        "telecommunications"
+        "telecommunications",
+        "connectivity",
+        "technology",
+        "internet"
       ],
       "countries": [
         "ZH",
@@ -19771,7 +19774,7 @@
         "7E",
         "T7",
         "EU",
-        "F1",
+        "F2",
         "XE",
         "XD",
         "XF",
@@ -19913,7 +19916,7 @@
         "start": "1960",
         "end": "2024"
       },
-      "dataPointCount": 7619,
+      "dataPointCount": 7700,
       "dataFilePath": "datasets/wb--IT-CEL-SETS-P2.json"
     },
     {
@@ -28993,12 +28996,12 @@
         "indicatorId": "SH.STA.MMRT",
         "indicatorName": "Maternal mortality ratio (modeled estimate, per 100,000 live births)",
         "sourceUrl": "https://data.worldbank.org/indicator/SH.STA.MMRT",
-        "lastFetched": "2026-06-13T02:38:05.989Z"
+        "lastFetched": "2026-12-02T00:31:52.524Z"
       },
       "topics": [
         "maternal health",
-        "health",
         "mortality",
+        "health",
         "women",
         "development",
         "sdg"
@@ -29018,7 +29021,7 @@
         "7E",
         "T7",
         "EU",
-        "F1",
+        "F2",
         "XE",
         "XD",
         "XF",
@@ -29327,14 +29330,13 @@
         "indicatorId": "SH.XPD.CHEX.GD.ZS",
         "indicatorName": "Current health expenditure (% of GDP)",
         "sourceUrl": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS",
-        "lastFetched": "2026-06-13T02:38:15.733Z"
+        "lastFetched": "2026-12-02T00:31:51.846Z"
       },
       "topics": [
         "health",
+        "healthcare",
         "spending",
         "economics",
-        "healthcare",
-        "government",
         "development"
       ],
       "countries": [
@@ -29352,7 +29354,7 @@
         "7E",
         "T7",
         "EU",
-        "F1",
+        "F2",
         "XE",
         "XD",
         "XF",
@@ -34073,23 +34075,21 @@
     },
     {
       "id": "wb--SH-IMM-MEAS",
-      "title": "Measles Immunization (% of Children Ages 12-23 Months)",
+      "title": "Measles Immunization Coverage (% of children 12-23 months)",
       "description": "Immunization, measles (% of children ages 12-23 months) from world-bank",
       "source": {
         "provider": "world-bank",
         "indicatorId": "SH.IMM.MEAS",
         "indicatorName": "Immunization, measles (% of children ages 12-23 months)",
         "sourceUrl": "https://data.worldbank.org/indicator/SH.IMM.MEAS",
-        "lastFetched": "2026-09-23T01:14:52.485Z"
+        "lastFetched": "2026-12-02T00:31:56.415Z"
       },
       "topics": [
         "immunization",
         "vaccination",
-        "health",
         "child health",
-        "disease",
-        "children",
-        "development"
+        "health",
+        "measles"
       ],
       "countries": [
         "ZH",
@@ -34103,6 +34103,7 @@
         "T4",
         "XC",
         "EU",
+        "F2",
         "XE",
         "XD",
         "XF",
@@ -34235,7 +34236,7 @@
         "start": "1980",
         "end": "2024"
       },
-      "dataPointCount": 5888,
+      "dataPointCount": 5933,
       "dataFilePath": "datasets/wb--SH-IMM-MEAS.json"
     },
     {
@@ -53292,5 +53293,5 @@
       "dataFilePath": "datasets/wb--SH-XPD-PVTD-CH-ZS.json"
     }
   ],
-  "lastUpdated": "2026-10-11T00:38:17.754Z"
+  "lastUpdated": "2026-12-02T00:31:56.429Z"
 }

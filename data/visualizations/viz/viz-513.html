@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 760px; }
+  .cell { padding: 10px; border-bottom: 1px solid #E2E0D5; border-right: 1px solid #E2E0D5; cursor: crosshair; position: relative; }
+  .cell-name { font-size: 9px; font-weight: 500; color: #2B2A27; margin-bottom: 4px; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>The Mobile Revolution: Subscriptions per 100 People, 1995–2023</h1>
+<p class="subtitle">From near-zero to saturation in under three decades. Japan and South Korea exceed 160 subscriptions per 100 people (many hold multiple SIMs). Ethiopia is still catching up.</p>
+<div class="grid" id="grid"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — Mobile cellular subscriptions (IT.CEL.SETS.P2)</p>
+<script>
+// Data from catalog: wb--IT-CEL-SETS-P2 — 1995-2023 (29 years)
+const data = [
+  {"n":"Japan","s":[9.3,21.4,30.4,37.5,44.9,52.6,58.8,63.6,67.9,71.6,75.4,78.0,83.8,86.1,90.7,96.2,103.6,110.3,115.8,123.8,126.2,131.2,136.0,141.7,147.2,154.4,159.5,168.6,178.4],"e":9.3,"l":178.4,"y0":1995},
+  {"n":"Korea","s":[3.6,7.0,15.0,30.3,50.4,57.3,61.7,68.4,70.7,76.7,80.1,83.7,92.1,94.3,98.8,104.1,106.9,108.1,109.2,113.4,115.6,119.5,123.6,128.5,133.1,136.0,140.5,148.7,162.1],"e":3.6,"l":162.1,"y0":1995},
+  {"n":"Iran","s":[0.0,0.1,0.4,0.6,0.8,1.4,3.1,3.4,5.0,7.2,11.8,21.0,39.9,56.9,68.7,69.8,71.5,73.3,81.1,84.5,89.8,96.1,102.4,103.0,135.6,145.5,153.6,162.7,166.3],"e":0.0,"l":166.3,"y0":1995},
+  {"n":"Germany","s":[4.6,6.8,10.2,17.1,28.7,58.9,68.5,72.0,78.9,86.9,96.6,104.8,118.4,130.1,129.7,109.4,112.4,114.2,123.4,122.3,117.4,125.0,132.0,128.9,128.3,128.4,127.1,124.2,124.7],"e":4.6,"l":124.7,"y0":1995},
+  {"n":"Indonesia","s":[0.1,0.3,0.4,0.5,1.1,1.7,3.0,5.3,8.2,13.3,20.3,27.3,39.4,58.5,67.3,85.8,100.1,111.6,122.4,125.8,129.5,145.7,162.8,118.3,125.2,129.4,132.2,122.9,125.2],"e":0.1,"l":125.2,"y0":1995},
+  {"n":"France","s":[2.3,4.3,10.1,19.3,36.7,48.8,61.8,64.0,68.7,72.8,78.0,83.3,88.7,92.3,91.8,91.1,93.9,97.2,98.3,101.1,102.7,103.8,105.7,107.5,109.6,110.4,114.0,116.0,116.7],"e":2.3,"l":116.7,"y0":1995},
+  {"n":"China","s":[0.3,0.6,1.1,1.9,3.4,6.7,11.3,16.0,20.9,25.7,30.0,35.0,41.3,48.1,55.7,63.6,72.5,81.2,89.1,92.7,92.5,97.2,104.1,116.2,122.7,120.5,121.5,124.2,128.2],"e":0.3,"l":128.2,"y0":1995},
+  {"n":"Kenya","s":[0.0,0.0,0.0,0.0,0.1,0.4,1.9,3.6,4.7,7.3,12.9,19.9,29.8,41.6,47.9,60.0,65.7,70.0,70.8,73.0,80.1,81.0,87.0,98.6,106.5,117.6,122.3,121.2,120.6],"e":0.0,"l":120.6,"y0":1995},
+  {"n":"Bangladesh","s":[0.0,0.0,0.0,0.1,0.1,0.2,0.4,0.8,1.0,1.9,6.2,13.1,23.2,29.9,34.0,44.6,54.9,62.7,74.5,80.3,82.4,84.6,93.1,98.9,100.4,106.0,110.0,109.9,111.3],"e":0.0,"l":111.3,"y0":1995},
+  {"n":"Brazil","s":[0.8,1.5,2.7,4.3,8.7,13.3,16.3,19.5,25.7,35.9,46.7,53.5,64.2,79.1,88.2,101.7,120.0,126.1,136.6,140.3,127.8,120.1,108.1,101.6,97.4,98.6,104.8,101.2,101.0],"e":0.8,"l":101.0,"y0":1995},
+  {"n":"India","s":[0.0,0.0,0.1,0.1,0.2,0.3,0.6,1.2,3.0,4.6,7.8,14.2,19.6,28.7,42.8,60.5,70.9,67.6,68.4,71.9,75.4,83.9,86.0,85.6,82.9,82.3,81.6,80.2,80.6],"e":0.0,"l":80.6,"y0":1995},
+  {"n":"Ghana","s":[0.0,0.1,0.1,0.2,0.4,0.7,1.2,1.9,3.7,7.8,12.8,22.6,32.2,47.7,60.8,68.4,81.1,95.8,102.3,108.3,122.0,130.5,122.5,133.6,130.7,126.9,124.4,120.8,98.8],"e":0.0,"l":98.8,"y0":1995},
+  {"n":"Ethiopia","s":[0,0,0,0,0.0,0.0,0.0,0.1,0.1,0.2,0.5,1.1,1.5,2.3,4.6,7.6,15.2,21.4,26.1,30.2,40.7,48.0,36.1,0,36.2,37.4,52.8,57.0,59.9],"e":0,"l":59.9,"y0":1995}
+];
+
+// Sort by final value descending
+data.sort((a, b) => b.l - a.l);
+
+const CELL_W = 170, CELL_H = 68;
+const SPARK_H = 36;
+const grid = document.getElementById("grid");
+const tip = document.getElementById("tip");
+
+data.forEach(d => {
+  const cell = document.createElement("div");
+  cell.className = "cell";
+
+  const nameDiv = document.createElement("div");
+  nameDiv.className = "cell-name";
+  nameDiv.textContent = d.n;
+  cell.appendChild(nameDiv);
+
+  const canvas = document.createElement("canvas");
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = CELL_W * dpr;
+  canvas.height = SPARK_H * dpr;
+  canvas.style.width = "100%";
+  canvas.style.height = SPARK_H + "px";
+  canvas.style.display = "block";
+  cell.appendChild(canvas);
+
+  // Start and end value labels
+  const labels = document.createElement("div");
+  labels.style.cssText = "display:flex;justify-content:space-between;margin-top:2px;";
+  const lbl0 = document.createElement("span");
+  lbl0.style.cssText = "font-family:'JetBrains Mono',monospace;font-size:8px;color:#7A786F;";
+  lbl0.textContent = d.e.toFixed(0);
+  const lblL = document.createElement("span");
+  lblL.style.cssText = "font-family:'JetBrains Mono',monospace;font-size:8px;color:#7A786F;";
+  lblL.textContent = d.l.toFixed(0);
+  labels.appendChild(lbl0);
+  labels.appendChild(lblL);
+  cell.appendChild(labels);
+
+  grid.appendChild(cell);
+
+  const ctx = canvas.getContext("2d");
+  ctx.scale(dpr, dpr);
+
+  const series = d.s;
+  const cw = canvas.style.width === "100%" ? cell.getBoundingClientRect().width || CELL_W : CELL_W;
+  const ch = SPARK_H;
+  const minV = 0;
+  const maxV = Math.max(...series.filter(v => v != null)) * 1.08;
+
+  function norm(v) {
+    return ch - ((v - minV) / (maxV - minV)) * (ch - 4) - 2;
+  }
+
+  function drawSpark(highlightIdx) {
+    ctx.clearRect(0, 0, cw * dpr, ch * dpr);
+    ctx.save();
+    ctx.scale(dpr, dpr);
+
+    // Fill under curve
+    ctx.beginPath();
+    let started = false;
+    series.forEach((v, i) => {
+      if (v == null) return;
+      const x = (i / (series.length - 1)) * cw;
+      const y = norm(v);
+      if (!started) { ctx.moveTo(x, ch); ctx.lineTo(x, y); started = true; }
+      else ctx.lineTo(x, y);
+    });
+    ctx.lineTo(cw, ch);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(234, 94, 51, 0.1)";
+    ctx.fill();
+
+    // Line
+    ctx.strokeStyle = "#EA5E33";
+    ctx.lineWidth = 1.3;
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    started = false;
+    series.forEach((v, i) => {
+      if (v == null) return;
+      const x = (i / (series.length - 1)) * cw;
+      const y = norm(v);
+      if (!started) { ctx.moveTo(x, y); started = true; }
+      else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+
+    // Highlight dot
+    if (highlightIdx !== undefined && series[highlightIdx] != null) {
+      const hx = (highlightIdx / (series.length - 1)) * cw;
+      const hy = norm(series[highlightIdx]);
+      ctx.beginPath();
+      ctx.arc(hx, hy, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = "#EA5E33";
+      ctx.fill();
+      // Vertical crosshair
+      ctx.strokeStyle = "rgba(43,42,39,0.2)";
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.moveTo(hx, 0);
+      ctx.lineTo(hx, ch);
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  drawSpark();
+
+  cell.addEventListener("mousemove", e => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const idx = Math.min(Math.max(Math.round((mx / rect.width) * (series.length - 1)), 0), series.length - 1);
+    drawSpark(idx);
+    const year = d.y0 + idx;
+    const val = series[idx];
+    if (val != null) {
+      tip.textContent = `${d.n}  ${year}: ${val.toFixed(1)} per 100`;
+      tip.style.opacity = "1";
+      tip.style.left = (e.clientX + 14) + "px";
+      tip.style.top = (e.clientY - 24) + "px";
+    }
+  });
+  cell.addEventListener("mouseleave", () => {
+    drawSpark();
+    tip.style.opacity = "0";
+  });
+});
+
+// Redraw after layout settles (cells may resize)
+setTimeout(() => {
+  document.querySelectorAll('.cell canvas').forEach((canvas, i) => {
+    const d = data[i];
+    const cw = canvas.getBoundingClientRect().width;
+    if (cw > 0) {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = cw * dpr;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+      const series = d.s;
+      const ch = SPARK_H;
+      const maxV = Math.max(...series.filter(v => v != null)) * 1.08;
+      function norm(v) { return ch - ((v - 0) / (maxV - 0)) * (ch - 4) - 2; }
+      ctx.beginPath();
+      let started = false;
+      series.forEach((v, j) => {
+        if (v == null) return;
+        const x = (j / (series.length - 1)) * cw;
+        const y = norm(v);
+        if (!started) { ctx.moveTo(x, ch); ctx.lineTo(x, y); started = true; }
+        else ctx.lineTo(x, y);
+      });
+      ctx.lineTo(cw, ch);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(234, 94, 51, 0.1)";
+      ctx.fill();
+      ctx.strokeStyle = "#EA5E33";
+      ctx.lineWidth = 1.3;
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      started = false;
+      series.forEach((v, j) => {
+        if (v == null) return;
+        const x = (j / (series.length - 1)) * cw;
+        const y = norm(v);
+        if (!started) { ctx.moveTo(x, y); started = true; }
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    }
+  });
+}, 100);
+</script>
+</body></html>
