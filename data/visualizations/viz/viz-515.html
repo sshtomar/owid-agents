@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Primary School Access: 2000 vs 2019</h1>
+<p class="subtitle">Adjusted net enrollment rate for primary education (% of school-age children), countries starting below 85% in 2000. Burundi added 52 percentage points; Ethiopia 45 — among the fastest expansions in education history.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — Adjusted Net Primary Enrollment Rate (SE.PRM.TENR)</p>
+<script>
+const data = [{"n":"Djibouti","y":2000,"a":27.0,"b":67.0},{"n":"Burkina Faso","y":2000,"a":36.7,"b":79.3},{"n":"Ethiopia","y":2000,"a":40.3,"b":85.2},{"n":"Burundi","y":2000,"a":41.4,"b":93.4},{"n":"Guinea","y":2000,"a":45.8,"b":78.1},{"n":"Chad","y":2000,"a":51.4,"b":73.5},{"n":"Eritrea","y":2000,"a":53.3,"b":51.8},{"n":"Cote d'Ivoire","y":2000,"a":56.5,"b":93.7},{"n":"Bhutan","y":2000,"a":57.6,"b":90.1},{"n":"Gambia, The","y":2000,"a":64.5,"b":81.8},{"n":"Comoros","y":2000,"a":67.5,"b":81.7},{"n":"Ghana","y":2000,"a":67.9,"b":86.7},{"n":"Guatemala","y":2000,"a":83.5,"b":89.2},{"n":"Benin","y":2003,"a":84.6,"b":97.2}];
+
+const W = 700, H = 500;
+const pad = { left: 128, right: 100, top: 48, bottom: 24 };
+const minV = 20, maxV = 100;
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs, text) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+const scale = v => pad.top + (maxV - v) / (maxV - minV) * (H - pad.top - pad.bottom);
+const xL = pad.left, xR = W - pad.right;
+
+function colorFor(gain) {
+  if (gain > 45) return "#EA5E33";
+  if (gain > 30) return "#F29A44";
+  if (gain > 15) return "#C49A45";
+  if (gain >= 0) return "#A6C4A2";
+  return "#B34B3B";
+}
+
+// Grid
+[20, 30, 40, 50, 60, 70, 80, 90, 100].forEach(v => {
+  svg.appendChild(mkEl("line", { x1: xL, y1: scale(v), x2: xR, y2: scale(v), stroke: "#E2E0D5", "stroke-width": "0.5" }));
+  svg.appendChild(mkEl("text", { x: xL - 6, y: scale(v) + 3.5, "font-size": "9", fill: "#7A786F", "text-anchor": "end", "font-family": "JetBrains Mono, monospace" }, v + "%"));
+});
+
+// Axes
+svg.appendChild(mkEl("line", { x1: xL, y1: pad.top - 10, x2: xL, y2: H - pad.bottom, stroke: "#C2C0B5", "stroke-width": "1" }));
+svg.appendChild(mkEl("line", { x1: xR, y1: pad.top - 10, x2: xR, y2: H - pad.bottom, stroke: "#C2C0B5", "stroke-width": "1" }));
+
+// Year headers
+svg.appendChild(mkEl("text", { x: xL, y: pad.top - 18, "font-size": "10", fill: "#7A786F", "text-anchor": "middle", "font-family": "JetBrains Mono, monospace" }, "2000"));
+svg.appendChild(mkEl("text", { x: xR, y: pad.top - 18, "font-size": "10", fill: "#7A786F", "text-anchor": "middle", "font-family": "JetBrains Mono, monospace" }, "~2019"));
+
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 30; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i - 1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i - 1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  const topBound = pad.top + 4, botBound = H - pad.bottom - 4;
+  for (const item of sorted) item.y = Math.max(topBound, Math.min(botBound, item.y));
+  return sorted;
+}
+
+const leftLabels = data.map(d => ({ d, y: scale(d.a) }));
+const rightLabels = data.map(d => ({ d, y: scale(d.b) }));
+resolveCollisions(leftLabels, 13);
+resolveCollisions(rightLabels, 13);
+const leftMap = {}, rightMap = {};
+leftLabels.forEach(item => { leftMap[item.d.n] = item.y; });
+rightLabels.forEach(item => { rightMap[item.d.n] = item.y; });
+
+const tip = document.getElementById("tip");
+function showTip(text, e) { tip.textContent = text; tip.style.opacity = "1"; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY - 20) + "px"; }
+function hideTip() { tip.style.opacity = "0"; }
+
+const groups = [];
+data.forEach(d => {
+  const gain = d.b - d.a;
+  const color = colorFor(gain);
+  const ya = scale(d.a), yb = scale(d.b);
+  const lyA = leftMap[d.n], lyB = rightMap[d.n];
+  const g = mkEl("g", {});
+
+  // Leader lines if label moved
+  if (Math.abs(lyA - ya) > 2)
+    g.appendChild(mkEl("line", { x1: xL - 4, y1: ya, x2: xL - 20, y2: lyA, stroke: color, "stroke-width": "0.5", opacity: "0.4" }));
+  if (Math.abs(lyB - yb) > 2)
+    g.appendChild(mkEl("line", { x1: xR + 4, y1: yb, x2: xR + 20, y2: lyB, stroke: color, "stroke-width": "0.5", opacity: "0.4" }));
+
+  // Slope line
+  g.appendChild(mkEl("line", { x1: xL, y1: ya, x2: xR, y2: yb, stroke: color, "stroke-width": "1.5", "stroke-linecap": "round" }));
+
+  // Dots
+  g.appendChild(mkEl("circle", { cx: xL, cy: ya, r: "3", fill: color }));
+  g.appendChild(mkEl("circle", { cx: xR, cy: yb, r: "3", fill: color }));
+
+  // Left label
+  g.appendChild(mkEl("text", { x: xL - 24, y: lyA + 3.5, "font-size": "9.5", fill: "#2B2A27", "text-anchor": "end" }, d.n));
+
+  // Right value label
+  g.appendChild(mkEl("text", { x: xR + 8, y: lyB + 3.5, "font-size": "9", fill: "#7A786F", "font-family": "JetBrains Mono, monospace" }, d.b + "%"));
+
+  // Hit area
+  const hit = mkEl("line", { x1: xL, y1: ya, x2: xR, y2: yb, stroke: "transparent", "stroke-width": "12" });
+  hit.addEventListener("mousemove", e => {
+    groups.forEach(gg => gg.style.opacity = "0.12");
+    g.style.opacity = "1";
+    showTip(`${d.n}: ${d.a}% → ${d.b}% (${gain >= 0 ? "+" : ""}${gain.toFixed(1)}pp)`, e);
+  });
+  hit.addEventListener("mouseleave", () => { groups.forEach(gg => gg.style.opacity = "1"); hideTip(); });
+  g.appendChild(hit);
+  groups.push(g);
+  svg.appendChild(g);
+});
+
+// Legend
+const legendX = xL + 10, legendY = pad.top - 2;
+const bands = [
+  { label: "> 45pp gain", color: "#EA5E33" }, { label: "30–45pp", color: "#F29A44" },
+  { label: "15–30pp", color: "#C49A45" }, { label: "< 15pp / fell", color: "#A6C4A2" }
+];
+bands.forEach((b, i) => {
+  svg.appendChild(mkEl("rect", { x: legendX + i * 84, y: legendY, width: 10, height: 10, fill: b.color, rx: "1" }));
+  svg.appendChild(mkEl("text", { x: legendX + i * 84 + 14, y: legendY + 8.5, "font-size": "8.5", fill: "#7A786F" }, b.label));
+});
+</script>
+</body></html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Women Surviving to 65: Six Decades of Gains</h1>
+<p class="subtitle">Female survival to age 65 (% of cohort), 1960–2022. South Korea's climb from 67% to 95% in 50 years stands out; China recovered from famine lows; Ethiopia's acceleration began only after 2000.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — Survival to Age 65, Female (SP.DYN.TO65.FE.ZS)</p>
+<script>
+const data = [{"n":"Japan","pts":[{"y":1960,"v":75.2},{"y":1962,"v":77.1},{"y":1964,"v":79.5},{"y":1966,"v":80.9},{"y":1968,"v":81.9},{"y":1970,"v":82.7},{"y":1972,"v":84.4},{"y":1974,"v":85.5},{"y":1976,"v":86.8},{"y":1978,"v":87.9},{"y":1980,"v":88.5},{"y":1982,"v":89.3},{"y":1984,"v":89.9},{"y":1986,"v":90.5},{"y":1988,"v":90.9},{"y":1990,"v":91.3},{"y":1992,"v":91.4},{"y":1994,"v":91.9},{"y":1996,"v":92.1},{"y":1998,"v":92.2},{"y":2000,"v":92.6},{"y":2002,"v":92.9},{"y":2004,"v":93.0},{"y":2006,"v":93.3},{"y":2008,"v":93.4},{"y":2010,"v":93.6},{"y":2012,"v":93.8},{"y":2014,"v":94.0},{"y":2016,"v":94.3},{"y":2018,"v":94.5},{"y":2020,"v":94.6},{"y":2022,"v":94.4}],"c":"#EA5E33"},{"n":"Korea, Rep.","pts":[{"y":1970,"v":67.4},{"y":1972,"v":69.3},{"y":1974,"v":71.1},{"y":1976,"v":72.6},{"y":1978,"v":73.4},{"y":1980,"v":72.8},{"y":1982,"v":76.8},{"y":1984,"v":78.1},{"y":1986,"v":79.9},{"y":1988,"v":81.6},{"y":1990,"v":82.6},{"y":1992,"v":84.3},{"y":1994,"v":85.5},{"y":1996,"v":87.0},{"y":1998,"v":88.3},{"y":2000,"v":89.6},{"y":2002,"v":90.5},{"y":2004,"v":91.2},{"y":2006,"v":92.1},{"y":2008,"v":93.0},{"y":2010,"v":93.5},{"y":2012,"v":94.0},{"y":2014,"v":95.0},{"y":2016,"v":95.5},{"y":2018,"v":95.9},{"y":2020,"v":95.0},{"y":2022,"v":94.6}],"c":"#F29A44"},{"n":"Germany","pts":[{"y":1960,"v":79.1},{"y":1962,"v":80.1},{"y":1964,"v":80.8},{"y":1966,"v":81.1},{"y":1968,"v":81.2},{"y":1970,"v":81.3},{"y":1972,"v":82.1},{"y":1974,"v":82.8},{"y":1976,"v":83.3},{"y":1978,"v":84.0},{"y":1980,"v":84.7},{"y":1982,"v":85.3},{"y":1984,"v":86.0},{"y":1986,"v":86.6},{"y":1988,"v":87.2},{"y":1990,"v":87.3},{"y":1992,"v":88.0},{"y":1994,"v":88.4},{"y":1996,"v":88.9},{"y":1998,"v":89.6},{"y":2000,"v":90.0},{"y":2002,"v":90.3},{"y":2004,"v":90.8},{"y":2006,"v":91.0},{"y":2008,"v":91.1},{"y":2010,"v":91.3},{"y":2012,"v":91.6},{"y":2014,"v":91.8},{"y":2016,"v":91.7},{"y":2018,"v":91.8},{"y":2020,"v":92.1},{"y":2022,"v":92.0}],"c":"#8BAD72"},{"n":"Brazil","pts":[{"y":1960,"v":52.8},{"y":1962,"v":54.0},{"y":1964,"v":55.3},{"y":1966,"v":56.5},{"y":1968,"v":57.7},{"y":1970,"v":58.9},{"y":1972,"v":60.1},{"y":1974,"v":61.2},{"y":1976,"v":62.6},{"y":1978,"v":63.9},{"y":1980,"v":65.3},{"y":1982,"v":66.7},{"y":1984,"v":68.1},{"y":1986,"v":69.5},{"y":1988,"v":70.9},{"y":1990,"v":72.7},{"y":1992,"v":74.3},{"y":1994,"v":75.5},{"y":1996,"v":76.6},{"y":1998,"v":77.7},{"y":2000,"v":78.9},{"y":2002,"v":80.2},{"y":2004,"v":81.3},{"y":2006,"v":82.4},{"y":2008,"v":83.4},{"y":2010,"v":84.1},{"y":2012,"v":84.7},{"y":2014,"v":85.3},{"y":2016,"v":85.6},{"y":2018,"v":86.4},{"y":2020,"v":85.0},{"y":2022,"v":85.0}],"c":"#5B9E78"},{"n":"China","pts":[{"y":1960,"v":23.5},{"y":1962,"v":47.3},{"y":1964,"v":49.4},{"y":1966,"v":51.4},{"y":1968,"v":53.8},{"y":1970,"v":56.3},{"y":1972,"v":59.1},{"y":1974,"v":62.4},{"y":1976,"v":63.8},{"y":1978,"v":67.2},{"y":1980,"v":69.2},{"y":1982,"v":71.0},{"y":1984,"v":72.6},{"y":1986,"v":74.1},{"y":1988,"v":75.5},{"y":1990,"v":76.3},{"y":1992,"v":77.8},{"y":1994,"v":79.2},{"y":1996,"v":80.8},{"y":1998,"v":81.9},{"y":2000,"v":82.9},{"y":2002,"v":84.0},{"y":2004,"v":85.0},{"y":2006,"v":86.0},{"y":2008,"v":86.4},{"y":2010,"v":87.5},{"y":2012,"v":88.3},{"y":2014,"v":89.0},{"y":2016,"v":89.5},{"y":2018,"v":90.0},{"y":2020,"v":90.4},{"y":2022,"v":90.6}],"c":"#C49A45"},{"n":"India","pts":[{"y":1960,"v":37.6},{"y":1962,"v":38.3},{"y":1964,"v":39.2},{"y":1966,"v":38.1},{"y":1968,"v":40.7},{"y":1970,"v":41.6},{"y":1972,"v":42.4},{"y":1974,"v":43.9},{"y":1976,"v":45.5},{"y":1978,"v":47.5},{"y":1980,"v":49.6},{"y":1982,"v":51.8},{"y":1984,"v":53.8},{"y":1986,"v":55.7},{"y":1988,"v":57.3},{"y":1990,"v":58.7},{"y":1992,"v":59.9},{"y":1994,"v":61.1},{"y":1996,"v":62.2},{"y":1998,"v":63.6},{"y":2000,"v":65.2},{"y":2002,"v":67.0},{"y":2004,"v":68.7},{"y":2006,"v":70.4},{"y":2008,"v":71.9},{"y":2010,"v":73.1},{"y":2012,"v":74.0},{"y":2014,"v":74.7},{"y":2016,"v":75.4},{"y":2018,"v":76.1},{"y":2020,"v":75.8},{"y":2022,"v":78.1}],"c":"#A6C4A2"},{"n":"Ethiopia","pts":[{"y":1960,"v":36.7},{"y":1962,"v":37.5},{"y":1964,"v":38.4},{"y":1966,"v":35.5},{"y":1968,"v":39.5},{"y":1970,"v":39.4},{"y":1972,"v":37.7},{"y":1974,"v":34.9},{"y":1976,"v":38.5},{"y":1978,"v":38.7},{"y":1980,"v":40.5},{"y":1982,"v":41.3},{"y":1984,"v":30.5},{"y":1986,"v":31.6},{"y":1988,"v":40.5},{"y":1990,"v":39.3},{"y":1992,"v":40.8},{"y":1994,"v":41.5},{"y":1996,"v":42.2},{"y":1998,"v":43.7},{"y":2000,"v":44.7},{"y":2002,"v":46.5},{"y":2004,"v":49.5},{"y":2006,"v":52.6},{"y":2008,"v":57.4},{"y":2010,"v":61.1},{"y":2012,"v":64.1},{"y":2014,"v":67.0},{"y":2016,"v":69.5},{"y":2018,"v":71.6},{"y":2020,"v":73.2},{"y":2022,"v":74.9}],"c":"#B34B3B"},{"n":"Indonesia","pts":[{"y":1960,"v":43.1},{"y":1962,"v":44.7},{"y":1964,"v":46.8},{"y":1966,"v":45.3},{"y":1968,"v":51.1},{"y":1970,"v":53.3},{"y":1972,"v":55.1},{"y":1974,"v":56.7},{"y":1976,"v":58.2},{"y":1978,"v":59.7},{"y":1980,"v":61.1},{"y":1982,"v":62.5},{"y":1984,"v":64.4},{"y":1986,"v":65.6},{"y":1988,"v":66.3},{"y":1990,"v":67.4},{"y":1992,"v":68.7},{"y":1994,"v":69.8},{"y":1996,"v":70.0},{"y":1998,"v":70.7},{"y":2000,"v":70.9},{"y":2002,"v":72.0},{"y":2006,"v":72.7},{"y":2008,"v":73.3},{"y":2010,"v":73.6},{"y":2012,"v":74.5},{"y":2014,"v":75.3},{"y":2016,"v":76.0},{"y":2018,"v":76.7},{"y":2020,"v":74.6},{"y":2022,"v":78.0}],"c":"#7A786F"}];
+
+const W = 820, H = 460;
+const margin = { top: 30, right: 130, bottom: 36, left: 52 };
+const yearMin = 1960, yearMax = 2022;
+const valMin = 15, valMax = 100;
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs, text) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+const xScale = y => margin.left + (y - yearMin) / (yearMax - yearMin) * (W - margin.left - margin.right);
+const yScale = v => margin.top + (valMax - v) / (valMax - valMin) * (H - margin.top - margin.bottom);
+
+// Grid
+[20, 30, 40, 50, 60, 70, 80, 90].forEach(v => {
+  svg.appendChild(mkEl("line", { x1: margin.left, y1: yScale(v), x2: W - margin.right, y2: yScale(v), stroke: "#E2E0D5", "stroke-width": "0.5" }));
+  svg.appendChild(mkEl("text", { x: margin.left - 6, y: yScale(v) + 3.5, "font-size": "9", fill: "#7A786F", "text-anchor": "end", "font-family": "JetBrains Mono, monospace" }, v + "%"));
+});
+
+// X axis ticks
+[1960, 1970, 1980, 1990, 2000, 2010, 2020].forEach(y => {
+  svg.appendChild(mkEl("text", { x: xScale(y), y: H - margin.bottom + 14, "font-size": "9", fill: "#7A786F", "text-anchor": "middle", "font-family": "JetBrains Mono, monospace" }, y));
+});
+
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 30; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i - 1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i - 1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  const topBound = margin.top + 4, botBound = H - margin.bottom - 4;
+  for (const item of sorted) item.y = Math.max(topBound, Math.min(botBound, item.y));
+  return sorted;
+}
+
+const tip = document.getElementById("tip");
+function showTip(text, e) { tip.textContent = text; tip.style.opacity = "1"; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY - 20) + "px"; }
+function hideTip() { tip.style.opacity = "0"; }
+
+const endLabels = data.map(d => {
+  const last = d.pts[d.pts.length - 1];
+  return { d, y: yScale(last.v) };
+});
+resolveCollisions(endLabels, 12);
+const labelYMap = {};
+endLabels.forEach(item => { labelYMap[item.d.n] = item.y; });
+
+const groups = [];
+data.forEach(d => {
+  const g = mkEl("g", {});
+  const pts = d.pts;
+  const pathD = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${xScale(p.y)} ${yScale(p.v)}`).join(" ");
+
+  const line = mkEl("path", { d: pathD, stroke: d.c, "stroke-width": "1.8", fill: "none", "stroke-linejoin": "round" });
+  g.appendChild(line);
+
+  const last = pts[pts.length - 1];
+  const labelY = labelYMap[d.n];
+  const lineEnd = yScale(last.v);
+  const lineX = xScale(last.y);
+
+  if (Math.abs(labelY - lineEnd) > 2) {
+    g.appendChild(mkEl("line", { x1: lineX + 4, y1: lineEnd, x2: lineX + 16, y2: labelY, stroke: d.c, "stroke-width": "0.5", opacity: "0.5" }));
+  }
+
+  const displayName = d.n === "Korea, Rep." ? "South Korea" : d.n;
+  const lbl = mkEl("text", { x: lineX + 20, y: labelY + 3.5, "font-size": "9.5", fill: "#2B2A27" }, displayName);
+  g.appendChild(lbl);
+
+  const hit = mkEl("path", { d: pathD, stroke: "transparent", "stroke-width": "12", fill: "none" });
+  hit.addEventListener("mousemove", e => {
+    const rect = svg.getBoundingClientRect();
+    const mx = (e.clientX - rect.left) * (W / rect.width);
+    const year = Math.round(yearMin + (mx - margin.left) / (W - margin.left - margin.right) * (yearMax - yearMin));
+    const nearest = pts.reduce((best, p) => Math.abs(p.y - year) < Math.abs(best.y - year) ? p : best, pts[0]);
+    groups.forEach(gg => gg.style.opacity = "0.1");
+    g.style.opacity = "1";
+    showTip(`${displayName} · ${nearest.y}: ${nearest.v}% survived to 65`, e);
+  });
+  hit.addEventListener("mouseleave", () => { groups.forEach(gg => gg.style.opacity = "1"); hideTip(); });
+  g.appendChild(hit);
+  groups.push(g);
+  svg.appendChild(g);
+});
+</script>
+</body></html>

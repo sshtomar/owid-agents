@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Living in the Flood Zone: Coastal Exposure by Country</h1>
+<p class="subtitle">Share of national population living in areas below 5 metres elevation — the zone most vulnerable to sea-level rise and storm surges. Small island states and low-lying deltas top the list.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — Population Below 5m Elevation (EN.POP.EL5M.ZS), 2015</p>
+<script>
+const data = [{"n":"Guyana","v":78.5},{"n":"Greenland","v":59.9},{"n":"Gibraltar","v":56.4},{"n":"Belize","v":33.9},{"n":"Kiribati","v":33.5},{"n":"Bahrain","v":33.0},{"n":"Brunei Darussalam","v":20.9},{"n":"Fiji","v":18.3},{"n":"Cayman Islands","v":17.6},{"n":"Eritrea","v":15.5},{"n":"French Polynesia","v":14.6},{"n":"Bahamas","v":12.9},{"n":"Dominica","v":12.9},{"n":"British Virgin Is.","v":12.7},{"n":"Denmark","v":12.6},{"n":"Japan","v":12.4},{"n":"Antigua and Barbuda","v":12.2},{"n":"Iceland","v":11.3},{"n":"Djibouti","v":11.1},{"n":"Gabon","v":9.5}];
+
+const W = 700, H = 520;
+const margin = { top: 20, right: 60, bottom: 20, left: 150 };
+const barH = 18, barGap = 6;
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs, text) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+const maxV = 85;
+const chartW = W - margin.left - margin.right;
+const xScale = v => margin.left + v / maxV * chartW;
+
+function colorFor(v) {
+  if (v > 55) return "#EA5E33";
+  if (v > 30) return "#F29A44";
+  if (v > 15) return "#C49A45";
+  return "#A6C4A2";
+}
+
+// Grid lines at meaningful values
+[10, 20, 30, 40, 50, 60, 70, 80].forEach(v => {
+  svg.appendChild(mkEl("line", { x1: xScale(v), y1: margin.top - 8, x2: xScale(v), y2: H - margin.bottom, stroke: "#E2E0D5", "stroke-width": "0.5" }));
+  svg.appendChild(mkEl("text", { x: xScale(v), y: margin.top - 12, "font-size": "9", fill: "#7A786F", "text-anchor": "middle", "font-family": "JetBrains Mono, monospace" }, v + "%"));
+});
+
+const tip = document.getElementById("tip");
+function showTip(text, e) { tip.textContent = text; tip.style.opacity = "1"; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY - 20) + "px"; }
+function hideTip() { tip.style.opacity = "0"; }
+
+const groups = [];
+data.forEach((d, i) => {
+  const y = margin.top + i * (barH + barGap);
+  const g = mkEl("g", { cursor: "pointer" });
+
+  const bar = mkEl("rect", { x: margin.left, y, width: chartW * d.v / maxV, height: barH, fill: colorFor(d.v), rx: "2" });
+  g.appendChild(bar);
+
+  // Country name label
+  const label = mkEl("text", { x: margin.left - 6, y: y + barH / 2 + 3.5, "font-size": "9.5", fill: "#2B2A27", "text-anchor": "end" }, d.n);
+  g.appendChild(label);
+
+  // Value label
+  const valLabel = mkEl("text", { x: xScale(d.v) + 6, y: y + barH / 2 + 3.5, "font-size": "9", fill: "#7A786F", "font-family": "JetBrains Mono, monospace" }, d.v + "%");
+  g.appendChild(valLabel);
+
+  g.addEventListener("mouseenter", e => {
+    groups.forEach(gg => { gg.children[0].style.opacity = "0.25"; });
+    bar.style.opacity = "1";
+    showTip(`${d.n}: ${d.v}% of population below 5m elevation`, e);
+  });
+  g.addEventListener("mouseleave", () => { groups.forEach(gg => { gg.children[0].style.opacity = "1"; }); hideTip(); });
+
+  groups.push(g);
+  svg.appendChild(g);
+});
+
+// Legend
+const legendX = margin.left + chartW * 0.55, legendY = 8;
+const bands = [
+  { label: "> 55%", color: "#EA5E33" }, { label: "30–55%", color: "#F29A44" },
+  { label: "15–30%", color: "#C49A45" }, { label: "< 15%", color: "#A6C4A2" }
+];
+bands.forEach((b, i) => {
+  svg.appendChild(mkEl("rect", { x: legendX + i * 68, y: legendY, width: 10, height: 10, fill: b.color, rx: "1" }));
+  svg.appendChild(mkEl("text", { x: legendX + i * 68 + 14, y: legendY + 8.5, "font-size": "8.5", fill: "#7A786F" }, b.label));
+});
+</script>
+</body></html>

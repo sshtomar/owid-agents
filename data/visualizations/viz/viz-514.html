@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Women Outlive Men Everywhere — But the Gap Varies Widely</h1>
+<p class="subtitle">Survival to age 65 (% of cohort), female vs male, 2022. Every country sits above the diagonal — women consistently survive to 65 at higher rates. The gap is largest in Eastern Europe; smallest in the Gulf states and East Asia.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — Survival to Age 65 (SP.DYN.TO65.FE/MA.ZS)</p>
+<script>
+const data = [{"n":"Chad","f":52.0,"m":44.3},{"n":"Eswatini","f":62.6,"m":49.1},{"n":"Kenya","f":61.6,"m":51.4},{"n":"Cote d'Ivoire","f":59.7,"m":52.3},{"n":"Burkina Faso","f":63.3,"m":54.0},{"n":"Congo, Dem. Rep.","f":62.7,"m":54.4},{"n":"Cameroon","f":64.7,"m":55.1},{"n":"Haiti","f":69.5,"m":55.3},{"n":"Benin","f":60.7,"m":55.7},{"n":"Burundi","f":64.7,"m":56.5},{"n":"Guinea","f":61.2,"m":56.8},{"n":"Guinea-Bissau","f":67.1,"m":57.3},{"n":"Angola","f":68.6,"m":57.8},{"n":"Congo, Rep.","f":65.6,"m":58.2},{"n":"Equatorial Guinea","f":66.2,"m":58.6},{"n":"Fiji","f":69.0,"m":59.5},{"n":"Ghana","f":69.7,"m":60.5},{"n":"Gambia, The","f":67.5,"m":61.0},{"n":"Guyana","f":76.7,"m":61.1},{"n":"Djibouti","f":71.1,"m":61.4},{"n":"Gabon","f":73.0,"m":61.9},{"n":"Bolivia","f":73.3,"m":62.0},{"n":"Ethiopia","f":74.9,"m":62.3},{"n":"Afghanistan","f":69.9,"m":62.6},{"n":"Comoros","f":72.0,"m":62.8},{"n":"El Salvador","f":81.8,"m":63.3},{"n":"Kiribati","f":71.0,"m":63.6},{"n":"Botswana","f":74.1,"m":64.7},{"n":"Eritrea","f":73.2,"m":65.3},{"n":"Belarus","f":86.8,"m":65.4},{"n":"Kazakhstan","f":84.9,"m":67.2},{"n":"Georgia","f":87.7,"m":67.3},{"n":"Belize","f":80.2,"m":68.2},{"n":"Guatemala","f":78.1,"m":68.3},{"n":"Cambodia","f":79.0,"m":68.9},{"n":"Jamaica","f":79.9,"m":69.4},{"n":"Bulgaria","f":85.2,"m":69.6},{"n":"Indonesia","f":78.0,"m":69.9},{"n":"Armenia","f":88.7,"m":70.1},{"n":"India","f":78.1,"m":71.3},{"n":"Honduras","f":82.0,"m":72.1},{"n":"Brazil","f":85.0,"m":73.8},{"n":"Hungary","f":87.0,"m":73.5},{"n":"Iraq","f":81.0,"m":73.6},{"n":"Dominican Republic","f":84.4,"m":73.7},{"n":"Estonia","f":90.7,"m":76.1},{"n":"Bangladesh","f":82.0,"m":75.8},{"n":"Bhutan","f":82.7,"m":75.7},{"n":"Ecuador","f":85.9,"m":77.9},{"n":"Argentina","f":85.3,"m":78.2},{"n":"Cuba","f":87.1,"m":79.2},{"n":"Colombia","f":87.7,"m":79.4},{"n":"Chile","f":89.2,"m":81.3},{"n":"Iceland","f":92.3,"m":81.8},{"n":"Iran, Islamic Rep.","f":89.0,"m":81.8},{"n":"Costa Rica","f":90.0,"m":82.0},{"n":"China","f":90.6,"m":82.1},{"n":"Czechia","f":91.3,"m":82.6},{"n":"Greece","f":91.8,"m":82.8},{"n":"Canada","f":91.0,"m":83.0},{"n":"Albania","f":91.0,"m":83.3},{"n":"Germany","f":92.0,"m":84.8},{"n":"France","f":92.8,"m":85.7},{"n":"Australia","f":92.4,"m":85.9},{"n":"Finland","f":92.8,"m":86.0},{"n":"Austria","f":93.3,"m":86.9},{"n":"Italy","f":93.2,"m":87.8},{"n":"Denmark","f":92.5,"m":88.1},{"n":"Ireland","f":93.0,"m":88.3},{"n":"Hong Kong SAR, China","f":94.0,"m":88.6},{"n":"Israel","f":93.9,"m":89.3},{"n":"Korea, Rep.","f":94.6,"m":89.5},{"n":"Japan","f":94.4,"m":89.6},{"n":"Bahrain","f":91.2,"m":90.0},{"n":"French Polynesia","f":95.2,"m":91.6}];
+
+const labeled = new Set(["Japan","Korea, Rep.","France","Germany","Australia","Brazil","China","India","Ethiopia","Chad","Belarus","Estonia","El Salvador","Bahrain","Hong Kong SAR, China","Iceland","Argentina","Indonesia"]);
+
+const W = 720, H = 520;
+const margin = { top: 30, right: 30, bottom: 50, left: 56 };
+const minM = 40, maxM = 96, minF = 48, maxF = 97;
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs, text) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+const xScale = v => margin.left + (v - minM) / (maxM - minM) * (W - margin.left - margin.right);
+const yScale = v => margin.top + (maxF - v) / (maxF - minF) * (H - margin.top - margin.bottom);
+
+function colorFor(avg) {
+  if (avg > 90) return "#3D7A5A";
+  if (avg > 82) return "#5B9E78";
+  if (avg > 74) return "#8BAD72";
+  if (avg > 65) return "#C49A45";
+  if (avg > 57) return "#C4715A";
+  return "#B34B3B";
+}
+
+// Grid
+[50, 60, 70, 80, 90].forEach(v => {
+  svg.appendChild(mkEl("line", { x1: xScale(v), y1: margin.top, x2: xScale(v), y2: H - margin.bottom, stroke: "#E2E0D5", "stroke-width": "0.5" }));
+  svg.appendChild(mkEl("text", { x: xScale(v), y: H - margin.bottom + 14, "font-size": "9", fill: "#7A786F", "text-anchor": "middle", "font-family": "JetBrains Mono, monospace" }, v + "%"));
+  svg.appendChild(mkEl("line", { x1: margin.left, y1: yScale(v), x2: W - margin.right, y2: yScale(v), stroke: "#E2E0D5", "stroke-width": "0.5" }));
+  svg.appendChild(mkEl("text", { x: margin.left - 6, y: yScale(v) + 3.5, "font-size": "9", fill: "#7A786F", "text-anchor": "end", "font-family": "JetBrains Mono, monospace" }, v + "%"));
+});
+
+// Equality diagonal (y=x)
+svg.appendChild(mkEl("line", {
+  x1: xScale(minM), y1: yScale(minM),
+  x2: xScale(maxM), y2: yScale(maxM),
+  stroke: "#C2C0B5", "stroke-width": "1", "stroke-dasharray": "4,3"
+}));
+svg.appendChild(mkEl("text", { x: xScale(84), y: yScale(84) - 6, "font-size": "8.5", fill: "#9A9890", transform: "rotate(-40, " + xScale(84) + ", " + (yScale(84) - 6) + ")" }, "M = F"));
+
+// Axis labels
+svg.appendChild(mkEl("text", { x: W / 2, y: H - margin.bottom + 30, "font-size": "10", fill: "#7A786F", "text-anchor": "middle" }, "Male survival to age 65 (%)"));
+svg.appendChild(mkEl("text", { x: 12, y: H / 2, "font-size": "10", fill: "#7A786F", "text-anchor": "middle", transform: `rotate(-90, 12, ${H / 2})` }, "Female survival to age 65 (%)"));
+
+const tip = document.getElementById("tip");
+function showTip(text, e) { tip.textContent = text; tip.style.opacity = "1"; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY - 20) + "px"; }
+function hideTip() { tip.style.opacity = "0"; }
+
+const dots = [];
+data.forEach(d => {
+  const cx = xScale(d.m), cy = yScale(d.f);
+  const avg = (d.f + d.m) / 2;
+  const color = colorFor(avg);
+  const g = mkEl("g", { cursor: "pointer" });
+
+  const dot = mkEl("circle", { cx, cy, r: "4.5", fill: color, opacity: "0.75" });
+  g.appendChild(dot);
+
+  if (labeled.has(d.n)) {
+    const lname = d.n === "Hong Kong SAR, China" ? "Hong Kong" : d.n === "Korea, Rep." ? "South Korea" : d.n;
+    // Position label to avoid overlap - heuristic offsets
+    let tx = cx + 7, ty = cy - 4, anchor = "start";
+    if (d.n === "Japan") { tx = cx - 8; anchor = "end"; }
+    if (d.n === "France") { ty = cy + 12; }
+    if (d.n === "Brazil") { ty = cy + 12; }
+    if (d.n === "India") { tx = cx + 7; ty = cy + 11; }
+    if (d.n === "Estonia") { tx = cx - 8; anchor = "end"; }
+    if (d.n === "Belarus") { tx = cx - 8; anchor = "end"; }
+    if (d.n === "Bahrain") { ty = cy - 10; }
+    const lbl = mkEl("text", { x: tx, y: ty, "font-size": "8.5", fill: "#2B2A27", "text-anchor": anchor }, lname);
+    g.appendChild(lbl);
+  }
+
+  g.addEventListener("mouseenter", e => {
+    dots.forEach(dot => dot.style.opacity = "0.1");
+    dot.style.opacity = "1";
+    showTip(`${d.n}: F ${d.f}% · M ${d.m}% · gap ${(d.f - d.m).toFixed(1)}pp`, e);
+  });
+  g.addEventListener("mouseleave", () => { dots.forEach(dot => dot.style.opacity = "0.75"); hideTip(); });
+  dots.push(dot);
+  svg.appendChild(g);
+});
+
+// Color legend
+const lx = margin.left + 10, ly = H - margin.bottom - 90;
+const bands = [
+  { label: "> 90% avg", color: "#3D7A5A" }, { label: "82–90%", color: "#5B9E78" },
+  { label: "74–82%", color: "#8BAD72" }, { label: "< 74%", color: "#C49A45" }
+];
+bands.forEach((b, i) => {
+  svg.appendChild(mkEl("circle", { cx: lx + 5, cy: ly + i * 14 + 5, r: "4.5", fill: b.color, opacity: "0.75" }));
+  svg.appendChild(mkEl("text", { x: lx + 14, y: ly + i * 14 + 9, "font-size": "8.5", fill: "#7A786F" }, b.label));
+});
+</script>
+</body></html>

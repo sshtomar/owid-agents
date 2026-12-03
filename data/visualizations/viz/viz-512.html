@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>The Decline of Informal Family Work, 1991–2024</h1>
+<p class="subtitle">Contributing family workers as a share of total employment, by world region. Unpaid family labor — a marker of informal, subsistence economies — has fallen sharply across Asia and Africa as wages and formal employment expand.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank / ILO — Contributing Family Workers, Total (SL.FAM.WORK.ZS)</p>
+<script>
+const data = [
+  {"n":"Sub-Saharan Africa","pts":[{"y":1991,"v":21.8},{"y":1993,"v":21.9},{"y":1995,"v":22.3},{"y":1997,"v":22.3},{"y":1999,"v":22.1},{"y":2001,"v":22.1},{"y":2003,"v":22.0},{"y":2005,"v":21.7},{"y":2007,"v":21.3},{"y":2009,"v":20.9},{"y":2011,"v":20.4},{"y":2013,"v":19.8},{"y":2015,"v":19.0},{"y":2017,"v":18.4},{"y":2019,"v":17.8},{"y":2021,"v":17.7},{"y":2023,"v":17.6},{"y":2024,"v":17.2}],"color":"#EA5E33"},
+  {"n":"South Asia","pts":[{"y":1991,"v":21.7},{"y":1993,"v":21.3},{"y":1995,"v":20.7},{"y":1997,"v":20.1},{"y":1999,"v":19.5},{"y":2001,"v":19.2},{"y":2003,"v":19.1},{"y":2005,"v":18.9},{"y":2007,"v":18.6},{"y":2009,"v":18.4},{"y":2011,"v":18.1},{"y":2013,"v":17.5},{"y":2015,"v":16.9},{"y":2017,"v":16.1},{"y":2019,"v":15.4},{"y":2021,"v":14.9},{"y":2023,"v":16.0},{"y":2024,"v":15.2}],"color":"#F29A44"},
+  {"n":"East Asia & Pacific","pts":[{"y":1991,"v":22.5},{"y":1993,"v":21.5},{"y":1995,"v":20.5},{"y":1997,"v":19.5},{"y":1999,"v":18.7},{"y":2001,"v":17.9},{"y":2003,"v":17.1},{"y":2005,"v":15.9},{"y":2007,"v":14.9},{"y":2009,"v":14.0},{"y":2011,"v":13.3},{"y":2013,"v":12.4},{"y":2015,"v":11.5},{"y":2017,"v":10.7},{"y":2019,"v":10.1},{"y":2021,"v":9.7},{"y":2023,"v":9.3},{"y":2024,"v":9.0}],"color":"#C49A45"},
+  {"n":"World","pts":[{"y":1991,"v":16.7},{"y":1993,"v":16.4},{"y":1995,"v":16.0},{"y":1997,"v":15.5},{"y":1999,"v":15.0},{"y":2001,"v":14.6},{"y":2003,"v":14.2},{"y":2005,"v":13.6},{"y":2007,"v":13.0},{"y":2009,"v":12.6},{"y":2011,"v":12.1},{"y":2013,"v":11.6},{"y":2015,"v":11.0},{"y":2017,"v":10.4},{"y":2019,"v":10.1},{"y":2021,"v":9.9},{"y":2023,"v":9.9},{"y":2024,"v":9.6}],"color":"#8BAD72"},
+  {"n":"Latin America & Carib.","pts":[{"y":1991,"v":8.8},{"y":1993,"v":8.8},{"y":1995,"v":8.3},{"y":1997,"v":8.1},{"y":1999,"v":8.0},{"y":2001,"v":7.1},{"y":2003,"v":7.1},{"y":2005,"v":6.8},{"y":2007,"v":6.1},{"y":2009,"v":5.7},{"y":2011,"v":5.2},{"y":2013,"v":4.9},{"y":2015,"v":4.7},{"y":2017,"v":4.6},{"y":2019,"v":4.5},{"y":2021,"v":4.5},{"y":2023,"v":3.9},{"y":2024,"v":3.8}],"color":"#5B9E78"},
+  {"n":"Europe & Central Asia","pts":[{"y":1991,"v":4.5},{"y":1993,"v":4.7},{"y":1995,"v":4.9},{"y":1997,"v":4.9},{"y":1999,"v":4.7},{"y":2001,"v":4.5},{"y":2003,"v":4.0},{"y":2005,"v":3.5},{"y":2007,"v":3.0},{"y":2009,"v":3.0},{"y":2011,"v":3.0},{"y":2013,"v":2.8},{"y":2015,"v":2.7},{"y":2017,"v":2.5},{"y":2019,"v":2.3},{"y":2021,"v":2.1},{"y":2023,"v":1.9},{"y":2024,"v":1.9}],"color":"#A6C4A2"},
+  {"n":"High income","pts":[{"y":1991,"v":2.6},{"y":1993,"v":2.5},{"y":1995,"v":2.4},{"y":1997,"v":2.2},{"y":1999,"v":2.1},{"y":2001,"v":1.9},{"y":2003,"v":1.7},{"y":2005,"v":1.6},{"y":2007,"v":1.4},{"y":2009,"v":1.3},{"y":2011,"v":1.2},{"y":2013,"v":1.1},{"y":2015,"v":1.0},{"y":2017,"v":0.9},{"y":2019,"v":0.8},{"y":2021,"v":0.8},{"y":2023,"v":0.7},{"y":2024,"v":0.7}],"color":"#9A9890"}
+];
+
+const W = 800, H = 440;
+const margin = { top: 30, right: 150, bottom: 36, left: 52 };
+const yearMin = 1991, yearMax = 2024;
+const valMin = 0, valMax = 25;
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs, text) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+const xScale = y => margin.left + (y - yearMin) / (yearMax - yearMin) * (W - margin.left - margin.right);
+const yScale = v => margin.top + (valMax - v) / (valMax - valMin) * (H - margin.top - margin.bottom);
+
+// Grid
+[0, 5, 10, 15, 20, 25].forEach(v => {
+  svg.appendChild(mkEl("line", { x1: margin.left, y1: yScale(v), x2: W - margin.right, y2: yScale(v), stroke: "#E2E0D5", "stroke-width": "0.5" }));
+  svg.appendChild(mkEl("text", { x: margin.left - 6, y: yScale(v) + 3.5, "font-size": "9", fill: "#7A786F", "text-anchor": "end", "font-family": "JetBrains Mono, monospace" }, v + "%"));
+});
+
+// X axis ticks
+[1991, 1995, 2000, 2005, 2010, 2015, 2020, 2024].forEach(y => {
+  svg.appendChild(mkEl("text", { x: xScale(y), y: H - margin.bottom + 14, "font-size": "9", fill: "#7A786F", "text-anchor": "middle", "font-family": "JetBrains Mono, monospace" }, y));
+});
+
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 30; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i - 1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i - 1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  const topBound = margin.top + 4, botBound = H - margin.bottom - 4;
+  for (const item of sorted) item.y = Math.max(topBound, Math.min(botBound, item.y));
+  return sorted;
+}
+
+const tip = document.getElementById("tip");
+function showTip(text, e) { tip.textContent = text; tip.style.opacity = "1"; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY - 20) + "px"; }
+function hideTip() { tip.style.opacity = "0"; }
+
+const endLabels = data.map(d => {
+  const last = d.pts[d.pts.length - 1];
+  return { d, y: yScale(last.v) };
+});
+resolveCollisions(endLabels, 12);
+const labelYMap = {};
+endLabels.forEach(item => { labelYMap[item.d.n] = item.y; });
+
+const groups = [];
+data.forEach(d => {
+  const g = mkEl("g", {});
+  const pts = d.pts;
+  const pathD = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${xScale(p.y)} ${yScale(p.v)}`).join(" ");
+  const line = mkEl("path", { d: pathD, stroke: d.color, "stroke-width": "1.8", fill: "none", "stroke-linejoin": "round" });
+  g.appendChild(line);
+
+  const last = pts[pts.length - 1];
+  const labelY = labelYMap[d.n];
+  const lineEnd = yScale(last.v);
+
+  // Faint leader line if label moved
+  if (Math.abs(labelY - lineEnd) > 2) {
+    g.appendChild(mkEl("line", { x1: xScale(last.y) + 4, y1: lineEnd, x2: xScale(last.y) + 16, y2: labelY, stroke: d.color, "stroke-width": "0.5", opacity: "0.5" }));
+  }
+
+  const lbl = mkEl("text", { x: xScale(last.y) + 20, y: labelY + 3.5, "font-size": "9.5", fill: "#2B2A27" });
+  lbl.textContent = d.n;
+  g.appendChild(lbl);
+
+  // Hit area
+  const hit = mkEl("path", { d: pathD, stroke: "transparent", "stroke-width": "12", fill: "none" });
+  hit.addEventListener("mousemove", e => {
+    const rect = svg.getBoundingClientRect();
+    const mx = (e.clientX - rect.left) * (W / rect.width);
+    const year = Math.round(yearMin + (mx - margin.left) / (W - margin.left - margin.right) * (yearMax - yearMin));
+    const nearest = pts.reduce((best, p) => Math.abs(p.y - year) < Math.abs(best.y - year) ? p : best, pts[0]);
+    groups.forEach(gg => gg.style.opacity = "0.1");
+    g.style.opacity = "1";
+    showTip(`${d.n} · ${nearest.y}: ${nearest.v}%`, e);
+  });
+  hit.addEventListener("mouseleave", () => { groups.forEach(gg => gg.style.opacity = "1"); hideTip(); });
+  g.appendChild(hit);
+  groups.push(g);
+  svg.appendChild(g);
+});
+</script>
+</body></html>
