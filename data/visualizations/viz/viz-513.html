@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Threatened Fish Species by Country, 2022</h1>
+<p class="subtitle">Number of fish species assessed as threatened with extinction by the IUCN Red List. Megadiverse tropical nations — Indonesia, Brazil, India — host the most threatened freshwater and marine fish.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — Fish species, threatened (EN.FSH.THRD.NO) · IUCN Red List data, 2022</p>
+<script>
+const data = [{"n":"Indonesia","v":366,"y":2022},{"n":"Brazil","v":360,"y":2022},{"n":"India","v":290,"y":2022},{"n":"Australia","v":214,"y":2022},{"n":"China","v":207,"y":2022},{"n":"Colombia","v":183,"y":2022},{"n":"Japan","v":166,"y":2022},{"n":"Cameroon","v":148,"y":2022},{"n":"Costa Rica","v":144,"y":2022},{"n":"Congo, Dem. Rep.","v":128,"y":2022},{"n":"Guinea","v":119,"y":2022},{"n":"Ecuador","v":99,"y":2022},{"n":"Kenya","v":99,"y":2022},{"n":"Greece","v":98,"y":2022},{"n":"Gabon","v":97,"y":2022},{"n":"Guatemala","v":96,"y":2022},{"n":"Cambodia","v":94,"y":2022},{"n":"Honduras","v":91,"y":2022},{"n":"Cote d'Ivoire","v":89,"y":2022},{"n":"Ghana","v":87,"y":2022}];
+
+const W = 680, H = 460;
+const margin = { top: 10, right: 60, bottom: 30, left: 150 };
+const barH = 15, gap = 7;
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+const maxV = 400;
+const xScale = v => margin.left + (v / maxV) * (W - margin.left - margin.right);
+
+function colorForVal(v) {
+  if (v > 300) return "#EA5E33";
+  if (v > 200) return "#F29A44";
+  if (v > 130) return "#F5D38A";
+  if (v > 95) return "#C49A45";
+  return "#A6C4A2";
+}
+
+[0, 100, 200, 300, 400].forEach(v => {
+  svg.appendChild(mkEl("line", {
+    x1: xScale(v), y1: margin.top,
+    x2: xScale(v), y2: H - margin.bottom,
+    stroke: "#E2E0D5", "stroke-width": "0.5"
+  }));
+  svg.appendChild(mkEl("text", {
+    x: xScale(v), y: H - margin.bottom + 14,
+    "text-anchor": "middle",
+    "font-family": "JetBrains Mono, monospace",
+    "font-size": "9", fill: "#7A786F"
+  })).textContent = v;
+});
+
+const tip = document.getElementById("tip");
+function showTip(text, e) {
+  tip.textContent = text;
+  tip.style.opacity = "1";
+  tip.style.left = (e.clientX + 12) + "px";
+  tip.style.top = (e.clientY - 20) + "px";
+}
+function hideTip() { tip.style.opacity = "0"; }
+
+data.forEach((d, i) => {
+  const y = margin.top + i * (barH + gap);
+  const g = mkEl("g", {});
+
+  const label = mkEl("text", {
+    x: margin.left - 8, y: y + barH / 2 + 4,
+    "text-anchor": "end",
+    "font-family": "Inter, sans-serif",
+    "font-size": "10", fill: "#2B2A27"
+  });
+  label.textContent = d.n;
+  g.appendChild(label);
+
+  g.appendChild(mkEl("rect", {
+    x: xScale(0), y: y,
+    width: xScale(d.v) - xScale(0),
+    height: barH, fill: colorForVal(d.v), rx: "1"
+  }));
+
+  const valLabel = mkEl("text", {
+    x: xScale(d.v) + 5, y: y + barH / 2 + 4,
+    "font-family": "JetBrains Mono, monospace",
+    "font-size": "9", fill: "#7A786F"
+  });
+  valLabel.textContent = d.v;
+  g.appendChild(valLabel);
+
+  const hit = mkEl("rect", {
+    x: 0, y: y - 2, width: W, height: barH + 4, fill: "transparent"
+  });
+  hit.addEventListener("mouseenter", e => {
+    data.forEach((_, j) => { svg.querySelectorAll("g")[j].style.opacity = j === i ? "1" : "0.25"; });
+    showTip(`${d.n}: ${d.v} threatened fish species`, e);
+  });
+  hit.addEventListener("mousemove", e => showTip(`${d.n}: ${d.v} threatened fish species`, e));
+  hit.addEventListener("mouseleave", () => {
+    svg.querySelectorAll("g").forEach(el => el.style.opacity = "1");
+    hideTip();
+  });
+  g.appendChild(hit);
+  svg.appendChild(g);
+});
+
+svg.appendChild(mkEl("text", {
+  x: margin.left + (W - margin.left - margin.right) / 2,
+  y: H - 2,
+  "text-anchor": "middle",
+  "font-family": "JetBrains Mono, monospace",
+  "font-size": "9", fill: "#7A786F"
+})).textContent = "THREATENED FISH SPECIES (IUCN RED LIST)";
+</script>
+</body></html>

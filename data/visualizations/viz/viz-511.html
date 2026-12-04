@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Anaemia in Pregnant Women</h1>
+<p class="subtitle">Prevalence of anaemia (%) among pregnant women aged 15–49, most recent national survey. Sub-Saharan Africa and Southeast Asia bear the highest burden — over half of pregnant women in Mali and Senegal are anaemic.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: WHO Global Health Observatory — Prevalence of anaemia in pregnant women (NUTRITION_ANAEMIA_PREGNANT_PREV)</p>
+<script>
+const data = [{"n":"MLI","v":59.2,"y":2014},{"n":"GAB","v":56.4,"y":2007},{"n":"BFA","v":56.3,"y":2015},{"n":"CIV","v":56.3,"y":2010},{"n":"SEN","v":56.1,"y":2019},{"n":"SLE","v":55.5,"y":2007},{"n":"GNB","v":54.2,"y":2012},{"n":"CAF","v":53.0,"y":2012},{"n":"COG","v":51.7,"y":2017},{"n":"GHA","v":50.0,"y":2016},{"n":"SOM","v":49.7,"y":2011},{"n":"MDV","v":48.2,"y":2015},{"n":"TZA","v":48.1,"y":2019},{"n":"LAO","v":47.5,"y":2009},{"n":"IDN","v":42.7,"y":2016},{"n":"KIR","v":42.0,"y":2018},{"n":"ERI","v":41.0,"y":2016},{"n":"SSD","v":40.9,"y":2010},{"n":"ZMB","v":39.3,"y":2019},{"n":"BTN","v":39.0,"y":2017},{"n":"UGA","v":38.9,"y":2019},{"n":"SDN","v":37.7,"y":2014},{"n":"TON","v":36.8,"y":2016},{"n":"NRU","v":35.9,"y":2019},{"n":"TLS","v":35.8,"y":2016}];
+const isoNames511 = {"MLI":"Mali","GAB":"Gabon","BFA":"Burkina Faso","CIV":"Cote d'Ivoire","SEN":"Senegal","SLE":"Sierra Leone","GNB":"Guinea-Bissau","CAF":"Cent. African Rep.","COG":"Congo","GHA":"Ghana","SOM":"Somalia","MDV":"Maldives","TZA":"Tanzania","LAO":"Laos","IDN":"Indonesia","KIR":"Kiribati","ERI":"Eritrea","SSD":"South Sudan","ZMB":"Zambia","BTN":"Bhutan","UGA":"Uganda","SDN":"Sudan","TON":"Tonga","NRU":"Nauru","TLS":"Timor-Leste"};
+
+const W = 680, H = 540;
+const margin = { top: 10, right: 80, bottom: 30, left: 140 };
+const barH = 14, gap = 6;
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+const maxV = 65;
+const xScale = v => margin.left + (v / maxV) * (W - margin.left - margin.right);
+
+function colorForVal(v) {
+  if (v > 55) return "#EA5E33";
+  if (v > 48) return "#F29A44";
+  if (v > 42) return "#F5D38A";
+  if (v > 38) return "#C49A45";
+  return "#A6C4A2";
+}
+
+// Grid lines
+[0, 10, 20, 30, 40, 50, 60].forEach(v => {
+  svg.appendChild(mkEl("line", {
+    x1: xScale(v), y1: margin.top,
+    x2: xScale(v), y2: H - margin.bottom,
+    stroke: "#E2E0D5", "stroke-width": "0.5"
+  }));
+  svg.appendChild(mkEl("text", {
+    x: xScale(v), y: H - margin.bottom + 14,
+    "text-anchor": "middle",
+    "font-family": "JetBrains Mono, monospace",
+    "font-size": "9", fill: "#7A786F"
+  })).textContent = v + "%";
+});
+
+// Bars
+const tip = document.getElementById("tip");
+function showTip(text, e) {
+  tip.textContent = text;
+  tip.style.opacity = "1";
+  tip.style.left = (e.clientX + 12) + "px";
+  tip.style.top = (e.clientY - 20) + "px";
+}
+function hideTip() { tip.style.opacity = "0"; }
+
+data.forEach((d, i) => {
+  const y = margin.top + i * (barH + gap);
+  const col = colorForVal(d.v);
+
+  const g = mkEl("g", {});
+
+  // Label
+  const label = mkEl("text", {
+    x: margin.left - 8, y: y + barH / 2 + 4,
+    "text-anchor": "end",
+    "font-family": "Inter, sans-serif",
+    "font-size": "10", fill: "#2B2A27"
+  });
+  const displayName = isoNames511[d.n] || d.n;
+  label.textContent = displayName;
+  g.appendChild(label);
+
+  // Bar
+  const bar = mkEl("rect", {
+    x: xScale(0), y: y,
+    width: xScale(d.v) - xScale(0),
+    height: barH,
+    fill: col, rx: "1"
+  });
+  g.appendChild(bar);
+
+  // Value label
+  const valLabel = mkEl("text", {
+    x: xScale(d.v) + 5, y: y + barH / 2 + 4,
+    "font-family": "JetBrains Mono, monospace",
+    "font-size": "9", fill: "#7A786F"
+  });
+  valLabel.textContent = d.v + "%";
+  g.appendChild(valLabel);
+
+  // Hit area
+  const hit = mkEl("rect", {
+    x: margin.left - 140, y: y - 2,
+    width: W - margin.left + 140, height: barH + 4,
+    fill: "transparent"
+  });
+  hit.addEventListener("mouseenter", e => {
+    data.forEach((_, j) => {
+      svg.querySelectorAll("g")[j].style.opacity = j === i ? "1" : "0.25";
+    });
+    showTip(`${displayName}: ${d.v}% (survey year: ${d.y})`, e);
+  });
+  hit.addEventListener("mousemove", e => showTip(`${displayName}: ${d.v}% (survey year: ${d.y})`, e));
+  hit.addEventListener("mouseleave", () => {
+    svg.querySelectorAll("g").forEach(el => el.style.opacity = "1");
+    hideTip();
+  });
+  g.appendChild(hit);
+  svg.appendChild(g);
+});
+
+// X axis label
+svg.appendChild(mkEl("text", {
+  x: margin.left + (W - margin.left - margin.right) / 2,
+  y: H - 2,
+  "text-anchor": "middle",
+  "font-family": "JetBrains Mono, monospace",
+  "font-size": "9", fill: "#7A786F"
+})).textContent = "ANAEMIA PREVALENCE (%)";
+</script>
+</body></html>
