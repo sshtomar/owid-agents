@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Expanding Compulsory Education: 1998 vs 2024</h1>
+<p class="subtitle">Years of compulsory schooling required by law. Latin American countries led the most dramatic expansions — Bolivia, Brazil, Dominican Republic, and El Salvador each added 6 years. Angola moved from 4 to 10 years, the single largest jump.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — Compulsory education, duration (years) (SE.COM.DURS)</p>
+<script>
+const data = [{"n":"Angola","a":4,"b":10},{"n":"Bolivia","a":8,"b":14},{"n":"Brazil","a":8,"b":14},{"n":"Dominican Rep.","a":9,"b":15},{"n":"El Salvador","a":9,"b":15},{"n":"Curacao","a":9,"b":14},{"n":"Ecuador","a":10,"b":15},{"n":"Argentina","a":10,"b":14},{"n":"Austria","a":9,"b":13},{"n":"Cabo Verde","a":6,"b":10},{"n":"Chad","a":6,"b":10},{"n":"Chile","a":8,"b":12},{"n":"Iran","a":5,"b":9},{"n":"Israel","a":11,"b":15},{"n":"Italy","a":8,"b":12},{"n":"Kenya","a":8,"b":12},{"n":"Afghanistan","a":6,"b":9},{"n":"Bulgaria","a":9,"b":12},{"n":"Finland","a":9,"b":12},{"n":"France","a":10,"b":13},{"n":"Georgia","a":6,"b":9},{"n":"Gibraltar","a":10,"b":13},{"n":"Grenada","a":9,"b":12},{"n":"Guinea-Bissau","a":6,"b":9},{"n":"Honduras","a":9,"b":12}];
+
+const W = 700, H = 580;
+const pad = { left: 130, right: 140, top: 50, bottom: 20 };
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+const minV = 3, maxV = 16;
+const scaleY = v => pad.top + (maxV - v) / (maxV - minV) * (H - pad.top - pad.bottom);
+const xLeft = pad.left, xRight = W - pad.right;
+
+function colorForChange(change) {
+  if (change >= 6) return "#EA5E33";
+  if (change >= 5) return "#F29A44";
+  if (change >= 4) return "#F5D38A";
+  return "#A6C4A2";
+}
+
+// Column headers
+["1998", "2024"].forEach((label, i) => {
+  const x = i === 0 ? xLeft : xRight;
+  svg.appendChild(mkEl("text", {
+    x, y: 32,
+    "text-anchor": "middle",
+    "font-family": "JetBrains Mono, monospace",
+    "font-size": "11", fill: "#7A786F", "font-weight": "500"
+  })).textContent = label;
+});
+
+// Axis lines
+[xLeft, xRight].forEach(x => {
+  svg.appendChild(mkEl("line", {
+    x1: x, y1: pad.top - 5,
+    x2: x, y2: H - pad.bottom,
+    stroke: "#C2C0B5", "stroke-width": "1"
+  }));
+});
+
+// Label collision resolver
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 40; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i - 1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i - 1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  for (const item of sorted) {
+    item.y = Math.max(pad.top + 4, Math.min(H - pad.bottom - 2, item.y));
+  }
+  return sorted;
+}
+
+// Tooltip
+const tip = document.getElementById("tip");
+function showTip(text, e) {
+  tip.textContent = text;
+  tip.style.opacity = "1";
+  tip.style.left = (e.clientX + 12) + "px";
+  tip.style.top = (e.clientY - 20) + "px";
+}
+function hideTip() { tip.style.opacity = "0"; }
+
+// Build label arrays
+const leftLabels = data.map((d, i) => ({ i, y: scaleY(d.a), v: d.a }));
+const rightLabels = data.map((d, i) => ({ i, y: scaleY(d.b), v: d.b }));
+const resolvedLeft = resolveCollisions(leftLabels, 13);
+const resolvedRight = resolveCollisions(rightLabels, 13);
+
+const leftMap = {};
+resolvedLeft.forEach(item => { leftMap[item.i] = item.y; });
+const rightMap = {};
+resolvedRight.forEach(item => { rightMap[item.i] = item.y; });
+
+const groups = [];
+data.forEach((d, i) => {
+  const color = colorForChange(d.b - d.a);
+  const g = mkEl("g", {});
+  groups.push(g);
+
+  const ya = scaleY(d.a), yb = scaleY(d.b);
+
+  // Connecting line
+  const line = mkEl("line", {
+    x1: xLeft, y1: ya, x2: xRight, y2: yb,
+    stroke: color, "stroke-width": "1.5"
+  });
+  g.appendChild(line);
+
+  // Dots at endpoints
+  g.appendChild(mkEl("circle", { cx: xLeft, cy: ya, r: "3", fill: color }));
+  g.appendChild(mkEl("circle", { cx: xRight, cy: yb, r: "3", fill: color }));
+
+  // Left label (right-aligned)
+  const leftLy = leftMap[i];
+  if (Math.abs(leftLy - ya) > 2) {
+    g.appendChild(mkEl("line", {
+      x1: xLeft - 4, y1: ya, x2: xLeft - 4, y2: leftLy,
+      stroke: color, "stroke-width": "0.5", opacity: "0.5"
+    }));
+  }
+  const lLeft = mkEl("text", {
+    x: xLeft - 10, y: leftLy + 4,
+    "text-anchor": "end",
+    "font-family": "Inter, sans-serif",
+    "font-size": "9.5", fill: "#2B2A27"
+  });
+  lLeft.textContent = `${d.n}  ${d.a}`;
+  g.appendChild(lLeft);
+
+  // Right label (left-aligned)
+  const rightLy = rightMap[i];
+  if (Math.abs(rightLy - yb) > 2) {
+    g.appendChild(mkEl("line", {
+      x1: xRight + 4, y1: yb, x2: xRight + 4, y2: rightLy,
+      stroke: color, "stroke-width": "0.5", opacity: "0.5"
+    }));
+  }
+  const lRight = mkEl("text", {
+    x: xRight + 10, y: rightLy + 4,
+    "font-family": "Inter, sans-serif",
+    "font-size": "9.5", fill: "#2B2A27"
+  });
+  lRight.textContent = `${d.b}  ${d.n}`;
+  g.appendChild(lRight);
+
+  // Invisible hit area
+  const hitW = xRight - xLeft;
+  const hitH = Math.abs(yb - ya) + 16;
+  const hitY = Math.min(ya, yb) - 8;
+  const hitArea = mkEl("rect", {
+    x: xLeft - 100, y: hitY, width: hitW + 200, height: hitH,
+    fill: "transparent"
+  });
+  hitArea.addEventListener("mouseenter", e => {
+    groups.forEach((gg, j) => { gg.style.opacity = j === i ? "1" : "0.1"; });
+    showTip(`${d.n}: ${d.a} years (1998) → ${d.b} years (2024)  +${d.b - d.a} yrs`, e);
+  });
+  hitArea.addEventListener("mousemove", e => showTip(`${d.n}: ${d.a} years (1998) → ${d.b} years (2024)  +${d.b - d.a} yrs`, e));
+  hitArea.addEventListener("mouseleave", () => {
+    groups.forEach(gg => { gg.style.opacity = "1"; });
+    hideTip();
+  });
+  g.appendChild(hitArea);
+  svg.appendChild(g);
+});
+
+// Legend
+const legendData = [
+  { color: "#EA5E33", label: "+6 years" },
+  { color: "#F29A44", label: "+5 years" },
+  { color: "#F5D38A", label: "+4 years" },
+  { color: "#A6C4A2", label: "+3 years" }
+];
+legendData.forEach((item, i) => {
+  const lx = W / 2 - 160 + i * 85;
+  const ly = H - 4;
+  svg.appendChild(mkEl("rect", { x: lx, y: ly - 8, width: 10, height: 10, fill: item.color, rx: "1" }));
+  svg.appendChild(mkEl("text", {
+    x: lx + 14, y: ly,
+    "font-family": "JetBrains Mono, monospace",
+    "font-size": "8.5", fill: "#7A786F"
+  })).textContent = item.label;
+});
+</script>
+</body></html>

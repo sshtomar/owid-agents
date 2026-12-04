@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Neonatal Mortality Rate, 2024</h1>
+<p class="subtitle">Deaths of newborns in the first 28 days of life, per 1,000 live births (2024 estimates). South Sudan and Nigeria lead at nearly 40 deaths per 1,000 — over 20× the rate seen in high-income countries.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: WHO Global Health Observatory — Neonatal Mortality Rate (WHOSIS_000003)</p>
+<script>
+const data = [{"n":"SSD","v":39.5,"y":2024},{"n":"NGA","v":39.0,"y":2024},{"n":"PAK","v":36.1,"y":2024},{"n":"SOM","v":34.2,"y":2024},{"n":"ZWE","v":33.7,"y":2024},{"n":"AFG","v":33.1,"y":2024},{"n":"LBR","v":32.9,"y":2024},{"n":"NER","v":32.8,"y":2024},{"n":"GNB","v":32.0,"y":2024},{"n":"DMA","v":31.1,"y":2024},{"n":"TCD","v":30.4,"y":2024},{"n":"CAF","v":29.9,"y":2024},{"n":"GIN","v":29.8,"y":2024},{"n":"LSO","v":28.5,"y":2024},{"n":"SLE","v":28.3,"y":2024},{"n":"MLI","v":28.0,"y":2024},{"n":"CIV","v":27.4,"y":2024},{"n":"BEN","v":27.2,"y":2024},{"n":"DJI","v":27.1,"y":2024},{"n":"GNQ","v":26.3,"y":2024},{"n":"ETH","v":25.2,"y":2024},{"n":"MOZ","v":25.1,"y":2024},{"n":"SWZ","v":25.0,"y":2024},{"n":"CMR","v":24.8,"y":2024},{"n":"BFA","v":23.8,"y":2024}];
+const isoNames = {"SSD":"South Sudan","NGA":"Nigeria","PAK":"Pakistan","SOM":"Somalia","ZWE":"Zimbabwe","AFG":"Afghanistan","LBR":"Liberia","NER":"Niger","GNB":"Guinea-Bissau","DMA":"Dominica","TCD":"Chad","CAF":"Cent. African Rep.","GIN":"Guinea","LSO":"Lesotho","SLE":"Sierra Leone","MLI":"Mali","CIV":"Cote d'Ivoire","BEN":"Benin","DJI":"Djibouti","GNQ":"Eq. Guinea","ETH":"Ethiopia","MOZ":"Mozambique","SWZ":"Eswatini","CMR":"Cameroon","BFA":"Burkina Faso"};
+
+const W = 680, H = 540;
+const margin = { top: 10, right: 80, bottom: 30, left: 140 };
+const barH = 14, gap = 6;
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+const maxV = 44;
+const xScale = v => margin.left + (v / maxV) * (W - margin.left - margin.right);
+
+function colorForVal(v) {
+  if (v > 36) return "#EA5E33";
+  if (v > 32) return "#F29A44";
+  if (v > 28) return "#F5D38A";
+  if (v > 25) return "#C49A45";
+  return "#A6C4A2";
+}
+
+[0, 10, 20, 30, 40].forEach(v => {
+  svg.appendChild(mkEl("line", {
+    x1: xScale(v), y1: margin.top,
+    x2: xScale(v), y2: H - margin.bottom,
+    stroke: "#E2E0D5", "stroke-width": "0.5"
+  }));
+  svg.appendChild(mkEl("text", {
+    x: xScale(v), y: H - margin.bottom + 14,
+    "text-anchor": "middle",
+    "font-family": "JetBrains Mono, monospace",
+    "font-size": "9", fill: "#7A786F"
+  })).textContent = v;
+});
+
+const tip = document.getElementById("tip");
+function showTip(text, e) {
+  tip.textContent = text;
+  tip.style.opacity = "1";
+  tip.style.left = (e.clientX + 12) + "px";
+  tip.style.top = (e.clientY - 20) + "px";
+}
+function hideTip() { tip.style.opacity = "0"; }
+
+data.forEach((d, i) => {
+  const y = margin.top + i * (barH + gap);
+  const col = colorForVal(d.v);
+  const g = mkEl("g", {});
+
+  const label = mkEl("text", {
+    x: margin.left - 8, y: y + barH / 2 + 4,
+    "text-anchor": "end",
+    "font-family": "Inter, sans-serif",
+    "font-size": "10", fill: "#2B2A27"
+  });
+  label.textContent = isoNames[d.n] || d.n;
+  g.appendChild(label);
+
+  g.appendChild(mkEl("rect", {
+    x: xScale(0), y: y,
+    width: xScale(d.v) - xScale(0),
+    height: barH, fill: col, rx: "1"
+  }));
+
+  const valLabel = mkEl("text", {
+    x: xScale(d.v) + 5, y: y + barH / 2 + 4,
+    "font-family": "JetBrains Mono, monospace",
+    "font-size": "9", fill: "#7A786F"
+  });
+  valLabel.textContent = d.v;
+  g.appendChild(valLabel);
+
+  const hit = mkEl("rect", {
+    x: margin.left - 140, y: y - 2,
+    width: W, height: barH + 4, fill: "transparent"
+  });
+  const displayName = isoNames[d.n] || d.n;
+  hit.addEventListener("mouseenter", e => {
+    data.forEach((_, j) => { svg.querySelectorAll("g")[j].style.opacity = j === i ? "1" : "0.25"; });
+    showTip(`${displayName}: ${d.v} deaths per 1,000 live births`, e);
+  });
+  hit.addEventListener("mousemove", e => showTip(`${displayName}: ${d.v} deaths per 1,000 live births`, e));
+  hit.addEventListener("mouseleave", () => {
+    svg.querySelectorAll("g").forEach(el => el.style.opacity = "1");
+    hideTip();
+  });
+  g.appendChild(hit);
+  svg.appendChild(g);
+});
+
+svg.appendChild(mkEl("text", {
+  x: margin.left + (W - margin.left - margin.right) / 2,
+  y: H - 2,
+  "text-anchor": "middle",
+  "font-family": "JetBrains Mono, monospace",
+  "font-size": "9", fill: "#7A786F"
+})).textContent = "DEATHS PER 1,000 LIVE BIRTHS";
+</script>
+</body></html>
