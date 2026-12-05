@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hepatitis B Vaccination Coverage, 2000–2023</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", sans-serif; background: #fff; color: #2B2A27; padding: 24px; max-width: 900px; }
+  h1 { font-size: 17px; font-weight: 700; color: #2B2A27; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #7A786F; margin-bottom: 16px; line-height: 1.4; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    border-top: 1px solid #E2E0D5;
+    border-left: 1px solid #E2E0D5;
+  }
+  .cell {
+    padding: 10px 8px 8px;
+    border-bottom: 1px solid #E2E0D5;
+    border-right: 1px solid #E2E0D5;
+    cursor: crosshair;
+    position: relative;
+    min-height: 72px;
+  }
+  .cell-name {
+    font-size: 9px; font-weight: 500; color: #2B2A27;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    margin-bottom: 4px;
+  }
+  .cell-canvas { display: block; width: 100%; }
+  .cell-vals {
+    display: flex; justify-content: space-between;
+    font-family: "JetBrains Mono", monospace; font-size: 8px; color: #7A786F;
+    margin-top: 2px;
+  }
+  #tip {
+    position: fixed; pointer-events: none; background: #2B2A27; color: #fff;
+    padding: 5px 9px; border-radius: 4px; font-size: 11px; font-family: "Inter", sans-serif;
+    white-space: nowrap; opacity: 0; transition: opacity 0.1s; z-index: 100;
+  }
+  .source { font-size: 11px; color: #94a3b8; margin-top: 10px; }
+</style>
+</head>
+<body>
+<h1>Hepatitis B Vaccination Coverage, 2000–2023</h1>
+<p class="subtitle">% of one-year-old children vaccinated with the full HepB3 series. France started near 26% and reached 96%; Bangladesh surged from 5% to 97%. Sorted by 2023 coverage.</p>
+<div class="grid" id="grid"></div>
+<p class="source">Source: World Bank, indicator SH.IMM.HEPB</p>
+<div id="tip"></div>
+<script>
+const data = [{"n":"Brunei Darussalam","s":[99,99,99,99,99,99,99,97,96,96,96,93,99,98,99,99,99,99,99,99,99,99,99,99],"e":99,"l":99,"y0":2000},{"n":"Bahrain","s":[97,99,98,98,98,98,98,97,97,98,99,99,99,99,98,98,99,98,99,99,98,98,97,99],"e":97,"l":99,"y0":2000},{"n":"Cuba","s":[98,98,98,99,99,95,89,93,95,96,96,96,96,96,97,99,99,99,99,99,99,99,99,99],"e":98,"l":99,"y0":2000},{"n":"Iran, Islamic Rep.","s":[99,94,99,98,95,94,98,97,99,99,99,99,98,99,99,98,99,99,99,99,99,98,99,99],"e":99,"l":99,"y0":2000},{"n":"Bhutan","s":[98,89,83,95,89,95,95,95,96,93,91,95,97,97,99,99,98,98,97,97,96,98,98,99],"e":98,"l":99,"y0":2000},{"n":"Jamaica","s":[36,36,36,36,98,99,97,92,92,90,94,92,96,93,92,91,98,93,97,96,95,89,98,99],"e":36,"l":99,"y0":2000},{"n":"Korea, Dem. People's Rep.","s":[27,27,27,27,98,92,96,92,92,93,93,94,96,93,93,96,96,97,97,97,97,99,99,99],"e":27,"l":99,"y0":2000},{"n":"Costa Rica","s":[89,80,94,86,89,90,88,89,89,87,89,84,91,94,91,92,97,97,98,94,91,87,94,98],"e":89,"l":98,"y0":2000},{"n":"Antigua and Barbuda","s":[96,96,99,99,97,99,99,97,98,98,98,99,98,99,99,99,92,95,95,99,95,92,99,98],"e":96,"l":98,"y0":2000},{"n":"Guyana","s":[85,85,91,90,91,93,93,94,93,98,95,93,97,98,98,95,97,97,95,99,99,98,98,98],"e":85,"l":98,"y0":2000},{"n":"Albania","s":[96,96,96,97,99,98,98,98,99,98,99,99,99,99,99,99,99,99,99,99,98,98,97,97],"e":96,"l":97,"y0":2000},{"n":"Korea, Rep.","s":[93,89,92,91,92,99,99,91,94,94,94,99,99,99,99,98,98,98,98,98,98,98,97,97],"e":93,"l":97,"y0":2000},{"n":"Belgium","s":[60,60,60,64,64,77,94,94,98,97,97,97,98,98,98,98,97,97,97,97,97,97,97,97],"e":60,"l":97,"y0":2000},{"n":"Kazakhstan","s":[99,95,95,99,99,94,99,94,99,99,99,99,95,99,95,98,83,99,98,97,88,95,99,97],"e":99,"l":97,"y0":2000},{"n":"Belarus","s":[70,93,99,56,99,99,98,91,98,98,96,98,97,98,97,99,96,98,98,97,97,98,98,97],"e":70,"l":97,"y0":2000},{"n":"Bangladesh","s":[5,5,5,5,11,45,86,95,96,97,94,96,94,96,97,98,98,98,98,98,98,97,97,97],"e":5,"l":97,"y0":2000},{"n":"Israel","s":[98,96,98,98,99,96,96,99,99,98,97,98,97,97,97,96,95,97,96,97,96,96,96,96],"e":98,"l":96,"y0":2000},{"n":"Jordan","s":[93,97,95,97,95,95,98,98,97,98,98,98,98,98,98,99,98,99,96,89,77,85,92,96],"e":93,"l":96,"y0":2000},{"n":"France","s":[26,28,29,28,35,35,39,42,47,51,64,74,78,82,83,88,90,91,90,92,95,96,96,96],"e":26,"l":96,"y0":2000},{"n":"El Salvador","s":[99,75,81,94,90,89,96,99,98,91,89,89,92,92,94,94,98,92,89,96,89,97,95,96],"e":99,"l":96,"y0":2000},{"n":"China","s":[60,65,70,75,79,84,91,92,95,99,99,99,99,99,99,99,99,99,99,99,99,99,99,96],"e":60,"l":96,"y0":2000},{"n":"Chile","s":[95,95,95,95,95,95,95,92,95,94,92,94,90,90,95,96,95,93,95,96,93,95,96,96],"e":95,"l":96,"y0":2000},{"n":"Cyprus","s":[89,89,88,88,88,88,93,93,93,96,96,96,96,96,96,97,97,97,97,94,94,94,95,95],"e":89,"l":95,"y0":2000},{"n":"Italy","s":[94,95,95,95,96,96,96,97,96,96,96,96,96,96,95,93,93,94,95,95,94,94,95,95],"e":94,"l":95,"y0":2000},{"n":"Eritrea","s":[86,86,86,91,84,96,94,95,95,95,95,94,94,94,94,95,95,95,95,95,95,95,95,95],"e":86,"l":95,"y0":2000},{"n":"Ghana","s":[80,80,80,80,80,84,84,94,93,94,94,91,92,90,98,89,93,99,97,97,94,98,99,95],"e":80,"l":95,"y0":2000},{"n":"Armenia","s":[55,69,91,93,91,91,78,85,89,93,94,95,95,95,93,94,94,94,92,92,92,93,96,94],"e":55,"l":94,"y0":2000},{"n":"Australia","s":[94,94,95,95,95,95,95,94,94,94,92,92,92,91,91,93,94,95,95,95,95,95,94,94],"e":94,"l":94,"y0":2000},{"n":"Algeria","s":[81,81,81,81,81,83,80,90,91,94,95,95,95,95,95,95,91,91,91,88,84,81,77,94],"e":81,"l":94,"y0":2000},{"n":"Greece","s":[89,90,91,92,92,93,94,95,95,95,95,95,98,98,96,96,96,96,96,96,96,96,95,93],"e":89,"l":93,"y0":2000},{"n":"Georgia","s":[55,61,51,48,64,79,84,94,89,54,95,89,92,96,91,94,92,91,93,94,88,85,85,93],"e":55,"l":93,"y0":2000},{"n":"Cabo Verde","s":[40,40,40,66,91,93,95,96,98,98,98,90,94,93,95,93,96,96,98,96,93,93,93,93],"e":40,"l":93,"y0":2000},{"n":"Kenya","s":[84,84,84,73,73,76,80,81,88,88,90,96,94,87,92,89,88,81,91,93,93,95,94,93],"e":84,"l":93,"y0":2000},{"n":"Bulgaria","s":[94,93,88,96,94,96,96,95,96,96,95,96,95,95,95,92,91,92,85,93,91,89,91,92],"e":94,"l":92,"y0":2000},{"n":"Iraq","s":[67,66,65,63,62,65,59,56,66,75,72,78,65,68,69,68,71,81,86,84,74,78,93,91],"e":67,"l":91,"y0":2000},{"n":"India","s":[6,6,6,6,6,8,6,6,29,37,38,44,70,67,77,87,88,89,90,91,85,85,93,91],"e":6,"l":91,"y0":2000},{"n":"Burkina Faso","s":[76,76,76,76,76,76,76,89,93,92,91,91,90,88,91,91,91,91,91,91,91,91,91,91],"e":76,"l":91,"y0":2000},{"n":"Kiribati","s":[90,85,79,73,67,50,88,96,83,86,91,95,94,95,75,82,81,90,95,97,92,90,91,90],"e":90,"l":90,"y0":2000},{"n":"Brazil","s":[94,91,92,97,96,98,99,99,96,99,96,98,96,96,96,96,89,82,87,72,77,68,77,90],"e":94,"l":90,"y0":2000},{"n":"Colombia","s":[78,80,78,92,89,93,93,94,92,92,88,85,92,91,90,91,91,92,92,92,88,87,87,90],"e":78,"l":90,"y0":2000},{"n":"Dominican Republic","s":[68,66,63,79,82,87,84,81,81,80,83,80,74,80,89,81,80,81,84,87,81,83,87,90],"e":68,"l":90,"y0":2000},{"n":"Guatemala","s":[87,87,87,87,87,87,89,85,95,92,94,88,96,96,74,70,83,91,85,88,90,80,81,88],"e":87,"l":88,"y0":2000},{"n":"Botswana","s":[86,87,88,90,91,92,93,93,94,94,95,95,95,95,95,95,95,95,95,95,95,95,86,95],"e":86,"l":95,"y0":2000}];
+
+const tip = document.getElementById("tip");
+function showTip(text, e) {
+  tip.textContent = text;
+  tip.style.opacity = "1";
+  tip.style.left = (e.clientX + 12) + "px";
+  tip.style.top = (e.clientY - 28) + "px";
+}
+function hideTip() { tip.style.opacity = "0"; }
+
+const grid = document.getElementById("grid");
+
+data.forEach(entry => {
+  const cell = document.createElement("div");
+  cell.className = "cell";
+
+  const nameEl = document.createElement("div");
+  nameEl.className = "cell-name";
+  nameEl.textContent = entry.n;
+  cell.appendChild(nameEl);
+
+  const canvas = document.createElement("canvas");
+  canvas.className = "cell-canvas";
+  canvas.height = 36;
+  cell.appendChild(canvas);
+
+  const vals = document.createElement("div");
+  vals.className = "cell-vals";
+  vals.innerHTML = `<span>${entry.e}%</span><span>${entry.l}%</span>`;
+  cell.appendChild(vals);
+
+  grid.appendChild(cell);
+
+  // Draw canvas after layout
+  requestAnimationFrame(() => {
+    const W = canvas.offsetWidth || 120;
+    canvas.width = W;
+    const ctx = canvas.getContext("2d");
+    const H = 36;
+    const series = entry.s.filter(v => v !== null);
+    const min = 0, max = 100;
+    const norm = v => H - ((v - min) / (max - min)) * H;
+    const startColor = entry.e < 50 ? "#EA5E33" : entry.e < 80 ? "#C49A45" : "#3D7A5A";
+    const endColor = entry.l >= 90 ? "#3D7A5A" : entry.l >= 70 ? "#8BAD72" : "#C4715A";
+
+    ctx.strokeStyle = endColor;
+    ctx.lineWidth = 1.4;
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    entry.s.forEach((v, i) => {
+      if (v === null) return;
+      const x = (i / (entry.s.length - 1)) * W;
+      const y = norm(v);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+
+    // 90% threshold line
+    ctx.strokeStyle = "#E2E0D5";
+    ctx.lineWidth = 0.5;
+    ctx.setLineDash([2, 2]);
+    const y90 = norm(90);
+    ctx.beginPath();
+    ctx.moveTo(0, y90);
+    ctx.lineTo(W, y90);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  });
+
+  let activeIdx = null;
+
+  const drawHighlight = (idx) => {
+    requestAnimationFrame(() => {
+      const W = canvas.offsetWidth || 120;
+      canvas.width = W;
+      const ctx = canvas.getContext("2d");
+      const H = 36;
+      const min = 0, max = 100;
+      const norm = v => H - ((v - min) / (max - min)) * H;
+      const endColor = entry.l >= 90 ? "#3D7A5A" : entry.l >= 70 ? "#8BAD72" : "#C4715A";
+
+      ctx.strokeStyle = endColor;
+      ctx.lineWidth = 1.4;
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      entry.s.forEach((v, i) => {
+        if (v === null) return;
+        const x = (i / (entry.s.length - 1)) * W;
+        const y = norm(v);
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      ctx.strokeStyle = "#E2E0D5";
+      ctx.lineWidth = 0.5;
+      ctx.setLineDash([2, 2]);
+      ctx.beginPath();
+      ctx.moveTo(0, norm(90)); ctx.lineTo(W, norm(90));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      if (idx !== null && entry.s[idx] !== null) {
+        const x = (idx / (entry.s.length - 1)) * W;
+        ctx.strokeStyle = "#7A786F";
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(x, 0); ctx.lineTo(x, H);
+        ctx.stroke();
+
+        ctx.fillStyle = endColor;
+        ctx.beginPath();
+        ctx.arc(x, norm(entry.s[idx]), 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    });
+  };
+
+  canvas.addEventListener("mousemove", e => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const idx = Math.round((mx / rect.width) * (entry.s.length - 1));
+    const clampedIdx = Math.max(0, Math.min(entry.s.length - 1, idx));
+    if (clampedIdx !== activeIdx) {
+      activeIdx = clampedIdx;
+      drawHighlight(activeIdx);
+    }
+    const yr = entry.y0 + clampedIdx;
+    const val = entry.s[clampedIdx];
+    showTip(`${entry.n} · ${yr}: ${val !== null ? val + "%" : "no data"}`, e);
+  });
+
+  canvas.addEventListener("mouseleave", () => {
+    activeIdx = null;
+    drawHighlight(null);
+    hideTip();
+  });
+});
+</script>
+</body>
+</html>
