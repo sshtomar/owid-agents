@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Current Account Balance (% of GDP), 2000 vs 2022</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", sans-serif; background: #fff; color: #2B2A27; padding: 24px; max-width: 780px; }
+  h1 { font-size: 17px; font-weight: 700; color: #2B2A27; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #7A786F; margin-bottom: 20px; line-height: 1.4; }
+  #chart { width: 100%; }
+  #tip {
+    position: fixed; pointer-events: none; background: #2B2A27; color: #fff;
+    padding: 6px 10px; border-radius: 4px; font-size: 12px; font-family: "Inter", sans-serif;
+    white-space: nowrap; opacity: 0; transition: opacity 0.1s; z-index: 100; line-height: 1.5;
+  }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; }
+  .leg-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #7A786F; }
+  .leg-swatch { width: 20px; height: 2.5px; border-radius: 2px; }
+  .source { font-size: 11px; color: #94a3b8; margin-top: 10px; }
+</style>
+</head>
+<body>
+<h1>Current Account Balance, 2000 vs. 2022</h1>
+<p class="subtitle">% of GDP. Oil discovery transformed Azerbaijan (+33pp) and Guyana (+40pp) into major surplus nations. Finland swung from +8% to −3% as Nokia declined.</p>
+<div id="chart"></div>
+<div class="legend">
+  <div class="leg-item"><div class="leg-swatch" style="background:#3D7A5A"></div>Moved to larger surplus</div>
+  <div class="leg-item"><div class="leg-swatch" style="background:#C4715A"></div>Moved to larger deficit</div>
+  <div class="leg-item"><div class="leg-swatch" style="background:#C49A45"></div>Little change</div>
+</div>
+<p class="source">Source: World Bank, indicator BN.CAB.XOKA.GD.ZS</p>
+<div id="tip"></div>
+<script>
+const data = [
+  {"n":"Azerbaijan","before":-3.2,"after":29.8},
+  {"n":"Guyana","before":-11.5,"after":28.8},
+  {"n":"Denmark","before":1.4,"after":11.2},
+  {"n":"Germany","before":-1.8,"after":4.1},
+  {"n":"China","before":1.7,"after":2.2},
+  {"n":"Israel","before":-2.4,"after":2.1},
+  {"n":"Japan","before":2.6,"after":2.0},
+  {"n":"Korea, Rep.","before":1.7,"after":1.3},
+  {"n":"Australia","before":-3.7,"after":0.3},
+  {"n":"Canada","before":2.5,"after":-0.4},
+  {"n":"Argentina","before":-3.2,"after":-0.6},
+  {"n":"France","before":1.2,"after":-1.4},
+  {"n":"Italy","before":-0.3,"after":-1.8},
+  {"n":"Iceland","before":-9.9,"after":-1.9},
+  {"n":"Brazil","before":-4.0,"after":-2.1},
+  {"n":"India","before":-1.0,"after":-2.4},
+  {"n":"Finland","before":8.4,"after":-2.5},
+  {"n":"Estonia","before":-5.3,"after":-2.9},
+  {"n":"Bangladesh","before":-0.6,"after":-3.8},
+  {"n":"Czechia","before":-4.3,"after":-4.5},
+  {"n":"Colombia","before":0.8,"after":-6.0},
+  {"n":"Jordan","before":0.3,"after":-7.4},
+  {"n":"Hungary","before":-8.8,"after":-8.8},
+  {"n":"Chile","before":-1.1,"after":-8.9},
+  {"n":"Greece","before":-7.8,"after":-10.9}
+];
+
+const W = 700, H = 620;
+const pad = { left: 130, right: 140, top: 50, bottom: 24 };
+const plotH = H - pad.top - pad.bottom;
+
+const allVals = data.flatMap(d => [d.before, d.after]);
+const minV = Math.floor(Math.min(...allVals) / 5) * 5 - 2;
+const maxV = Math.ceil(Math.max(...allVals) / 5) * 5 + 2;
+
+function scale(v) {
+  return pad.top + (1 - (v - minV) / (maxV - minV)) * plotH;
+}
+
+function colorFor(d) {
+  const diff = d.after - d.before;
+  if (diff > 5) return "#3D7A5A";
+  if (diff < -5) return "#C4715A";
+  return "#C49A45";
+}
+
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 30; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i-1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i-1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  return sorted;
+}
+
+function mkEl(tag, attrs, text) {
+  const ns = "http://www.w3.org/2000/svg";
+  const el = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+const tip = document.getElementById("tip");
+function showTip(html, e) {
+  tip.innerHTML = html;
+  tip.style.opacity = "1";
+  tip.style.left = (e.clientX + 14) + "px";
+  tip.style.top = (e.clientY - 28) + "px";
+}
+function hideTip() { tip.style.opacity = "0"; }
+
+const svg = mkEl("svg", { width: "100%", viewBox: `0 0 ${W} ${H}`, xmlns: "http://www.w3.org/2000/svg" });
+
+// Y axis grid + zero line
+for (let v = minV; v <= maxV; v += 5) {
+  const y = scale(v);
+  const isZero = v === 0;
+  svg.appendChild(mkEl("line", { x1: pad.left, y1: y, x2: W - pad.right, y2: y,
+    stroke: isZero ? "#C2C0B5" : "#E2E0D5", "stroke-width": isZero ? "1" : "0.5",
+    "stroke-dasharray": isZero ? "none" : "none" }));
+  svg.appendChild(mkEl("text", { x: pad.left - 6, y: y + 3.5, "text-anchor": "end",
+    "font-family": "JetBrains Mono", "font-size": "9", fill: "#7A786F" }, v + "%"));
+}
+
+// 0 label
+svg.appendChild(mkEl("text", { x: W - pad.right + 6, y: scale(0) + 3.5, "font-family": "JetBrains Mono", "font-size": "8", fill: "#7A786F" }, "0%"));
+
+const xL = pad.left, xR = W - pad.right;
+svg.appendChild(mkEl("text", { x: xL, y: pad.top - 18, "text-anchor": "middle", "font-family": "JetBrains Mono", "font-size": "10", fill: "#7A786F" }, "2000"));
+svg.appendChild(mkEl("text", { x: xR, y: pad.top - 18, "text-anchor": "middle", "font-family": "JetBrains Mono", "font-size": "10", fill: "#7A786F" }, "2022"));
+svg.appendChild(mkEl("line", { x1: xL, y1: pad.top - 12, x2: xL, y2: pad.top + plotH, stroke: "#C2C0B5", "stroke-width": "1" }));
+svg.appendChild(mkEl("line", { x1: xR, y1: pad.top - 12, x2: xR, y2: pad.top + plotH, stroke: "#C2C0B5", "stroke-width": "1" }));
+
+const leftLabels = data.map(d => ({ d, y: scale(d.before), origY: scale(d.before) }));
+const rightLabels = data.map(d => ({ d, y: scale(d.after), origY: scale(d.after) }));
+const resolved_L = resolveCollisions(leftLabels, 12);
+const resolved_R = resolveCollisions(rightLabels, 12);
+
+const groups = [];
+
+data.forEach((d, i) => {
+  const ya = scale(d.before);
+  const yb = scale(d.after);
+  const col = colorFor(d);
+  const g = mkEl("g", { class: "row", style: "cursor:pointer" });
+
+  g.appendChild(mkEl("line", { x1: xL, y1: ya, x2: xR, y2: yb, stroke: col, "stroke-width": "1.5", "stroke-linecap": "round" }));
+  g.appendChild(mkEl("circle", { cx: xL, cy: ya, r: "3", fill: col }));
+  g.appendChild(mkEl("circle", { cx: xR, cy: yb, r: "3", fill: col }));
+
+  const hit = mkEl("line", { x1: xL, y1: ya, x2: xR, y2: yb, stroke: "transparent", "stroke-width": "12" });
+  g.appendChild(hit);
+
+  hit.addEventListener("mousemove", e => {
+    const diff = (d.after - d.before).toFixed(1);
+    const sign = d.after >= d.before ? "+" : "";
+    showTip(`<b>${d.n}</b><br>2000: ${d.before > 0 ? "+" : ""}${d.before}% &nbsp; 2022: ${d.after > 0 ? "+" : ""}${d.after}% &nbsp; <span style="color:${col}">${sign}${diff}pp</span>`, e);
+    groups.forEach((gg, j) => gg.style.opacity = j === i ? "1" : "0.1");
+  });
+  hit.addEventListener("mouseleave", () => { hideTip(); groups.forEach(gg => gg.style.opacity = "1"); });
+  svg.appendChild(g);
+  groups.push(g);
+});
+
+resolved_L.forEach(({ d, y, origY }) => {
+  const val = (d.before > 0 ? "+" : "") + d.before;
+  svg.appendChild(mkEl("text", { x: xL - 7, y: y + 3.5, "text-anchor": "end", "font-family": "JetBrains Mono", "font-size": "8.5", fill: "#2B2A27" }, `${d.n}  ${val}`));
+  if (Math.abs(y - origY) > 1.5) svg.appendChild(mkEl("line", { x1: xL - 5, y1: y, x2: xL - 5, y2: origY, stroke: "#C2C0B5", "stroke-width": "0.5" }));
+});
+resolved_R.forEach(({ d, y, origY }) => {
+  const val = (d.after > 0 ? "+" : "") + d.after;
+  svg.appendChild(mkEl("text", { x: xR + 7, y: y + 3.5, "text-anchor": "start", "font-family": "JetBrains Mono", "font-size": "8.5", fill: "#2B2A27" }, `${val}  ${d.n}`));
+  if (Math.abs(y - origY) > 1.5) svg.appendChild(mkEl("line", { x1: xR + 5, y1: y, x2: xR + 5, y2: origY, stroke: "#C2C0B5", "stroke-width": "0.5" }));
+});
+
+document.getElementById("chart").appendChild(svg);
+</script>
+</body>
+</html>
