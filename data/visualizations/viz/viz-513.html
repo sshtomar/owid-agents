@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Current Account Balance (% of GDP)</h1>
+<p class="subtitle">Surplus countries (above zero) are net exporters of capital; deficit countries are net importers. Germany's rising surplus and China's declining one are two of the defining shifts in global trade since 2000.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — BN.CAB.XOKA.GD.ZS, 2000–2024</p>
+<script>
+const series = [
+  {"n":"Germany","color":"#EA5E33","pts":[{"y":2000,"v":-1.77},{"y":2001,"v":-0.45},{"y":2002,"v":1.71},{"y":2003,"v":1.26},{"y":2004,"v":4.27},{"y":2005,"v":4.4},{"y":2006,"v":5.53},{"y":2007,"v":6.52},{"y":2008,"v":5.41},{"y":2009,"v":5.66},{"y":2010,"v":5.59},{"y":2011,"v":6.09},{"y":2012,"v":7.02},{"y":2013,"v":6.56},{"y":2014,"v":7.19},{"y":2015,"v":8.1},{"y":2016,"v":8.9},{"y":2017,"v":8.08},{"y":2018,"v":8.44},{"y":2019,"v":7.87},{"y":2020,"v":6.35},{"y":2021,"v":6.92},{"y":2022,"v":4.11},{"y":2023,"v":5.5},{"y":2024,"v":5.89}]},
+  {"n":"China","color":"#F29A44","pts":[{"y":2000,"v":1.68},{"y":2001,"v":1.28},{"y":2002,"v":2.38},{"y":2003,"v":2.56},{"y":2004,"v":3.47},{"y":2005,"v":5.71},{"y":2006,"v":8.31},{"y":2007,"v":9.8},{"y":2008,"v":9.01},{"y":2009,"v":4.69},{"y":2010,"v":3.84},{"y":2011,"v":1.77},{"y":2012,"v":2.48},{"y":2013,"v":1.52},{"y":2014,"v":2.21},{"y":2015,"v":2.6},{"y":2016,"v":1.67},{"y":2017,"v":1.5},{"y":2018,"v":0.17},{"y":2019,"v":0.62},{"y":2020,"v":1.49},{"y":2021,"v":1.63},{"y":2022,"v":2.21},{"y":2023,"v":1.41},{"y":2024,"v":2.47}]},
+  {"n":"Japan","color":"#F5D38A","pts":[{"y":2000,"v":2.59},{"y":2001,"v":1.94},{"y":2002,"v":2.56},{"y":2003,"v":3.05},{"y":2004,"v":3.68},{"y":2005,"v":3.49},{"y":2006,"v":3.76},{"y":2007,"v":4.58},{"y":2008,"v":2.75},{"y":2009,"v":2.73},{"y":2010,"v":3.8},{"y":2011,"v":2.06},{"y":2012,"v":0.95},{"y":2013,"v":0.88},{"y":2014,"v":0.73},{"y":2015,"v":3.01},{"y":2016,"v":3.86},{"y":2017,"v":4.03},{"y":2018,"v":3.44},{"y":2019,"v":3.37},{"y":2020,"v":2.89},{"y":2021,"v":3.76},{"y":2022,"v":2.03},{"y":2023,"v":3.61},{"y":2024,"v":4.62}]},
+  {"n":"Korea","color":"#8BAD72","pts":[{"y":2000,"v":1.7},{"y":2001,"v":0.38},{"y":2002,"v":0.63},{"y":2003,"v":1.55},{"y":2004,"v":3.56},{"y":2005,"v":1.26},{"y":2006,"v":0.19},{"y":2007,"v":0.86},{"y":2008,"v":0.16},{"y":2009,"v":3.37},{"y":2010,"v":2.34},{"y":2011,"v":1.27},{"y":2012,"v":3.65},{"y":2013,"v":5.39},{"y":2014,"v":5.34},{"y":2015,"v":6.83},{"y":2016,"v":6.2},{"y":2017,"v":4.4},{"y":2018,"v":4.25},{"y":2019,"v":3.41},{"y":2020,"v":4.39},{"y":2021,"v":4.32},{"y":2022,"v":1.29},{"y":2023,"v":1.76},{"y":2024,"v":5.33}]},
+  {"n":"Italy","color":"#C49A45","pts":[{"y":2000,"v":-0.27},{"y":2001,"v":0.15},{"y":2002,"v":-0.49},{"y":2003,"v":-0.77},{"y":2004,"v":-0.5},{"y":2005,"v":-0.9},{"y":2006,"v":-1.45},{"y":2007,"v":-1.36},{"y":2008,"v":-2.69},{"y":2009,"v":-1.77},{"y":2010,"v":-3.24},{"y":2011,"v":-2.74},{"y":2012,"v":-0.22},{"y":2013,"v":1.04},{"y":2014,"v":1.71},{"y":2015,"v":1.23},{"y":2016,"v":2.46},{"y":2017,"v":2.48},{"y":2018,"v":2.57},{"y":2019,"v":3.23},{"y":2020,"v":3.94},{"y":2021,"v":2.04},{"y":2022,"v":-1.83},{"y":2023,"v":0.25},{"y":2024,"v":1.1}]},
+  {"n":"Brazil","color":"#5B9E78","pts":[{"y":2000,"v":-4.05},{"y":2001,"v":-4.44},{"y":2002,"v":-1.85},{"y":2003,"v":0.39},{"y":2004,"v":1.34},{"y":2005,"v":1.31},{"y":2006,"v":0.97},{"y":2007,"v":-0.2},{"y":2008,"v":-2.1},{"y":2009,"v":-1.76},{"y":2010,"v":-3.93},{"y":2011,"v":-3.19},{"y":2012,"v":-3.76},{"y":2013,"v":-3.57},{"y":2014,"v":-4.5},{"y":2015,"v":-3.52},{"y":2016,"v":-1.7},{"y":2017,"v":-1.22},{"y":2018,"v":-2.81},{"y":2019,"v":-3.41},{"y":2020,"v":-1.64},{"y":2021,"v":-2.36},{"y":2022,"v":-2.15},{"y":2023,"v":-1.23},{"y":2024,"v":-2.99}]},
+  {"n":"India","color":"#A6C4A2","pts":[{"y":2000,"v":-0.98},{"y":2001,"v":0.29},{"y":2002,"v":1.37},{"y":2003,"v":1.44},{"y":2004,"v":0.11},{"y":2005,"v":-1.25},{"y":2006,"v":-0.99},{"y":2007,"v":-0.66},{"y":2008,"v":-2.58},{"y":2009,"v":-1.95},{"y":2010,"v":-3.25},{"y":2011,"v":-3.43},{"y":2012,"v":-5.0},{"y":2013,"v":-2.65},{"y":2014,"v":-1.34},{"y":2015,"v":-1.07},{"y":2016,"v":-0.53},{"y":2017,"v":-1.44},{"y":2018,"v":-2.43},{"y":2019,"v":-1.05},{"y":2020,"v":1.22},{"y":2021,"v":-1.06},{"y":2022,"v":-2.43},{"y":2023,"v":-0.91},{"y":2024,"v":-0.85}]},
+  {"n":"Australia","color":"#C2C0B5","pts":[{"y":2000,"v":-3.71},{"y":2001,"v":-2.1},{"y":2002,"v":-4.04},{"y":2003,"v":-6.26},{"y":2004,"v":-6.71},{"y":2005,"v":-6.22},{"y":2006,"v":-6.17},{"y":2007,"v":-7.55},{"y":2008,"v":-4.87},{"y":2009,"v":-5.21},{"y":2010,"v":-3.99},{"y":2011,"v":-3.25},{"y":2012,"v":-4.43},{"y":2013,"v":-3.24},{"y":2014,"v":-3.08},{"y":2015,"v":-4.3},{"y":2016,"v":-3.6},{"y":2017,"v":-3.01},{"y":2018,"v":-2.59},{"y":2019,"v":-0.08},{"y":2020,"v":1.64},{"y":2021,"v":2.45},{"y":2022,"v":0.25},{"y":2023,"v":-0.43},{"y":2024,"v":-2.31}]}
+];
+
+const W = 760, H = 420;
+const margin = { top: 30, right: 90, bottom: 40, left: 55 };
+const plotW = W - margin.left - margin.right;
+const plotH = H - margin.top - margin.bottom;
+
+const allYears = series[0].pts.map(p => p.y);
+const yearMin = 2000, yearMax = 2024;
+const valMin = -8, valMax = 10;
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+svg.style.cursor = "crosshair";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+const xScale = y => margin.left + (y - yearMin) / (yearMax - yearMin) * plotW;
+const yScale = v => margin.top + (valMax - v) / (valMax - valMin) * plotH;
+
+// Grid lines
+[-8, -6, -4, -2, 0, 2, 4, 6, 8, 10].forEach(v => {
+  const y = yScale(v);
+  svg.appendChild(mkEl("line", {
+    x1: margin.left, y1: y,
+    x2: W - margin.right, y2: y,
+    stroke: v === 0 ? "#C2C0B5" : "#E2E0D5",
+    "stroke-width": v === 0 ? "1" : "0.5"
+  }));
+  const lbl = mkEl("text", {
+    x: margin.left - 5, y: y + 3.5,
+    "text-anchor": "end",
+    "font-size": "9", fill: "#7A786F",
+    "font-family": "JetBrains Mono, monospace"
+  });
+  lbl.textContent = (v > 0 ? "+" : "") + v + "%";
+  svg.appendChild(lbl);
+});
+
+// Zero line label
+const zeroLbl = mkEl("text", {
+  x: W - margin.right + 4, y: yScale(0) + 3.5,
+  "text-anchor": "start",
+  "font-size": "9", fill: "#7A786F",
+  "font-family": "JetBrains Mono, monospace"
+});
+zeroLbl.textContent = "0%";
+svg.appendChild(zeroLbl);
+
+// X axis ticks
+[2000, 2005, 2010, 2015, 2020, 2024].forEach(y => {
+  const x = xScale(y);
+  svg.appendChild(mkEl("line", {
+    x1: x, y1: H - margin.bottom,
+    x2: x, y2: H - margin.bottom + 4,
+    stroke: "#C2C0B5", "stroke-width": "0.5"
+  }));
+  const lbl = mkEl("text", {
+    x: x, y: H - margin.bottom + 14,
+    "text-anchor": "middle",
+    "font-size": "9", fill: "#7A786F",
+    "font-family": "JetBrains Mono, monospace"
+  });
+  lbl.textContent = y;
+  svg.appendChild(lbl);
+});
+
+// Surplus / deficit labels
+const surplusLbl = mkEl("text", {
+  x: margin.left + 4, y: margin.top - 8,
+  "text-anchor": "start",
+  "font-size": "9", fill: "#7A786F",
+  "font-family": "JetBrains Mono, monospace"
+});
+surplusLbl.textContent = "SURPLUS";
+svg.appendChild(surplusLbl);
+
+const deficitLbl = mkEl("text", {
+  x: margin.left + 4, y: H - margin.bottom + 30,
+  "text-anchor": "start",
+  "font-size": "9", fill: "#7A786F",
+  "font-family": "JetBrains Mono, monospace"
+});
+deficitLbl.textContent = "DEFICIT";
+svg.appendChild(deficitLbl);
+
+const tip = document.getElementById("tip");
+const groups = [];
+
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 30; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i - 1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i - 1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  return sorted;
+}
+
+// Draw lines
+series.forEach((s, si) => {
+  const pts = s.pts;
+  const pathD = pts.map((p, i) =>
+    `${i === 0 ? "M" : "L"} ${xScale(p.y)} ${yScale(p.v)}`
+  ).join(" ");
+
+  const g = mkEl("g", {});
+
+  const line = mkEl("path", {
+    d: pathD,
+    stroke: s.color,
+    "stroke-width": "1.5",
+    fill: "none",
+    "stroke-linejoin": "round"
+  });
+
+  const hitPath = mkEl("path", {
+    d: pathD,
+    stroke: "transparent",
+    "stroke-width": "12",
+    fill: "none",
+    cursor: "pointer"
+  });
+
+  g.appendChild(line);
+  g.appendChild(hitPath);
+  groups.push({ g, line, s });
+
+  hitPath.addEventListener("mouseover", e => {
+    groups.forEach(({ line: l, s: ls }) => {
+      if (ls.n !== s.n) l.setAttribute("opacity", "0.1");
+    });
+    line.setAttribute("stroke-width", "3");
+    // Find nearest year
+    const rect = svg.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const ratio = (mx - margin.left) / plotW;
+    const yearIdx = Math.round(ratio * (pts.length - 1));
+    const idx = Math.max(0, Math.min(pts.length - 1, yearIdx));
+    const p = pts[idx];
+    tip.textContent = `${s.n} ${p.y}: ${p.v > 0 ? "+" : ""}${p.v.toFixed(1)}%`;
+    tip.style.opacity = "1";
+    tip.style.left = (e.clientX + 12) + "px";
+    tip.style.top = (e.clientY - 20) + "px";
+  });
+  hitPath.addEventListener("mousemove", e => {
+    const rect = svg.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const ratio = (mx - margin.left) / plotW;
+    const yearIdx = Math.round(ratio * (pts.length - 1));
+    const idx = Math.max(0, Math.min(pts.length - 1, yearIdx));
+    const p = pts[idx];
+    tip.textContent = `${s.n} ${p.y}: ${p.v > 0 ? "+" : ""}${p.v.toFixed(1)}%`;
+    tip.style.left = (e.clientX + 12) + "px";
+    tip.style.top = (e.clientY - 20) + "px";
+  });
+  hitPath.addEventListener("mouseout", () => {
+    groups.forEach(({ line: l }) => l.setAttribute("opacity", "1"));
+    line.setAttribute("stroke-width", "1.5");
+    tip.style.opacity = "0";
+  });
+
+  svg.appendChild(g);
+});
+
+// Endpoint labels with collision resolution
+const labelItems = series.map(s => {
+  const last = s.pts[s.pts.length - 1];
+  return { n: s.n, color: s.color, y: yScale(last.v), v: last.v };
+});
+
+const resolved = resolveCollisions(labelItems, 13);
+resolved.forEach(item => {
+  const lbl = mkEl("text", {
+    x: W - margin.right + 6, y: item.y + 3.5,
+    "text-anchor": "start",
+    "font-size": "9.5", fill: item.color
+  });
+  lbl.textContent = item.n;
+  svg.appendChild(lbl);
+});
+</script>
+</body></html>
