@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 540px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Lifetime Risk of Maternal Death, 2023</h1>
+<p class="subtitle">Probability (%) that a 15-year-old woman will die from a maternal cause during her lifetime. In Chad, 1 in 24 women faces this risk. In high-income countries, the figure rounds to zero.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — Lifetime risk of maternal death (SH.MMR.RISK.ZS)</p>
+<script>
+// Data from dataset wb--SH-MMR-RISK-ZS, 2023 values, top 25 countries by risk
+const data = [
+  {"n":"Chad","y":2023,"v":4.225,"v2000":8.471},{"n":"Afghanistan","y":2023,"v":2.469,"v2000":10.166},
+  {"n":"DR Congo","y":2023,"v":2.463,"v2000":3.556},{"n":"Benin","y":2023,"v":2.27,"v2000":3.018},
+  {"n":"Guinea","y":2023,"v":2.119,"v2000":5.285},{"n":"Guinea-Bissau","y":2023,"v":1.887,"v2000":6.862},
+  {"n":"Burundi","y":2023,"v":1.763,"v2000":4.856},{"n":"Cote d'Ivoire","y":2023,"v":1.49,"v2000":2.156},
+  {"n":"Gambia","y":2023,"v":1.388,"v2000":3.461},{"n":"Cameroon","y":2023,"v":1.129,"v2000":1.973},
+  {"n":"Eritrea","y":2023,"v":1.064,"v2000":4.012},{"n":"Burkina Faso","y":2023,"v":0.98,"v2000":3.009},
+  {"n":"Congo, Rep.","y":2023,"v":0.955,"v2000":1.726},{"n":"Angola","y":2023,"v":0.948,"v2000":3.547},
+  {"n":"Djibouti","y":2023,"v":0.887,"v2000":2.07},{"n":"Ethiopia","y":2023,"v":0.874,"v2000":4.016},
+  {"n":"Equatorial Guinea","y":2023,"v":0.853,"v2000":1.724},{"n":"Haiti","y":2023,"v":0.808,"v2000":2.055},
+  {"n":"Bolivia","y":2023,"v":0.733,"v2000":2.059},{"n":"Ghana","y":2023,"v":0.725,"v2000":1.645},
+  {"n":"Comoros","y":2023,"v":0.656,"v2000":1.602},{"n":"Gabon","y":2023,"v":0.639,"v2000":0.986},
+  {"n":"Cambodia","y":2023,"v":0.619,"v2000":1.943},{"n":"Guyana","y":2023,"v":0.595,"v2000":0.979},
+  {"n":"Bhutan","y":2023,"v":0.579,"v2000":4.082}
+];
+
+const W = 680, H = 580;
+const pad = { left: 128, right: 100, top: 30, bottom: 24 };
+const barH = 15, barGap = 7;
+const totalH = data.length * (barH + barGap) + pad.top + pad.bottom;
+
+const maxV = 4.5;
+const xScale = v => pad.left + v / maxV * (W - pad.left - pad.right);
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${totalH}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs = {}) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+function colorFor(v) {
+  if (v >= 3.0) return "#B34B3B";
+  if (v >= 2.0) return "#C4715A";
+  if (v >= 1.5) return "#C49A45";
+  if (v >= 1.0) return "#8BAD72";
+  if (v >= 0.5) return "#5B9E78";
+  return "#3D7A5A";
+}
+
+// Grid lines
+[1, 2, 3, 4].forEach(v => {
+  if (v > maxV) return;
+  const x = xScale(v);
+  svg.appendChild(mkEl("line", { x1: x, y1: pad.top, x2: x, y2: totalH - pad.bottom, stroke: "#E2E0D5", "stroke-width": "0.5" }));
+  const t = mkEl("text", { x, y: pad.top - 6, "text-anchor": "middle", "font-family": "'JetBrains Mono', monospace", "font-size": "9", fill: "#7A786F" });
+  t.textContent = v + "%";
+  svg.appendChild(t);
+});
+
+// X baseline
+svg.appendChild(mkEl("line", { x1: pad.left, y1: pad.top, x2: pad.left, y2: totalH - pad.bottom, stroke: "#C2C0B5", "stroke-width": "1" }));
+
+const tip = document.getElementById("tip");
+function showTip(text, e) { tip.textContent = text; tip.style.opacity = "1"; tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY - 24) + "px"; }
+function hideTip() { tip.style.opacity = "0"; }
+
+const bars = [];
+
+data.forEach((d, i) => {
+  const y = pad.top + i * (barH + barGap);
+  const bw = xScale(d.v) - pad.left;
+  const color = colorFor(d.v);
+
+  const g = mkEl("g", { cursor: "pointer" });
+  svg.appendChild(g);
+
+  // Main bar
+  g.appendChild(mkEl("rect", { x: pad.left, y, width: bw, height: barH, fill: color, opacity: "0.9" }));
+
+  // 2000 comparison dot
+  if (d.v2000 !== null) {
+    const x2000 = xScale(d.v2000);
+    if (x2000 > pad.left && x2000 < W - pad.right + 20) {
+      g.appendChild(mkEl("line", {
+        x1: x2000, y1: y + 2, x2: x2000, y2: y + barH - 2,
+        stroke: "#9A9890", "stroke-width": "1.5", "stroke-dasharray": "2,2"
+      }));
+    }
+  }
+
+  // Country label
+  const lbl = mkEl("text", { x: pad.left - 5, y: y + barH - 4, "text-anchor": "end", "font-size": "9.5", fill: "#2B2A27" });
+  lbl.textContent = d.n;
+  g.appendChild(lbl);
+
+  // Value label
+  const vLbl = mkEl("text", { x: xScale(d.v) + 5, y: y + barH - 4, "text-anchor": "start", "font-family": "'JetBrains Mono', monospace", "font-size": "9", fill: "#7A786F" });
+  vLbl.textContent = d.v.toFixed(2) + "%";
+  g.appendChild(vLbl);
+
+  bars.push({ g, d });
+
+  g.addEventListener("mouseenter", e => {
+    bars.forEach(b => b.g.setAttribute("opacity", b.d === d ? "1" : "0.3"));
+    const v2000Str = d.v2000 ? ` (was ${d.v2000.toFixed(2)}% in 2000)` : "";
+    showTip(`${d.n}: ${d.v.toFixed(3)}% lifetime risk${v2000Str}`, e);
+  });
+  g.addEventListener("mousemove", e => { tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY - 24) + "px"; });
+  g.addEventListener("mouseleave", () => { hideTip(); bars.forEach(b => b.g.setAttribute("opacity", "1")); });
+});
+
+// Legend for the dashed line
+const ly = totalH - 10;
+svg.appendChild(mkEl("line", { x1: pad.left, y1: ly - 4, x2: pad.left + 20, y2: ly - 4, stroke: "#9A9890", "stroke-width": "1.5", "stroke-dasharray": "2,2" }));
+const lt = mkEl("text", { x: pad.left + 24, y: ly, "font-family": "'JetBrains Mono', monospace", "font-size": "8.5", fill: "#7A786F" });
+lt.textContent = "dashed = 2000 value";
+svg.appendChild(lt);
+</script>
+</body></html>
