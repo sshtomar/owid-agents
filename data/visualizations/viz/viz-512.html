@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head>
+<body>
+<h1>Coal's Fading Economic Weight</h1>
+<p class="subtitle">Revenue from coal mining as a share of GDP, 1990–2021. All major coal economies saw a sharp spike around 2008 (driven by global commodity prices) followed by a decline. Hover a line to isolate it.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — Coal rents (% of GDP)</p>
+<script>
+const data = [{"n":"China","pts":[{"y":1990,"v":1.705},{"y":1991,"v":1.348},{"y":1992,"v":0.699},{"y":1993,"v":0.143},{"y":1994,"v":0.065},{"y":1995,"v":0.456},{"y":1996,"v":0.129},{"y":1997,"v":0.085},{"y":1998,"v":0.15},{"y":1999,"v":0.071},{"y":2000,"v":0.146},{"y":2001,"v":0.802},{"y":2002,"v":0.264},{"y":2003,"v":0.22},{"y":2004,"v":2.482},{"y":2005,"v":1.845},{"y":2006,"v":1.843},{"y":2007,"v":2.102},{"y":2008,"v":4.953},{"y":2009,"v":1.71},{"y":2010,"v":2.741},{"y":2011,"v":3.531},{"y":2012,"v":1.778},{"y":2013,"v":1.082},{"y":2014,"v":0.795},{"y":2015,"v":0.405},{"y":2016,"v":0.413},{"y":2017,"v":0.538},{"y":2018,"v":0.583},{"y":2019,"v":0.448},{"y":2020,"v":0.36},{"y":2021,"v":0.608}]},{"n":"India","pts":[{"y":1990,"v":0.768},{"y":1991,"v":0.974},{"y":1992,"v":0.841},{"y":1993,"v":0.612},{"y":1994,"v":0.574},{"y":1995,"v":0.864},{"y":1996,"v":0.774},{"y":1997,"v":0.664},{"y":1998,"v":0.529},{"y":1999,"v":0.368},{"y":2000,"v":0.494},{"y":2001,"v":0.804},{"y":2002,"v":0.569},{"y":2003,"v":0.574},{"y":2004,"v":1.358},{"y":2005,"v":1.098},{"y":2006,"v":1.103},{"y":2007,"v":1.189},{"y":2008,"v":2.844},{"y":2009,"v":1.388},{"y":2010,"v":1.634},{"y":2011,"v":2.01},{"y":2012,"v":1.484},{"y":2013,"v":1.213},{"y":2014,"v":0.983},{"y":2015,"v":0.768},{"y":2016,"v":0.813},{"y":2017,"v":0.944},{"y":2018,"v":1.162},{"y":2019,"v":0.832},{"y":2020,"v":0.7},{"y":2021,"v":1.28}]},{"n":"Indonesia","pts":[{"y":1990,"v":0.064},{"y":1991,"v":0.065},{"y":1992,"v":0.061},{"y":1993,"v":0.017},{"y":1994,"v":0.016},{"y":1995,"v":0.093},{"y":1996,"v":0.049},{"y":1997,"v":0.031},{"y":1998,"v":0.153},{"y":1999,"v":0.063},{"y":2000,"v":0.145},{"y":2001,"v":0.549},{"y":2002,"v":0.208},{"y":2003,"v":0.176},{"y":2004,"v":1.442},{"y":2005,"v":1.049},{"y":2006,"v":1.205},{"y":2007,"v":1.752},{"y":2008,"v":3.716},{"y":2009,"v":1.378},{"y":2010,"v":2.017},{"y":2011,"v":3.045},{"y":2012,"v":1.763},{"y":2013,"v":1.307},{"y":2014,"v":1.071},{"y":2015,"v":0.618},{"y":2016,"v":0.656},{"y":2017,"v":0.852},{"y":2018,"v":1.072},{"y":2019,"v":0.8},{"y":2020,"v":0.672},{"y":2021,"v":1.223}]},{"n":"Australia","pts":[{"y":1990,"v":0.372},{"y":1991,"v":0.353},{"y":1992,"v":0.259},{"y":1993,"v":0.14},{"y":1994,"v":0.055},{"y":1995,"v":0.172},{"y":1996,"v":0.111},{"y":1997,"v":0.103},{"y":1998,"v":0.175},{"y":1999,"v":0.107},{"y":2000,"v":0.184},{"y":2001,"v":0.635},{"y":2002,"v":0.403},{"y":2003,"v":0.23},{"y":2004,"v":0.934},{"y":2005,"v":1.005},{"y":2006,"v":1.073},{"y":2007,"v":0.862},{"y":2008,"v":2.959},{"y":2009,"v":1.499},{"y":2010,"v":2.014},{"y":2011,"v":2.353},{"y":2012,"v":1.192},{"y":2013,"v":0.813},{"y":2014,"v":0.753},{"y":2015,"v":0.467},{"y":2016,"v":0.595},{"y":2017,"v":0.778},{"y":2018,"v":0.797},{"y":2019,"v":0.692},{"y":2020,"v":0.545},{"y":2021,"v":0.786}]},{"n":"Kazakhstan","pts":[{"y":1990,"v":2.934},{"y":1991,"v":2.875},{"y":1992,"v":2.011},{"y":1993,"v":1.138},{"y":1994,"v":0.766},{"y":1995,"v":1.096},{"y":1996,"v":0.877},{"y":1997,"v":0.636},{"y":1998,"v":0.546},{"y":1999,"v":0.284},{"y":2000,"v":0.763},{"y":2001,"v":1.7},{"y":2002,"v":0.839},{"y":2003,"v":0.738},{"y":2004,"v":2.867},{"y":2005,"v":1.887},{"y":2006,"v":1.569},{"y":2007,"v":1.507},{"y":2008,"v":4.768},{"y":2009,"v":1.774},{"y":2010,"v":2.448},{"y":2011,"v":2.474},{"y":2012,"v":1.163},{"y":2013,"v":0.54},{"y":2014,"v":0.518},{"y":2015,"v":0.428},{"y":2016,"v":0.688},{"y":2017,"v":0.838},{"y":2018,"v":0.933},{"y":2019,"v":0.657},{"y":2020,"v":0.57},{"y":2021,"v":0.849}]},{"n":"Colombia","pts":[{"y":1990,"v":0.318},{"y":1991,"v":0.274},{"y":1992,"v":0.156},{"y":1993,"v":0.034},{"y":1994,"v":0.015},{"y":1995,"v":0.093},{"y":1996,"v":0.032},{"y":1997,"v":0.018},{"y":1998,"v":0.018},{"y":1999,"v":0.006},{"y":2000,"v":0.006},{"y":2001,"v":0.092},{"y":2002,"v":0.019},{"y":2003,"v":0.013},{"y":2004,"v":1.068},{"y":2005,"v":0.596},{"y":2006,"v":0.667},{"y":2007,"v":1.008},{"y":2008,"v":2.521},{"y":2009,"v":0.694},{"y":2010,"v":1.275},{"y":2011,"v":1.778},{"y":2012,"v":1.032},{"y":2013,"v":0.731},{"y":2014,"v":0.592},{"y":2015,"v":0.571},{"y":2016,"v":0.708},{"y":2017,"v":0.86},{"y":2018,"v":0.871},{"y":2019,"v":0.666},{"y":2020,"v":0.39},{"y":2021,"v":0.726}]},{"n":"Bosnia and Herzegovina","pts":[{"y":1994,"v":0.017},{"y":1995,"v":0.068},{"y":1996,"v":0.038},{"y":1997,"v":0.039},{"y":1998,"v":0.086},{"y":1999,"v":0.015},{"y":2000,"v":0.138},{"y":2001,"v":0.449},{"y":2002,"v":0.141},{"y":2003,"v":0.129},{"y":2004,"v":1.025},{"y":2005,"v":0.614},{"y":2006,"v":0.618},{"y":2007,"v":0.816},{"y":2008,"v":2.377},{"y":2009,"v":0.773},{"y":2010,"v":1.419},{"y":2011,"v":1.859},{"y":2012,"v":0.832},{"y":2013,"v":0.39},{"y":2014,"v":0.258},{"y":2015,"v":0.197},{"y":2016,"v":0.236},{"y":2017,"v":0.302},{"y":2018,"v":0.323},{"y":2019,"v":0.22},{"y":2020,"v":0.184},{"y":2021,"v":0.302}]},{"n":"Botswana","pts":[{"y":1990,"v":0.377},{"y":1991,"v":0.348},{"y":1992,"v":0.339},{"y":1993,"v":0.241},{"y":1994,"v":0.25},{"y":1995,"v":0.323},{"y":1996,"v":0.234},{"y":1997,"v":0.184},{"y":1998,"v":0.167},{"y":1999,"v":0.101},{"y":2000,"v":0.139},{"y":2001,"v":0.252},{"y":2002,"v":0.171},{"y":2003,"v":0.122},{"y":2004,"v":0.347},{"y":2005,"v":0.268},{"y":2006,"v":0.286},{"y":2007,"v":0.328},{"y":2008,"v":0.765},{"y":2009,"v":0.221},{"y":2010,"v":0.431},{"y":2011,"v":0.368},{"y":2012,"v":0.509},{"y":2013,"v":0.407},{"y":2014,"v":0.313},{"y":2015,"v":0.307},{"y":2016,"v":0.279},{"y":2017,"v":0.413},{"y":2018,"v":0.514},{"y":2019,"v":0.327},{"y":2020,"v":0.276},{"y":2021,"v":0.5}]}];
+
+const COLORS = ["#EA5E33","#F29A44","#5B9E78","#C4715A","#8BAD72","#C49A45","#A6C4A2","#7A786F"];
+
+const W = 820, H = 460;
+const margin = { top: 36, right: 155, bottom: 36, left: 50 };
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+svg.style.cursor = "crosshair";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs, text) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+const yearMin = 1990, yearMax = 2021;
+const valMin = 0, valMax = 5.5;
+
+const xScale = y => margin.left + (y - yearMin) / (yearMax - yearMin) * (W - margin.left - margin.right);
+const yScale = v => margin.top + (valMax - v) / (valMax - valMin) * (H - margin.top - margin.bottom);
+
+// Grid lines
+[0, 1, 2, 3, 4, 5].forEach(v => {
+  svg.appendChild(mkEl("line", { x1: margin.left, y1: yScale(v), x2: W - margin.right, y2: yScale(v), stroke: "#E2E0D5", "stroke-width": "0.5" }));
+  svg.appendChild(mkEl("text", { x: margin.left - 6, y: yScale(v) + 3.5, "text-anchor": "end", "font-size": "9", "font-family": "JetBrains Mono, monospace", fill: "#7A786F" }, v + "%"));
+});
+
+// Year axis labels
+[1990, 1995, 2000, 2005, 2010, 2015, 2021].forEach(y => {
+  const x = xScale(y);
+  svg.appendChild(mkEl("line", { x1: x, y1: H - margin.bottom, x2: x, y2: H - margin.bottom + 4, stroke: "#C2C0B5", "stroke-width": "0.5" }));
+  svg.appendChild(mkEl("text", { x, y: H - margin.bottom + 13, "text-anchor": "middle", "font-size": "9", "font-family": "JetBrains Mono, monospace", fill: "#7A786F" }, y));
+});
+
+// 2008 annotation
+const x2008 = xScale(2008);
+svg.appendChild(mkEl("line", { x1: x2008, y1: margin.top, x2: x2008, y2: H - margin.bottom, stroke: "#C2C0B5", "stroke-dasharray": "3,3", "stroke-width": "0.8" }));
+svg.appendChild(mkEl("text", { x: x2008 + 3, y: margin.top + 10, "font-size": "9", "font-family": "JetBrains Mono, monospace", fill: "#9A9890" }, "2008 price spike"));
+
+// Collision resolution for endpoint labels
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 30; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i - 1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i - 1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  const lo = margin.top, hi = H - margin.bottom;
+  sorted.forEach(it => { it.y = Math.max(lo, Math.min(hi, it.y)); });
+  return sorted;
+}
+
+const endLabels = data.map((d, i) => {
+  const lastPt = d.pts[d.pts.length - 1];
+  return { d, i, y: yScale(lastPt.v), oy: yScale(lastPt.v) };
+});
+resolveCollisions(endLabels, 11);
+const labelMap = new Map(endLabels.map(l => [l.d.n, l.y]));
+
+const tip = document.getElementById("tip");
+const groups = [];
+
+data.forEach((d, i) => {
+  const col = COLORS[i % COLORS.length];
+  const g = mkEl("g", {});
+
+  const pathD = d.pts.map((p, j) => `${j === 0 ? "M" : "L"} ${xScale(p.y)} ${yScale(p.v)}`).join(" ");
+  g.appendChild(mkEl("path", { d: pathD, stroke: col, "stroke-width": "1.8", fill: "none", "stroke-linejoin": "round", "stroke-linecap": "round" }));
+
+  // Endpoint label with leader line if shifted
+  const ly = labelMap.get(d.n);
+  const lastPt = d.pts[d.pts.length - 1];
+  const actualY = yScale(lastPt.v);
+  if (Math.abs(ly - actualY) > 2) {
+    g.appendChild(mkEl("line", { x1: W - margin.right + 3, y1: actualY, x2: W - margin.right + 7, y2: ly, stroke: "#C2C0B5", "stroke-width": "0.5" }));
+  }
+  const lbl = mkEl("text", { x: W - margin.right + 10, y: ly + 3.5, "text-anchor": "start", "font-size": "9.5", fill: col });
+  lbl.textContent = `${lastPt.v.toFixed(2)}%  ${d.n}`;
+  g.appendChild(lbl);
+
+  // Hit path
+  const hit = mkEl("path", { d: pathD, stroke: "transparent", "stroke-width": "12", fill: "none", cursor: "pointer" });
+  hit.addEventListener("mouseenter", e => {
+    groups.forEach(gg => gg.style.opacity = "0.1");
+    g.style.opacity = "1";
+    tip.style.opacity = "1";
+  });
+  hit.addEventListener("mousemove", e => {
+    const rect = svg.getBoundingClientRect();
+    const mx = (e.clientX - rect.left) * (W / rect.width);
+    const year = Math.round(yearMin + (mx - margin.left) / (W - margin.left - margin.right) * (yearMax - yearMin));
+    const clampedY = Math.max(yearMin, Math.min(yearMax, year));
+    const pt = d.pts.find(p => p.y === clampedY) || d.pts.reduce((best, p) => Math.abs(p.y - clampedY) < Math.abs(best.y - clampedY) ? p : best);
+    tip.textContent = `${d.n} (${pt.y}): ${pt.v.toFixed(3)}% of GDP`;
+    tip.style.left = (e.clientX + 12) + "px";
+    tip.style.top = (e.clientY - 20) + "px";
+  });
+  hit.addEventListener("mouseleave", () => {
+    groups.forEach(gg => gg.style.opacity = "1");
+    tip.style.opacity = "0";
+  });
+  g.appendChild(hit);
+  groups.push(g);
+  svg.appendChild(g);
+});
+</script>
+</body></html>
