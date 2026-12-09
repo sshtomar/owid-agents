@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 540px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Persistence to Last Grade of Primary School</h1>
+<p class="subtitle">Share of students entering primary school who reach the final grade (% of cohort). Comparing ~1985–1995 to 2015–2023. Lines slope up = more children completing primary education.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — Persistence to Last Grade of Primary (SE.PRM.PRSL.ZS)</p>
+<script>
+// Data exported from notebook -- do not modify
+const data = [{"n":"Burkina Faso","a":73.6,"b":31.0},{"n":"Burundi","a":82.5,"b":49.7},{"n":"Ethiopia","a":49.8,"b":50.5},{"n":"Cameroon","a":67.5,"b":61.8},{"n":"Bangladesh","a":46.7,"b":66.2},{"n":"Chad","a":30.8,"b":73.0},{"n":"Congo, Dem. Rep.","a":63.6,"b":73.3},{"n":"India","a":52.7,"b":74.2},{"n":"Cambodia","a":39.2,"b":79.7},{"n":"Brazil","a":71.7,"b":80.6},{"n":"Guatemala","a":35.5,"b":86.6},{"n":"France","a":99.5,"b":98.0},{"n":"Hungary","a":96.8,"b":98.3},{"n":"Finland","a":97.2,"b":99.3},{"n":"Chile","a":77.3,"b":99.6},{"n":"Egypt, Arab Rep.","a":95.4,"b":99.8},{"n":"Bulgaria","a":95.2,"b":99.8}];
+
+const W = 700, H = 580;
+const pad = { left: 130, right: 140, top: 48, bottom: 24 };
+const minV = 25, maxV = 103;
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+const scale = v => pad.top + (maxV - v) / (maxV - minV) * (H - pad.top - pad.bottom);
+const xL = pad.left, xR = W - pad.right;
+
+// Axes
+svg.appendChild(mkEl("line", { x1: xL, y1: pad.top, x2: xL, y2: H - pad.bottom, stroke: "#C2C0B5", "stroke-width": "1" }));
+svg.appendChild(mkEl("line", { x1: xR, y1: pad.top, x2: xR, y2: H - pad.bottom, stroke: "#C2C0B5", "stroke-width": "1" }));
+
+// Column headers
+const hdrAttrs = { "font-family": "JetBrains Mono, monospace", "font-size": "10", fill: "#7A786F", "font-weight": "500" };
+const h1 = mkEl("text", { ...hdrAttrs, x: xL, "text-anchor": "middle" });
+h1.textContent = "~1990";
+svg.appendChild(h1);
+h1.setAttribute("y", pad.top - 14);
+
+const h2 = mkEl("text", { ...hdrAttrs, x: xR, "text-anchor": "middle" });
+h2.textContent = "~2020";
+svg.appendChild(h2);
+h2.setAttribute("y", pad.top - 14);
+
+// Color by change
+function colorForChange(d) {
+  const chg = d.b - d.a;
+  if (chg > 30) return "#3D7A5A";
+  if (chg > 15) return "#5B9E78";
+  if (chg > 5)  return "#8BAD72";
+  if (chg > -5) return "#C49A45";
+  if (chg > -20) return "#C4715A";
+  return "#B34B3B";
+}
+
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 40; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i-1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i-1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  return sorted;
+}
+
+const groups = [];
+
+data.forEach(d => {
+  const color = colorForChange(d);
+  const ya = scale(d.a), yb = scale(d.b);
+
+  const g = mkEl("g", {});
+  g.style.cursor = "pointer";
+
+  const line = mkEl("line", {
+    x1: xL, y1: ya, x2: xR, y2: yb,
+    stroke: color, "stroke-width": "1.5"
+  });
+  g.appendChild(line);
+
+  // Dots
+  g.appendChild(mkEl("circle", { cx: xL, cy: ya, r: "3", fill: color }));
+  g.appendChild(mkEl("circle", { cx: xR, cy: yb, r: "3", fill: color }));
+
+  // Hit area
+  const hit = mkEl("line", {
+    x1: xL, y1: ya, x2: xR, y2: yb,
+    stroke: "transparent", "stroke-width": "12"
+  });
+  g.appendChild(hit);
+
+  svg.appendChild(g);
+  groups.push({ g, line, d, color, ya, yb });
+});
+
+// Left labels
+const leftItems = data.map(d => ({ name: d.n, val: d.a, color: colorForChange(d), origY: scale(d.a), y: scale(d.a) }));
+const resolvedL = resolveCollisions(leftItems, 12);
+const clampT = pad.top + 2, clampB = H - pad.bottom - 2;
+resolvedL.forEach(item => { item.y = Math.max(clampT, Math.min(clampB, item.y)); });
+resolvedL.forEach(item => {
+  if (Math.abs(item.y - item.origY) > 2) {
+    svg.appendChild(mkEl("line", { x1: xL - 2, y1: item.origY, x2: xL - 2, y2: item.y, stroke: item.color, "stroke-width": "0.5", opacity: "0.4" }));
+  }
+  const shortName = item.name === "Congo, Dem. Rep." ? "Dem. Rep. Congo" :
+                    item.name === "Egypt, Arab Rep." ? "Egypt" : item.name;
+  const lbl = mkEl("text", { x: xL - 8, y: item.y + 3.5, "text-anchor": "end", "font-family": "Inter, sans-serif", "font-size": "9", fill: item.color });
+  lbl.textContent = `${shortName}  ${item.val.toFixed(0)}%`;
+  svg.appendChild(lbl);
+});
+
+// Right labels
+const rightItems = data.map(d => ({ name: d.n, val: d.b, color: colorForChange(d), origY: scale(d.b), y: scale(d.b) }));
+const resolvedR = resolveCollisions(rightItems, 12);
+resolvedR.forEach(item => { item.y = Math.max(clampT, Math.min(clampB, item.y)); });
+resolvedR.forEach(item => {
+  if (Math.abs(item.y - item.origY) > 2) {
+    svg.appendChild(mkEl("line", { x1: xR + 2, y1: item.origY, x2: xR + 2, y2: item.y, stroke: item.color, "stroke-width": "0.5", opacity: "0.4" }));
+  }
+  const shortName = item.name === "Congo, Dem. Rep." ? "Dem. Rep. Congo" :
+                    item.name === "Egypt, Arab Rep." ? "Egypt" : item.name;
+  const lbl = mkEl("text", { x: xR + 8, y: item.y + 3.5, "font-family": "Inter, sans-serif", "font-size": "9", fill: item.color });
+  lbl.textContent = `${item.val.toFixed(0)}%  ${shortName}`;
+  svg.appendChild(lbl);
+});
+
+// Tooltip
+const tip = document.getElementById("tip");
+groups.forEach(({ g, line, d, color }) => {
+  const hit = g.children[3];
+  hit.addEventListener("mouseenter", () => {
+    groups.forEach(other => {
+      const isMe = other.d.n === d.n;
+      other.line.style.opacity = isMe ? "1" : "0.08";
+      other.line.style.strokeWidth = isMe ? "2.5" : "1.5";
+    });
+  });
+  hit.addEventListener("mousemove", e => {
+    const chg = d.b - d.a;
+    tip.textContent = `${d.n}: ${d.a.toFixed(0)}% → ${d.b.toFixed(0)}% (${chg >= 0 ? "+" : ""}${chg.toFixed(0)} pp)`;
+    tip.style.left = (e.clientX + 12) + "px";
+    tip.style.top = (e.clientY - 20) + "px";
+    tip.style.opacity = "1";
+  });
+  hit.addEventListener("mouseleave", () => {
+    groups.forEach(other => {
+      other.line.style.opacity = "1";
+      other.line.style.strokeWidth = "1.5";
+    });
+    tip.style.opacity = "0";
+  });
+});
+
+// Legend
+const legendData = [
+  { color: "#3D7A5A", label: "> +30 pp" },
+  { color: "#5B9E78", label: "+15 to +30 pp" },
+  { color: "#8BAD72", label: "+5 to +15 pp" },
+  { color: "#C49A45", label: "±5 pp" },
+  { color: "#C4715A", label: "-5 to -20 pp" },
+  { color: "#B34B3B", label: "> -20 pp" },
+];
+let lx = xL;
+legendData.forEach(item => {
+  const r = mkEl("rect", { x: lx, y: pad.top - 30, width: 8, height: 8, fill: item.color, rx: "1" });
+  svg.appendChild(r);
+  const t = mkEl("text", { x: lx + 11, y: pad.top - 23, "font-family": "JetBrains Mono, monospace", "font-size": "8", fill: "#7A786F" });
+  t.textContent = item.label;
+  svg.appendChild(t);
+  lx += 72;
+});
+</script>
+</body></html>
