@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 540px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Female Life Expectancy at Birth, 1960–2024</h1>
+<p class="subtitle">Women live longer than men almost everywhere. China's female life expectancy surged from 35 years in 1960 to 81 years today. Japan leads at 87 years; Kenya's curve dips in the 1990s, a visible scar from the HIV/AIDS crisis, before recovering.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — Life Expectancy at Birth, Female (SP.DYN.LE00.FE.IN)</p>
+<script>
+// s = values every 5 years from y0
+const data = [
+  {"n":"Japan","s":[70.2,72.9,74.7,76.9,78.8,80.5,81.9,82.8,84.6,85.5,86.3,87.0,87.7,87.1],"y0":1960,"step":5,"col":"#EA5E33"},
+  {"n":"France","s":[73.3,74.5,75.5,76.9,78.2,79.5,80.8,81.9,83,83.8,85.3,85.6,85.3,85.9],"y0":1960,"step":5,"col":"#F29A44"},
+  {"n":"Korea, Rep.","s":[65.8,68.2,70.4,73.2,75.9,77.9,79.7,81.6,83.6,85.2,86.5,86.6],"y0":1970,"step":5,"col":"#C49A45"},
+  {"n":"Kenya","s":[49.9,53.4,55.6,58.4,61.1,62.6,60.0,56.9,56.8,59.5,62.6,64.3,64.2],"y0":1960,"step":5,"col":"#5B9E78"},
+  {"n":"Brazil","s":[55.5,57.7,59.8,62.0,64.2,66.4,68.7,70.9,73.0,75.3,77.3,78.5,77.6,79.1],"y0":1960,"step":5,"col":"#3D7A5A"},
+  {"n":"China","s":[34.9,55.2,58.8,63.1,66.5,68.9,70.6,73.0,74.9,76.8,78.3,79.8,81.0,81.0],"y0":1960,"step":5,"col":"#8BAD72"},
+  {"n":"Indonesia","s":[48.6,47.0,55.6,58.5,60.8,63.3,65.1,66.9,68.0,69.3,70.2,71.5,71.1,73.4],"y0":1960,"step":5,"col":"#C4715A"},
+  {"n":"India","s":[44.9,45.0,48.0,50.3,53.5,56.7,59.4,61.4,63.8,66.4,68.8,70.9,71.9,73.9],"y0":1960,"step":5,"col":"#B34B3B"},
+  {"n":"Ethiopia","s":[43.3,45.0,45.6,42.2,46.4,39.8,46.8,49.1,51.6,55.7,62.0,66.4,69.4,71.0],"y0":1960,"step":5,"col":"#A6C4A2"},
+  {"n":"Afghanistan","s":[33.5,35.9,38.3,40.8,41.4,37.1,47.7,53.7,56.6,59.6,62.3,64.2,64.7,67.8],"y0":1960,"step":5,"col":"#9A9890"}
+];
+
+const W = 800, H = 480;
+const margin = { top: 36, right: 140, bottom: 36, left: 50 };
+const iW = W - margin.left - margin.right;
+const iH = H - margin.top - margin.bottom;
+
+const yearMin = 1960, yearMax = 2024;
+const valMin = 25, valMax = 92;
+
+const xScale = yr => margin.left + (yr - yearMin) / (yearMax - yearMin) * iW;
+const yScale = v => margin.top + (valMax - v) / (valMax - valMin) * iH;
+
+function mkEl(tag, attrs) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 30; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i-1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i-1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  for (const item of sorted) {
+    item.y = Math.max(margin.top + 6, Math.min(H - margin.bottom - 6, item.y));
+  }
+  return sorted;
+}
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+// Grid lines
+[30, 40, 50, 60, 70, 80, 90].forEach(v => {
+  svg.appendChild(mkEl("line", { x1: margin.left, y1: yScale(v), x2: W - margin.right, y2: yScale(v), stroke: "#E2E0D5", "stroke-width": "0.5" }));
+  svg.appendChild(mkEl("text", { x: margin.left - 6, y: yScale(v) + 3.5, "text-anchor": "end", fill: "#9A9890", "font-family": "JetBrains Mono, monospace", "font-size": "9" })).textContent = v;
+});
+
+// X axis years
+[1960, 1970, 1980, 1990, 2000, 2010, 2020].forEach(yr => {
+  svg.appendChild(mkEl("text", { x: xScale(yr), y: H - 8, "text-anchor": "middle", fill: "#9A9890", "font-family": "JetBrains Mono, monospace", "font-size": "9" })).textContent = yr;
+});
+
+const tip = document.getElementById("tip");
+function showTip(text, e) { tip.textContent = text; tip.style.opacity = "1"; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY - 20) + "px"; }
+function hideTip() { tip.style.opacity = "0"; }
+
+const allGroups = [];
+
+// Build point list from series data
+function getPoints(d) {
+  const pts = [];
+  for (let i = 0; i < d.s.length; i++) {
+    const yr = d.y0 + i * d.step;
+    if (yr <= yearMax) pts.push({ year: yr, value: d.s[i] });
+  }
+  return pts;
+}
+
+data.forEach(d => {
+  const pts = getPoints(d);
+  if (!pts.length) return;
+  const pathD = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${xScale(p.year).toFixed(1)} ${yScale(p.value).toFixed(1)}`).join(" ");
+  const g = mkEl("g", {});
+
+  const line = mkEl("path", { d: pathD, stroke: d.col, "stroke-width": "1.8", fill: "none", "stroke-linejoin": "round" });
+  g.appendChild(line);
+
+  const hit = mkEl("path", { d: pathD, stroke: "transparent", "stroke-width": "12", fill: "none", cursor: "pointer" });
+  hit.addEventListener("mousemove", e => {
+    allGroups.forEach(gg => gg.querySelectorAll("path:first-child").forEach(p => p.setAttribute("stroke-opacity", "0.1")));
+    line.setAttribute("stroke-opacity", "1");
+    line.setAttribute("stroke-width", "3");
+
+    const rect = svg.getBoundingClientRect();
+    const mx = (e.clientX - rect.left) * (W / rect.width);
+    const yr = Math.round(yearMin + (mx - margin.left) / iW * (yearMax - yearMin));
+    const nearest = pts.reduce((best, p) => Math.abs(p.year - yr) < Math.abs(best.year - yr) ? p : best);
+    showTip(`${d.n}, ${nearest.year}: ${nearest.value} years`, e);
+  });
+  hit.addEventListener("mouseleave", () => {
+    allGroups.forEach(gg => gg.querySelectorAll("path:first-child").forEach(p => { p.setAttribute("stroke-opacity", "1"); p.setAttribute("stroke-width", "1.8"); }));
+    hideTip();
+  });
+  g.appendChild(hit);
+  allGroups.push(g);
+  svg.appendChild(g);
+});
+
+// Endpoint labels (right side)
+const endLabels = data.map(d => {
+  const pts = getPoints(d);
+  const last = pts[pts.length - 1];
+  return { d, y: yScale(last.value), val: last.value };
+});
+resolveCollisions(endLabels, 11);
+const endMap = Object.fromEntries(endLabels.map(l => [l.d.n, l]));
+
+data.forEach(d => {
+  const pts = getPoints(d);
+  const last = pts[pts.length - 1];
+  const actualY = yScale(last.value);
+  const resolvedY = endMap[d.n].y;
+  const xEnd = xScale(last.year);
+
+  if (Math.abs(resolvedY - actualY) > 2) {
+    svg.appendChild(mkEl("line", { x1: xEnd + 4, y1: actualY, x2: xEnd + 10, y2: resolvedY, stroke: "#C2C0B5", "stroke-width": "0.5" }));
+  }
+  const lbl = mkEl("text", { x: xEnd + 14, y: resolvedY + 3.5, "text-anchor": "start", fill: d.col, "font-size": "9.5", "font-weight": "600" });
+  lbl.textContent = `${last.value}  ${d.n}`;
+  svg.appendChild(lbl);
+});
+</script>
+</body></html>
