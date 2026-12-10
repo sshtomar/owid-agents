@@ -1,20 +1,22 @@
 {
   "meta": {
     "id": "wb--EG-ELC-ACCS-RU-ZS",
-    "title": "Access to Electricity, Rural (% of Rural Population)",
+    "title": "Access to Electricity, Rural (% of rural population)",
     "description": "Access to electricity, rural (% of rural population) from world-bank",
     "source": {
       "provider": "world-bank",
       "indicatorId": "EG.ELC.ACCS.RU.ZS",
       "indicatorName": "Access to electricity, rural (% of rural population)",
       "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.RU.ZS",
-      "lastFetched": "2026-03-20T13:34:56.630Z"
+      "lastFetched": "2026-12-10T01:48:46.341Z"
     },
     "topics": [
       "energy",
+      "electricity",
       "rural development",
       "electrification",
-      "infrastructure"
+      "infrastructure",
+      "development"
     ],
     "countries": [
       "B8",
@@ -117,14 +119,13 @@
       "KH",
       "TD",
       "S2",
-      "ZF",
       "ZH",
       "S3",
       "Z4",
       "4E",
       "T4",
       "7E",
-      "F1",
+      "F2",
       "XF",
       "ZT",
       "XI",
@@ -137,6 +138,7 @@
       "V1",
       "S1",
       "ZG",
+      "ZF",
       "T6",
       "XT",
       "1W",
@@ -170,9 +172,9 @@
     ],
     "dateRange": {
       "start": "1990",
-      "end": "2023"
+      "end": "2024"
     },
-    "dataPointCount": 4286,
+    "dataPointCount": 4433,
     "dataFilePath": "datasets/wb--EG-ELC-ACCS-RU-ZS.json"
   },
   "data": [
@@ -204,7 +206,7 @@
       "country": "XD",
       "countryName": "High income",
       "year": 1990,
-      "value": 99.4607471438679
+      "value": 99.4607471456668
     },
     {
       "country": "XU",
@@ -942,13 +944,13 @@
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 1992,
-      "value": 63.384282309586
+      "value": 64.0972716237554
     },
     {
       "country": "T2",
       "countryName": "Latin America & the Caribbean (IDA & IBRD countries)",
       "year": 1992,
-      "value": 64.1638885955645
+      "value": 64.1638885955646
     },
     {
       "country": "XU",
@@ -1350,7 +1352,7 @@
       "country": "XD",
       "countryName": "High income",
       "year": 1993,
-      "value": 99.5059549351442
+      "value": 99.5059549351443
     },
     {
       "country": "ZJ",
@@ -1362,7 +1364,7 @@
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 1993,
-      "value": 64.2656189540131
+      "value": 65.0778114065154
     },
     {
       "country": "T2",
@@ -1374,7 +1376,7 @@
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 1993,
-      "value": 38.0802036590711
+      "value": 37.6499874972774
     },
     {
       "country": "XU",
@@ -1848,7 +1850,7 @@
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 1994,
-      "value": 66.5497941077912
+      "value": 67.2800141108762
     },
     {
       "country": "T2",
@@ -1860,7 +1862,7 @@
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 1994,
-      "value": 33.5982453477365
+      "value": 32.9290948116016
     },
     {
       "country": "XU",
@@ -2340,7 +2342,7 @@
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 1995,
-      "value": 62.2603679195439
+      "value": 63.0813879773308
     },
     {
       "country": "T2",
@@ -2352,7 +2354,7 @@
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 1995,
-      "value": 35.0549082844782
+      "value": 34.3791090120778
     },
     {
       "country": "XU",
@@ -2868,7 +2870,7 @@
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 1996,
-      "value": 65.1572703877641
+      "value": 65.7911363657321
     },
     {
       "country": "T2",
@@ -2880,7 +2882,7 @@
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 1996,
-      "value": 36.3056538156671
+      "value": 35.6275476558845
     },
     {
       "country": "XU",
@@ -3366,7 +3368,7 @@
       "country": "1A",
       "countryName": "Arab World",
       "year": 1997,
-      "value": 60.3190638083941
+      "value": 60.319063808394
     },
     {
       "country": "B8",
@@ -3420,7 +3422,7 @@
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 1997,
-      "value": 65.9590388450365
+      "value": 66.608561060095
     },
     {
       "country": "T2",
@@ -3432,7 +3434,7 @@
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 1997,
-      "value": 39.6723086387186
+      "value": 37.3202212399851
     },
     {
       "country": "XU",
@@ -3918,7 +3920,7 @@
       "country": "ZI",
       "countryName": "Africa Western and Central",
       "year": 1998,
-      "value": 13.9901787447913
+      "value": 14.0069022827679
     },
     {
       "country": "1A",
@@ -3984,7 +3986,7 @@
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 1998,
-      "value": 67.5420754806271
+      "value": 68.1538854131114
     },
     {
       "country": "T2",
@@ -3996,7 +3998,7 @@
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 1998,
-      "value": 42.3742457448418
+      "value": 40.0386558347787
     },
     {
       "country": "ZQ",
@@ -4512,7 +4514,7 @@
       "country": "ZI",
       "countryName": "Africa Western and Central",
       "year": 1999,
-      "value": 17.5490833834204
+      "value": 17.5742082823367
     },
     {
       "country": "1A",
@@ -4578,7 +4580,7 @@
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 1999,
-      "value": 69.0640973775651
+      "value": 69.6956420761834
     },
     {
       "country": "T2",
@@ -4590,7 +4592,7 @@
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 1999,
-      "value": 45.6392059476008
+      "value": 43.4574698973118
     },
     {
       "country": "ZQ",
@@ -4632,7 +4634,7 @@
       "country": "V4",
       "countryName": "Post-demographic dividend",
       "year": 1999,
-      "value": 99.9991573063415
+      "value": 99.9991573063416
     },
     {
       "country": "8S",
@@ -4645,12 +4647,6 @@
       "countryName": "South Asia (IDA & IBRD)",
       "year": 1999,
       "value": 43.8688253436735
-    },
-    {
-      "country": "ZF",
-      "countryName": "Sub-Saharan Africa (excluding high income)",
-      "year": 1999,
-      "value": 15.2723747020449
     },
     {
       "country": "AL",
@@ -5112,7 +5108,7 @@
       "country": "ZI",
       "countryName": "Africa Western and Central",
       "year": 2000,
-      "value": 16.3897011938222
+      "value": 16.4072895775673
     },
     {
       "country": "1A",
@@ -5160,13 +5156,13 @@
       "country": "XC",
       "countryName": "Euro area",
       "year": 2000,
-      "value": 100
+      "value": 99.3498159172055
     },
     {
       "country": "Z7",
       "countryName": "Europe & Central Asia",
       "year": 2000,
-      "value": 98.4731794376103
+      "value": 98.4731794376104
     },
     {
       "country": "7E",
@@ -5187,10 +5183,10 @@
       "value": 98.9582068768315
     },
     {
-      "country": "F1",
-      "countryName": "Fragile and conflict affected situations",
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
       "year": 2000,
-      "value": 24.5560006965508
+      "value": 30.9528871555718
     },
     {
       "country": "XD",
@@ -5208,7 +5204,7 @@
       "country": "ZT",
       "countryName": "IDA & IBRD total",
       "year": 2000,
-      "value": 63.9436028387397
+      "value": 63.9483234498759
     },
     {
       "country": "XH",
@@ -5220,13 +5216,13 @@
       "country": "XI",
       "countryName": "IDA only",
       "year": 2000,
-      "value": 17.5097074960062
+      "value": 17.5161039266804
     },
     {
       "country": "XG",
       "countryName": "IDA total",
       "year": 2000,
-      "value": 26.0134439393398
+      "value": 26.020508245878
     },
     {
       "country": "V3",
@@ -5244,7 +5240,7 @@
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 2000,
-      "value": 70.0099848738593
+      "value": 70.5360733756007
     },
     {
       "country": "T2",
@@ -5256,19 +5252,19 @@
       "country": "XL",
       "countryName": "Least developed countries: UN classification",
       "year": 2000,
-      "value": 11.3191229788749
+      "value": 11.3222770948457
     },
     {
       "country": "XO",
       "countryName": "Low & middle income",
       "year": 2000,
-      "value": 64.3984772832114
+      "value": 63.1623501693098
     },
     {
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 2000,
-      "value": 45.7324844267925
+      "value": 43.1565357499074
     },
     {
       "country": "ZQ",
@@ -5292,7 +5288,7 @@
       "country": "XP",
       "countryName": "Middle income",
       "year": 2000,
-      "value": 66.1429300654898
+      "value": 66.0994461433318
     },
     {
       "country": "XU",
@@ -5328,7 +5324,7 @@
       "country": "V1",
       "countryName": "Pre-demographic dividend",
       "year": 2000,
-      "value": 12.6953144398332
+      "value": 12.7013240808725
     },
     {
       "country": "S1",
@@ -5352,31 +5348,31 @@
       "country": "ZG",
       "countryName": "Sub-Saharan Africa",
       "year": 2000,
-      "value": 11.713350910611
+      "value": 11.7170330552878
     },
     {
       "country": "ZF",
       "countryName": "Sub-Saharan Africa (excluding high income)",
       "year": 2000,
-      "value": 13.7032519092918
+      "value": 11.7066474191237
     },
     {
       "country": "T6",
       "countryName": "Sub-Saharan Africa (IDA & IBRD countries)",
       "year": 2000,
-      "value": 11.713350910611
+      "value": 11.7170330552878
     },
     {
       "country": "XT",
       "countryName": "Upper middle income",
       "year": 2000,
-      "value": 90.3741644175913
+      "value": 88.8098871973696
     },
     {
       "country": "1W",
       "countryName": "World",
       "year": 2000,
-      "value": 66.4999384986896
+      "value": 66.5045177650342
     },
     {
       "country": "AL",
@@ -5946,7 +5942,7 @@
       "country": "ZI",
       "countryName": "Africa Western and Central",
       "year": 2001,
-      "value": 15.8310880613436
+      "value": 15.8483361546833
     },
     {
       "country": "1A",
@@ -5994,7 +5990,7 @@
       "country": "XC",
       "countryName": "Euro area",
       "year": 2001,
-      "value": 100
+      "value": 99.3991020565963
     },
     {
       "country": "Z7",
@@ -6036,7 +6032,7 @@
       "country": "ZT",
       "countryName": "IDA & IBRD total",
       "year": 2001,
-      "value": 65.9219682510194
+      "value": 65.9271921068993
     },
     {
       "country": "XH",
@@ -6048,13 +6044,13 @@
       "country": "XI",
       "countryName": "IDA only",
       "year": 2001,
-      "value": 20.9571135448364
+      "value": 20.9673930652644
     },
     {
       "country": "XG",
       "countryName": "IDA total",
       "year": 2001,
-      "value": 29.1402446751086
+      "value": 29.1496243562258
     },
     {
       "country": "V3",
@@ -6072,7 +6068,7 @@
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 2001,
-      "value": 72.9199018155525
+      "value": 73.5567759800669
     },
     {
       "country": "T2",
@@ -6084,13 +6080,13 @@
       "country": "XO",
       "countryName": "Low & middle income",
       "year": 2001,
-      "value": 65.1384651941609
+      "value": 65.1790621194721
     },
     {
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 2001,
-      "value": 47.7258947756066
+      "value": 45.3364149792589
     },
     {
       "country": "ZQ",
@@ -6114,7 +6110,7 @@
       "country": "XP",
       "countryName": "Middle income",
       "year": 2001,
-      "value": 67.4616092134254
+      "value": 67.4205979514584
     },
     {
       "country": "XU",
@@ -6150,7 +6146,7 @@
       "country": "V1",
       "countryName": "Pre-demographic dividend",
       "year": 2001,
-      "value": 13.3315408746624
+      "value": 13.3385712381898
     },
     {
       "country": "S1",
@@ -6174,31 +6170,31 @@
       "country": "ZG",
       "countryName": "Sub-Saharan Africa",
       "year": 2001,
-      "value": 13.9021212730315
+      "value": 13.9088178559122
     },
     {
       "country": "ZF",
       "countryName": "Sub-Saharan Africa (excluding high income)",
       "year": 2001,
-      "value": 13.89098530754
+      "value": 13.8976740987733
     },
     {
       "country": "T6",
       "countryName": "Sub-Saharan Africa (IDA & IBRD countries)",
       "year": 2001,
-      "value": 13.9021212730315
+      "value": 13.9088178559122
     },
     {
       "country": "XT",
       "countryName": "Upper middle income",
       "year": 2001,
-      "value": 91.2652973573463
+      "value": 89.5841426427321
     },
     {
       "country": "1W",
       "countryName": "World",
       "year": 2001,
-      "value": 68.3486397732619
+      "value": 68.3536840721159
     },
     {
       "country": "AL",
@@ -6762,7 +6758,7 @@
       "country": "ZI",
       "countryName": "Africa Western and Central",
       "year": 2002,
-      "value": 15.3146654350136
+      "value": 15.3284926872354
     },
     {
       "country": "1A",
@@ -6810,7 +6806,7 @@
       "country": "XC",
       "countryName": "Euro area",
       "year": 2002,
-      "value": 100
+      "value": 99.4402536558761
     },
     {
       "country": "Z7",
@@ -6822,13 +6818,13 @@
       "country": "7E",
       "countryName": "Europe & Central Asia (excluding high income)",
       "year": 2002,
-      "value": 98.8817794930064
+      "value": 98.8817794930065
     },
     {
       "country": "T7",
       "countryName": "Europe & Central Asia (IDA & IBRD countries)",
       "year": 2002,
-      "value": 97.8459579182707
+      "value": 97.8459579182706
     },
     {
       "country": "EU",
@@ -6852,7 +6848,7 @@
       "country": "ZT",
       "countryName": "IDA & IBRD total",
       "year": 2002,
-      "value": 66.1819331846889
+      "value": 66.187198600659
     },
     {
       "country": "XH",
@@ -6864,13 +6860,13 @@
       "country": "XI",
       "countryName": "IDA only",
       "year": 2002,
-      "value": 22.7702509868744
+      "value": 22.7809210410603
     },
     {
       "country": "XG",
       "countryName": "IDA total",
       "year": 2002,
-      "value": 30.5195388815495
+      "value": 30.5290268395724
     },
     {
       "country": "V3",
@@ -6888,7 +6884,7 @@
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 2002,
-      "value": 73.3059033399488
+      "value": 73.9566468982091
     },
     {
       "country": "T2",
@@ -6900,13 +6896,13 @@
       "country": "XO",
       "countryName": "Low & middle income",
       "year": 2002,
-      "value": 65.4039798257589
+      "value": 65.4451545677981
     },
     {
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 2002,
-      "value": 48.3238741202721
+      "value": 45.7230152087228
     },
     {
       "country": "ZQ",
@@ -6924,13 +6920,13 @@
       "country": "T3",
       "countryName": "Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",
       "year": 2002,
-      "value": 74.6546118157241
+      "value": 74.6546118157242
     },
     {
       "country": "XP",
       "countryName": "Middle income",
       "year": 2002,
-      "value": 67.7574635675849
+      "value": 67.7170310139998
     },
     {
       "country": "XU",
@@ -6966,13 +6962,13 @@
       "country": "V1",
       "countryName": "Pre-demographic dividend",
       "year": 2002,
-      "value": 13.4128586629037
+      "value": 13.4191013016557
     },
     {
       "country": "S1",
       "countryName": "Small states",
       "year": 2002,
-      "value": 58.527993724438
+      "value": 58.5279937244379
     },
     {
       "country": "8S",
@@ -6987,22 +6983,16 @@
       "value": 48.3047209482436
     },
     {
-      "country": "ZF",
-      "countryName": "Sub-Saharan Africa (excluding high income)",
-      "year": 2002,
-      "value": 14.9044741908402
-    },
-    {
       "country": "XT",
       "countryName": "Upper middle income",
       "year": 2002,
-      "value": 91.9807295482894
+      "value": 90.5118537514986
     },
     {
       "country": "1W",
       "countryName": "World",
       "year": 2002,
-      "value": 68.5542017565616
+      "value": 68.5592898302819
     },
     {
       "country": "AL",
@@ -7578,7 +7568,7 @@
       "country": "ZI",
       "countryName": "Africa Western and Central",
       "year": 2003,
-      "value": 20.5858348426407
+      "value": 20.6063188086791
     },
     {
       "country": "1A",
@@ -7590,7 +7580,7 @@
       "country": "S3",
       "countryName": "Caribbean small states",
       "year": 2003,
-      "value": 84.6862899514409
+      "value": 84.6862899514408
     },
     {
       "country": "B8",
@@ -7626,7 +7616,7 @@
       "country": "XC",
       "countryName": "Euro area",
       "year": 2003,
-      "value": 100
+      "value": 99.4708626020337
     },
     {
       "country": "Z7",
@@ -7653,16 +7643,16 @@
       "value": 99.1357759394714
     },
     {
-      "country": "F1",
-      "countryName": "Fragile and conflict affected situations",
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
       "year": 2003,
-      "value": 23.9951218782641
+      "value": 29.2960557924939
     },
     {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2003,
-      "value": 7.22785651628489
+      "value": 7.22754448346314
     },
     {
       "country": "XD",
@@ -7680,7 +7670,7 @@
       "country": "ZT",
       "countryName": "IDA & IBRD total",
       "year": 2003,
-      "value": 65.0336477766063
+      "value": 65.0386274056172
     },
     {
       "country": "XH",
@@ -7692,13 +7682,13 @@
       "country": "XI",
       "countryName": "IDA only",
       "year": 2003,
-      "value": 19.1120169627673
+      "value": 19.1179196120415
     },
     {
       "country": "XG",
       "countryName": "IDA total",
       "year": 2003,
-      "value": 28.1059147836439
+      "value": 28.1128680659076
     },
     {
       "country": "V3",
@@ -7716,7 +7706,7 @@
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 2003,
-      "value": 74.313521569286
+      "value": 74.1388784548543
     },
     {
       "country": "T2",
@@ -7728,25 +7718,25 @@
       "country": "XL",
       "countryName": "Least developed countries: UN classification",
       "year": 2003,
-      "value": 13.7285156353225
+      "value": 13.7319549598724
     },
     {
       "country": "XO",
       "countryName": "Low & middle income",
       "year": 2003,
-      "value": 65.6462147598909
+      "value": 64.2898290360977
     },
     {
       "country": "XM",
       "countryName": "Low income",
       "year": 2003,
-      "value": 11.1423700825014
+      "value": 8.6223193285293
     },
     {
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 2003,
-      "value": 51.3361486420461
+      "value": 49.0262280527314
     },
     {
       "country": "ZQ",
@@ -7770,7 +7760,7 @@
       "country": "XP",
       "countryName": "Middle income",
       "year": 2003,
-      "value": 69.2286446824303
+      "value": 69.1494896743668
     },
     {
       "country": "XU",
@@ -7806,7 +7796,7 @@
       "country": "V1",
       "countryName": "Pre-demographic dividend",
       "year": 2003,
-      "value": 14.4343803192365
+      "value": 14.4397341256176
     },
     {
       "country": "S1",
@@ -7830,31 +7820,31 @@
       "country": "ZG",
       "countryName": "Sub-Saharan Africa",
       "year": 2003,
-      "value": 14.0576123509799
+      "value": 14.0616335693901
     },
     {
       "country": "ZF",
       "countryName": "Sub-Saharan Africa (excluding high income)",
       "year": 2003,
-      "value": 16.2591476108257
+      "value": 14.052969192623
     },
     {
       "country": "T6",
       "countryName": "Sub-Saharan Africa (IDA & IBRD countries)",
       "year": 2003,
-      "value": 14.0576123509799
+      "value": 14.0616335693901
     },
     {
       "country": "XT",
       "countryName": "Upper middle income",
       "year": 2003,
-      "value": 92.1042565936849
+      "value": 90.512338251853
     },
     {
       "country": "1W",
       "countryName": "World",
       "year": 2003,
-      "value": 67.3722825226925
+      "value": 67.3771165113731
     },
     {
       "country": "AF",
@@ -8442,7 +8432,7 @@
       "country": "ZI",
       "countryName": "Africa Western and Central",
       "year": 2004,
-      "value": 16.824446658545
+      "value": 16.837830273436
     },
     {
       "country": "1A",
@@ -8466,7 +8456,7 @@
       "country": "V2",
       "countryName": "Early-demographic dividend",
       "year": 2004,
-      "value": 56.5523776081513
+      "value": 56.5523776081514
     },
     {
       "country": "Z4",
@@ -8490,7 +8480,7 @@
       "country": "XC",
       "countryName": "Euro area",
       "year": 2004,
-      "value": 100
+      "value": 99.500836983348
     },
     {
       "country": "Z7",
@@ -8517,16 +8507,16 @@
       "value": 99.1773337968255
     },
     {
-      "country": "F1",
-      "countryName": "Fragile and conflict affected situations",
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
       "year": 2004,
-      "value": 22.5986443109185
+      "value": 27.0238832401834
     },
     {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2004,
-      "value": 7.84554833763211
+      "value": 7.84482888197809
     },
     {
       "country": "XD",
@@ -8544,7 +8534,7 @@
       "country": "ZT",
       "countryName": "IDA & IBRD total",
       "year": 2004,
-      "value": 64.7575047768505
+      "value": 64.7625141171387
     },
     {
       "country": "XH",
@@ -8556,13 +8546,13 @@
       "country": "XI",
       "countryName": "IDA only",
       "year": 2004,
-      "value": 19.1014349467714
+      "value": 19.1068307142086
     },
     {
       "country": "XG",
       "countryName": "IDA total",
       "year": 2004,
-      "value": 27.6125742301303
+      "value": 27.6190793977345
     },
     {
       "country": "V3",
@@ -8580,7 +8570,7 @@
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 2004,
-      "value": 74.7881429976587
+      "value": 75.3129020798313
     },
     {
       "country": "T2",
@@ -8592,25 +8582,25 @@
       "country": "XL",
       "countryName": "Least developed countries: UN classification",
       "year": 2004,
-      "value": 13.7041052726576
+      "value": 13.7069430916317
     },
     {
       "country": "XO",
       "countryName": "Low & middle income",
       "year": 2004,
-      "value": 65.3322835812192
+      "value": 64.0181554484242
     },
     {
       "country": "XM",
       "countryName": "Low income",
       "year": 2004,
-      "value": 11.2979172853949
+      "value": 9.1889796553348
     },
     {
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 2004,
-      "value": 50.8310234060833
+      "value": 47.741414625022
     },
     {
       "country": "ZQ",
@@ -8634,7 +8624,7 @@
       "country": "XP",
       "countryName": "Middle income",
       "year": 2004,
-      "value": 69.0139891440144
+      "value": 68.9669638101958
     },
     {
       "country": "XU",
@@ -8670,7 +8660,7 @@
       "country": "V1",
       "countryName": "Pre-demographic dividend",
       "year": 2004,
-      "value": 12.9789913366011
+      "value": 12.9823722969618
     },
     {
       "country": "S1",
@@ -8694,31 +8684,31 @@
       "country": "ZG",
       "countryName": "Sub-Saharan Africa",
       "year": 2004,
-      "value": 13.1534174340987
+      "value": 13.1562119003918
     },
     {
       "country": "ZF",
       "countryName": "Sub-Saharan Africa (excluding high income)",
       "year": 2004,
-      "value": 14.8995750185501
+      "value": 13.1476490517394
     },
     {
       "country": "T6",
       "countryName": "Sub-Saharan Africa (IDA & IBRD countries)",
       "year": 2004,
-      "value": 13.1534174340987
+      "value": 13.1562119003918
     },
     {
       "country": "XT",
       "countryName": "Upper middle income",
       "year": 2004,
-      "value": 92.8236473022523
+      "value": 92.021433138273
     },
     {
       "country": "1W",
       "countryName": "World",
       "year": 2004,
-      "value": 67.0772607208229
+      "value": 67.0821323220253
     },
     {
       "country": "AF",
@@ -9300,7 +9290,7 @@
       "country": "ZI",
       "countryName": "Africa Western and Central",
       "year": 2005,
-      "value": 17.0697968924756
+      "value": 17.0824732888022
     },
     {
       "country": "1A",
@@ -9312,7 +9302,7 @@
       "country": "S3",
       "countryName": "Caribbean small states",
       "year": 2005,
-      "value": 85.254839570342
+      "value": 85.2548395703419
     },
     {
       "country": "B8",
@@ -9348,7 +9338,7 @@
       "country": "XC",
       "countryName": "Euro area",
       "year": 2005,
-      "value": 99.9986940055738
+      "value": 99.526444613511
     },
     {
       "country": "Z7",
@@ -9375,22 +9365,22 @@
       "value": 99.2236879520283
     },
     {
-      "country": "F1",
-      "countryName": "Fragile and conflict affected situations",
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
       "year": 2005,
-      "value": 23.0474744810389
+      "value": 28.0301682324949
     },
     {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2005,
-      "value": 7.53470791970794
+      "value": 7.53274299560256
     },
     {
       "country": "XD",
       "countryName": "High income",
       "year": 2005,
-      "value": 98.9172425351202
+      "value": 98.9172425351203
     },
     {
       "country": "XF",
@@ -9402,7 +9392,7 @@
       "country": "ZT",
       "countryName": "IDA & IBRD total",
       "year": 2005,
-      "value": 66.1962531048834
+      "value": 66.2014483747308
     },
     {
       "country": "XH",
@@ -9414,13 +9404,13 @@
       "country": "XI",
       "countryName": "IDA only",
       "year": 2005,
-      "value": 20.2478129572045
+      "value": 20.253394583928
     },
     {
       "country": "XG",
       "countryName": "IDA total",
       "year": 2005,
-      "value": 28.8633368274129
+      "value": 28.8700590573966
     },
     {
       "country": "V3",
@@ -9438,7 +9428,7 @@
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 2005,
-      "value": 75.9593606509623
+      "value": 76.3939941403872
     },
     {
       "country": "T2",
@@ -9450,25 +9440,25 @@
       "country": "XL",
       "countryName": "Least developed countries: UN classification",
       "year": 2005,
-      "value": 15.2340402151334
+      "value": 15.2372162236644
     },
     {
       "country": "XO",
       "countryName": "Low & middle income",
       "year": 2005,
-      "value": 66.9317441695983
+      "value": 65.4872828605935
     },
     {
       "country": "XM",
       "countryName": "Low income",
       "year": 2005,
-      "value": 12.3564363708376
+      "value": 9.22349878919377
     },
     {
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 2005,
-      "value": 54.3684779793227
+      "value": 51.8258044880401
     },
     {
       "country": "ZQ",
@@ -9492,7 +9482,7 @@
       "country": "XP",
       "countryName": "Middle income",
       "year": 2005,
-      "value": 70.5994481552172
+      "value": 70.5461582915461
     },
     {
       "country": "XU",
@@ -9528,7 +9518,7 @@
       "country": "V1",
       "countryName": "Pre-demographic dividend",
       "year": 2005,
-      "value": 14.1699768128171
+      "value": 14.173543051367
     },
     {
       "country": "S1",
@@ -9552,31 +9542,31 @@
       "country": "ZG",
       "countryName": "Sub-Saharan Africa",
       "year": 2005,
-      "value": 12.8347106599324
+      "value": 12.836671846324
     },
     {
       "country": "ZF",
       "countryName": "Sub-Saharan Africa (excluding high income)",
       "year": 2005,
-      "value": 15.0251921829536
+      "value": 12.8279757226788
     },
     {
       "country": "T6",
       "countryName": "Sub-Saharan Africa (IDA & IBRD countries)",
       "year": 2005,
-      "value": 12.8347106599324
+      "value": 12.836671846324
     },
     {
       "country": "XT",
       "countryName": "Upper middle income",
       "year": 2005,
-      "value": 92.3308703610219
+      "value": 91.3143788211322
     },
     {
       "country": "1W",
       "countryName": "World",
       "year": 2005,
-      "value": 68.3968133278029
+      "value": 68.4018582074756
     },
     {
       "country": "AF",
@@ -10164,7 +10154,7 @@
       "country": "ZI",
       "countryName": "Africa Western and Central",
       "year": 2006,
-      "value": 17.7135852229178
+      "value": 17.7298949290367
     },
     {
       "country": "1A",
@@ -10212,7 +10202,7 @@
       "country": "XC",
       "countryName": "Euro area",
       "year": 2006,
-      "value": 99.9974310252201
+      "value": 99.5577440550069
     },
     {
       "country": "Z7",
@@ -10230,7 +10220,7 @@
       "country": "T7",
       "countryName": "Europe & Central Asia (IDA & IBRD countries)",
       "year": 2006,
-      "value": 98.2695437921915
+      "value": 98.2695437921916
     },
     {
       "country": "EU",
@@ -10239,16 +10229,16 @@
       "value": 99.2740836337368
     },
     {
-      "country": "F1",
-      "countryName": "Fragile and conflict affected situations",
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
       "year": 2006,
-      "value": 24.2330713228905
+      "value": 29.0534223405737
     },
     {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2006,
-      "value": 10.2771395872698
+      "value": 10.2795763926716
     },
     {
       "country": "XD",
@@ -10266,7 +10256,7 @@
       "country": "ZT",
       "countryName": "IDA & IBRD total",
       "year": 2006,
-      "value": 66.9230766332197
+      "value": 66.9286184059935
     },
     {
       "country": "XH",
@@ -10278,13 +10268,13 @@
       "country": "XI",
       "countryName": "IDA only",
       "year": 2006,
-      "value": 24.2386948005674
+      "value": 24.2475991362299
     },
     {
       "country": "XG",
       "countryName": "IDA total",
       "year": 2006,
-      "value": 31.8474865941327
+      "value": 31.8560472336217
     },
     {
       "country": "V3",
@@ -10302,7 +10292,7 @@
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 2006,
-      "value": 78.0731048121904
+      "value": 78.5660868886639
     },
     {
       "country": "T2",
@@ -10314,31 +10304,31 @@
       "country": "XL",
       "countryName": "Least developed countries: UN classification",
       "year": 2006,
-      "value": 18.5957262932462
+      "value": 18.6021960124522
     },
     {
       "country": "XO",
       "countryName": "Low & middle income",
       "year": 2006,
-      "value": 67.5787222284207
+      "value": 66.2250632126413
     },
     {
       "country": "XM",
       "countryName": "Low income",
       "year": 2006,
-      "value": 13.8011576350287
+      "value": 11.9208120343381
     },
     {
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 2006,
-      "value": 54.6763977189169
+      "value": 52.1280051052838
     },
     {
       "country": "ZQ",
       "countryName": "Middle East, North Africa, Afghanistan & Pakistan",
       "year": 2006,
-      "value": 76.9077376116547
+      "value": 76.9077376116546
     },
     {
       "country": "XQ",
@@ -10356,7 +10346,7 @@
       "country": "XP",
       "countryName": "Middle income",
       "year": 2006,
-      "value": 71.2561887741292
+      "value": 71.2016451768013
     },
     {
       "country": "XU",
@@ -10392,7 +10382,7 @@
       "country": "V1",
       "countryName": "Pre-demographic dividend",
       "year": 2006,
-      "value": 14.6874607548252
+      "value": 14.6932978905228
     },
     {
       "country": "S1",
@@ -10416,31 +10406,31 @@
       "country": "ZG",
       "countryName": "Sub-Saharan Africa",
       "year": 2006,
-      "value": 14.5537161159645
+      "value": 14.5582716516483
     },
     {
       "country": "ZF",
       "countryName": "Sub-Saharan Africa (excluding high income)",
       "year": 2006,
-      "value": 15.9863835346067
+      "value": 14.5490569037986
     },
     {
       "country": "T6",
       "countryName": "Sub-Saharan Africa (IDA & IBRD countries)",
       "year": 2006,
-      "value": 14.5537161159645
+      "value": 14.5582716516484
     },
     {
       "country": "XT",
       "countryName": "Upper middle income",
       "year": 2006,
-      "value": 94.075647509192
+      "value": 92.9277474483807
     },
     {
       "country": "1W",
       "countryName": "World",
       "year": 2006,
-      "value": 69.0536511076338
+      "value": 69.0590197673579
     },
     {
       "country": "AF",
@@ -11034,7 +11024,7 @@
       "country": "ZI",
       "countryName": "Africa Western and Central",
       "year": 2007,
-      "value": 17.2164417040851
+      "value": 17.2245323879325
     },
     {
       "country": "1A",
@@ -11082,7 +11072,7 @@
       "country": "XC",
       "countryName": "Euro area",
       "year": 2007,
-      "value": 99.9974680953941
+      "value": 99.5864141841682
     },
     {
       "country": "Z7",
@@ -11109,16 +11099,16 @@
       "value": 99.326039957695
     },
     {
-      "country": "F1",
-      "countryName": "Fragile and conflict affected situations",
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
       "year": 2007,
-      "value": 22.643452485226
+      "value": 26.8806467486472
     },
     {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2007,
-      "value": 9.88135819618087
+      "value": 9.88000448662132
     },
     {
       "country": "XD",
@@ -11136,7 +11126,7 @@
       "country": "ZT",
       "countryName": "IDA & IBRD total",
       "year": 2007,
-      "value": 67.0130763440327
+      "value": 67.018084093194
     },
     {
       "country": "XH",
@@ -11148,13 +11138,13 @@
       "country": "XI",
       "countryName": "IDA only",
       "year": 2007,
-      "value": 21.1945689730974
+      "value": 21.1989685744338
     },
     {
       "country": "XG",
       "countryName": "IDA total",
       "year": 2007,
-      "value": 29.531284758402
+      "value": 29.5369560483246
     },
     {
       "country": "V3",
@@ -11172,7 +11162,7 @@
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 2007,
-      "value": 78.8002330586064
+      "value": 79.1725542479442
     },
     {
       "country": "T2",
@@ -11184,25 +11174,25 @@
       "country": "XL",
       "countryName": "Least developed countries: UN classification",
       "year": 2007,
-      "value": 16.3978337708314
+      "value": 16.4002047957683
     },
     {
       "country": "XO",
       "countryName": "Low & middle income",
       "year": 2007,
-      "value": 67.6732116908862
+      "value": 66.3326811502882
     },
     {
       "country": "XM",
       "countryName": "Low income",
       "year": 2007,
-      "value": 12.3786383772295
+      "value": 11.4513712371909
     },
     {
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 2007,
-      "value": 57.4809705772618
+      "value": 55.2560504091071
     },
     {
       "country": "ZQ",
@@ -11226,7 +11216,7 @@
       "country": "XP",
       "countryName": "Middle income",
       "year": 2007,
-      "value": 72.7029487533141
+      "value": 72.6440556838
     },
     {
       "country": "XU",
@@ -11262,7 +11252,7 @@
       "country": "V1",
       "countryName": "Pre-demographic dividend",
       "year": 2007,
-      "value": 13.9976412863241
+      "value": 13.9991572902419
     },
     {
       "country": "S1",
@@ -11286,31 +11276,31 @@
       "country": "ZG",
       "countryName": "Sub-Saharan Africa",
       "year": 2007,
-      "value": 14.1885927416168
+      "value": 14.1899326224363
     },
     {
       "country": "ZF",
       "countryName": "Sub-Saharan Africa (excluding high income)",
       "year": 2007,
-      "value": 15.1495881939366
+      "value": 14.1822474137899
     },
     {
       "country": "T6",
       "countryName": "Sub-Saharan Africa (IDA & IBRD countries)",
       "year": 2007,
-      "value": 14.1885927416168
+      "value": 14.1899326224363
     },
     {
       "country": "XT",
       "countryName": "Upper middle income",
       "year": 2007,
-      "value": 94.0984720002076
+      "value": 92.8146504703966
     },
     {
       "country": "1W",
       "countryName": "World",
       "year": 2007,
-      "value": 69.0951057327924
+      "value": 69.0999727743199
     },
     {
       "country": "AF",
@@ -11904,7 +11894,7 @@
       "country": "ZI",
       "countryName": "Africa Western and Central",
       "year": 2008,
-      "value": 19.0397913607526
+      "value": 19.0487598558021
     },
     {
       "country": "1A",
@@ -11940,7 +11930,7 @@
       "country": "4E",
       "countryName": "East Asia & Pacific (excluding high income)",
       "year": 2008,
-      "value": 91.0740114360105
+      "value": 91.0740114360106
     },
     {
       "country": "T4",
@@ -11952,7 +11942,7 @@
       "country": "XC",
       "countryName": "Euro area",
       "year": 2008,
-      "value": 99.995425177119
+      "value": 99.6130701204449
     },
     {
       "country": "Z7",
@@ -11979,16 +11969,16 @@
       "value": 99.3713293768041
     },
     {
-      "country": "F1",
-      "countryName": "Fragile and conflict affected situations",
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
       "year": 2008,
-      "value": 24.7117373261433
+      "value": 29.7526341491906
     },
     {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2008,
-      "value": 11.2116517640099
+      "value": 11.2104033557666
     },
     {
       "country": "XD",
@@ -12006,25 +11996,25 @@
       "country": "ZT",
       "countryName": "IDA & IBRD total",
       "year": 2008,
-      "value": 68.9106201692126
+      "value": 68.9156068654496
     },
     {
       "country": "XH",
       "countryName": "IDA blend",
       "year": 2008,
-      "value": 49.1793270854738
+      "value": 49.1793270854737
     },
     {
       "country": "XI",
       "countryName": "IDA only",
       "year": 2008,
-      "value": 24.5327581173125
+      "value": 24.5383234752862
     },
     {
       "country": "XG",
       "countryName": "IDA total",
       "year": 2008,
-      "value": 32.6856668545291
+      "value": 32.6920004882948
     },
     {
       "country": "V3",
@@ -12042,7 +12032,7 @@
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 2008,
-      "value": 81.3026537811818
+      "value": 81.6154707185453
     },
     {
       "country": "T2",
@@ -12054,25 +12044,25 @@
       "country": "XL",
       "countryName": "Least developed countries: UN classification",
       "year": 2008,
-      "value": 19.3173117852167
+      "value": 19.320654830566
     },
     {
       "country": "XO",
       "countryName": "Low & middle income",
       "year": 2008,
-      "value": 69.6585022160022
+      "value": 68.2694295721543
     },
     {
       "country": "XM",
       "countryName": "Low income",
       "year": 2008,
-      "value": 13.7937818419493
+      "value": 12.7790514090947
     },
     {
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 2008,
-      "value": 59.6316095112683
+      "value": 57.4712663471063
     },
     {
       "country": "ZQ",
@@ -12096,7 +12086,7 @@
       "country": "XP",
       "countryName": "Middle income",
       "year": 2008,
-      "value": 74.1088249603556
+      "value": 74.0464649272976
     },
     {
       "country": "XU",
@@ -12132,7 +12122,7 @@
       "country": "V1",
       "countryName": "Pre-demographic dividend",
       "year": 2008,
-      "value": 15.1610433286068
+      "value": 15.162639497905
     },
     {
       "country": "S1",
@@ -12156,31 +12146,31 @@
       "country": "ZG",
       "countryName": "Sub-Saharan Africa",
       "year": 2008,
-      "value": 15.2248861738579
+      "value": 15.2262052444875
     },
     {
       "country": "ZF",
       "countryName": "Sub-Saharan Africa (excluding high income)",
       "year": 2008,
-      "value": 16.170074380125
+      "value": 15.2181064322341
     },
     {
       "country": "T6",
       "countryName": "Sub-Saharan Africa (IDA & IBRD countries)",
       "year": 2008,
-      "value": 15.2248861738579
+      "value": 15.2262052444875
     },
     {
       "country": "XT",
       "countryName": "Upper middle income",
       "year": 2008,
-      "value": 95.0122680494238
+      "value": 93.7803737875706
     },
     {
       "country": "1W",
       "countryName": "World",
       "year": 2008,
-      "value": 70.8755467588355
+      "value": 70.880380709995
     },
     {
       "country": "AF",
@@ -12774,13 +12764,13 @@
       "country": "ZH",
       "countryName": "Africa Eastern and Southern",
       "year": 2009,
-      "value": 15.5388490446558
+      "value": 15.5388490446557
     },
     {
       "country": "ZI",
       "countryName": "Africa Western and Central",
       "year": 2009,
-      "value": 18.357811670638
+      "value": 18.3638733180195
     },
     {
       "country": "1A",
@@ -12822,19 +12812,19 @@
       "country": "T4",
       "countryName": "East Asia & Pacific (IDA & IBRD countries)",
       "year": 2009,
-      "value": 91.8975694154436
+      "value": 91.8975694154435
     },
     {
       "country": "XC",
       "countryName": "Euro area",
       "year": 2009,
-      "value": 99.996287548289
+      "value": 99.6429258204806
     },
     {
       "country": "Z7",
       "countryName": "Europe & Central Asia",
       "year": 2009,
-      "value": 99.2043996745364
+      "value": 99.2043996715007
     },
     {
       "country": "7E",
@@ -12855,22 +12845,22 @@
       "value": 99.4323083567696
     },
     {
-      "country": "F1",
-      "countryName": "Fragile and conflict affected situations",
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
       "year": 2009,
-      "value": 26.4316671978746
+      "value": 30.9278037022609
     },
     {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2009,
-      "value": 14.1010343419789
+      "value": 14.1011968480167
     },
     {
       "country": "XD",
       "countryName": "High income",
       "year": 2009,
-      "value": 99.2431546749558
+      "value": 99.2431546722262
     },
     {
       "country": "XF",
@@ -12882,25 +12872,25 @@
       "country": "ZT",
       "countryName": "IDA & IBRD total",
       "year": 2009,
-      "value": 70.534061352689
+      "value": 70.5390184933987
     },
     {
       "country": "XH",
       "countryName": "IDA blend",
       "year": 2009,
-      "value": 48.6894318959113
+      "value": 48.6894318959112
     },
     {
       "country": "XI",
       "countryName": "IDA only",
       "year": 2009,
-      "value": 28.4701582781032
+      "value": 28.4774380252859
     },
     {
       "country": "XG",
       "countryName": "IDA total",
       "year": 2009,
-      "value": 35.5987248667918
+      "value": 35.6057427687912
     },
     {
       "country": "V3",
@@ -12918,7 +12908,7 @@
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 2009,
-      "value": 81.7913005386909
+      "value": 82.0968373846017
     },
     {
       "country": "T2",
@@ -12930,31 +12920,31 @@
       "country": "XL",
       "countryName": "Least developed countries: UN classification",
       "year": 2009,
-      "value": 23.2231382147874
+      "value": 23.2283482284394
     },
     {
       "country": "XO",
       "countryName": "Low & middle income",
       "year": 2009,
-      "value": 71.3635049921014
+      "value": 69.9100548049876
     },
     {
       "country": "XM",
       "countryName": "Low income",
       "year": 2009,
-      "value": 16.4657898924126
+      "value": 15.1142526351556
     },
     {
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 2009,
-      "value": 61.5223612966336
+      "value": 59.2446087465232
     },
     {
       "country": "ZQ",
       "countryName": "Middle East, North Africa, Afghanistan & Pakistan",
       "year": 2009,
-      "value": 78.7024528644359
+      "value": 78.7024528644358
     },
     {
       "country": "XQ",
@@ -12972,7 +12962,7 @@
       "country": "XP",
       "countryName": "Middle income",
       "year": 2009,
-      "value": 75.508005219112
+      "value": 75.4406451495539
     },
     {
       "country": "XU",
@@ -13008,7 +12998,7 @@
       "country": "V1",
       "countryName": "Pre-demographic dividend",
       "year": 2009,
-      "value": 17.1545654632035
+      "value": 17.1571311525612
     },
     {
       "country": "S1",
@@ -13032,31 +13022,31 @@
       "country": "ZG",
       "countryName": "Sub-Saharan Africa",
       "year": 2009,
-      "value": 16.8105832768996
+      "value": 16.8123674295811
     },
     {
       "country": "ZF",
       "countryName": "Sub-Saharan Africa (excluding high income)",
       "year": 2009,
-      "value": 17.9187361988784
+      "value": 16.8033849092713
     },
     {
       "country": "T6",
       "countryName": "Sub-Saharan Africa (IDA & IBRD countries)",
       "year": 2009,
-      "value": 16.8105832768996
+      "value": 16.8123674295811
     },
     {
       "country": "XT",
       "countryName": "Upper middle income",
       "year": 2009,
-      "value": 95.6731174063538
+      "value": 94.6355736042062
     },
     {
       "country": "1W",
       "countryName": "World",
       "year": 2009,
-      "value": 72.4219272078462
+      "value": 72.426719975586
     },
     {
       "country": "AF",
@@ -13650,7 +13640,7 @@
       "country": "ZI",
       "countryName": "Africa Western and Central",
       "year": 2010,
-      "value": 20.2782040194301
+      "value": 20.2935010525924
     },
     {
       "country": "1A",
@@ -13698,13 +13688,13 @@
       "country": "XC",
       "countryName": "Euro area",
       "year": 2010,
-      "value": 99.9984043433394
+      "value": 99.6728187415015
     },
     {
       "country": "Z7",
       "countryName": "Europe & Central Asia",
       "year": 2010,
-      "value": 99.5183331913937
+      "value": 99.5183331913936
     },
     {
       "country": "7E",
@@ -13716,7 +13706,7 @@
       "country": "T7",
       "countryName": "Europe & Central Asia (IDA & IBRD countries)",
       "year": 2010,
-      "value": 99.1905217881479
+      "value": 99.190521788148
     },
     {
       "country": "EU",
@@ -13725,16 +13715,16 @@
       "value": 99.4473790616857
     },
     {
-      "country": "F1",
-      "countryName": "Fragile and conflict affected situations",
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
       "year": 2010,
-      "value": 26.4409140679844
+      "value": 30.9843486856178
     },
     {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2010,
-      "value": 14.9003542419933
+      "value": 14.9044088767711
     },
     {
       "country": "XD",
@@ -13746,13 +13736,13 @@
       "country": "XF",
       "countryName": "IBRD only",
       "year": 2010,
-      "value": 85.2027028193764
+      "value": 85.2027028193763
     },
     {
       "country": "ZT",
       "countryName": "IDA & IBRD total",
       "year": 2010,
-      "value": 71.2405118359219
+      "value": 71.2456537520088
     },
     {
       "country": "XH",
@@ -13764,13 +13754,13 @@
       "country": "XI",
       "countryName": "IDA only",
       "year": 2010,
-      "value": 26.9808298585847
+      "value": 26.9888273169984
     },
     {
       "country": "XG",
       "countryName": "IDA total",
       "year": 2010,
-      "value": 35.2895824650106
+      "value": 35.2972968886534
     },
     {
       "country": "V3",
@@ -13788,7 +13778,7 @@
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 2010,
-      "value": 83.3642709598836
+      "value": 83.6334136391567
     },
     {
       "country": "T2",
@@ -13800,25 +13790,25 @@
       "country": "XL",
       "countryName": "Least developed countries: UN classification",
       "year": 2010,
-      "value": 21.3451797045896
+      "value": 21.3512381060265
     },
     {
       "country": "XO",
       "countryName": "Low & middle income",
       "year": 2010,
-      "value": 72.0670643442651
+      "value": 70.6177476691195
     },
     {
       "country": "XM",
       "countryName": "Low income",
       "year": 2010,
-      "value": 17.3586036865165
+      "value": 16.2481960491315
     },
     {
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 2010,
-      "value": 62.3656039132948
+      "value": 60.078870232107
     },
     {
       "country": "ZQ",
@@ -13842,7 +13832,7 @@
       "country": "XP",
       "countryName": "Middle income",
       "year": 2010,
-      "value": 76.0764802152659
+      "value": 76.0000971029066
     },
     {
       "country": "XU",
@@ -13878,7 +13868,7 @@
       "country": "V1",
       "countryName": "Pre-demographic dividend",
       "year": 2010,
-      "value": 16.0498138268065
+      "value": 16.0544857788843
     },
     {
       "country": "S1",
@@ -13902,31 +13892,31 @@
       "country": "ZG",
       "countryName": "Sub-Saharan Africa",
       "year": 2010,
-      "value": 16.8232461984389
+      "value": 16.827359717128
     },
     {
       "country": "ZF",
       "countryName": "Sub-Saharan Africa (excluding high income)",
       "year": 2010,
-      "value": 17.5642686408103
+      "value": 16.8187642832611
     },
     {
       "country": "T6",
       "countryName": "Sub-Saharan Africa (IDA & IBRD countries)",
       "year": 2010,
-      "value": 16.8232461984389
+      "value": 16.827359717128
     },
     {
       "country": "XT",
       "countryName": "Upper middle income",
       "year": 2010,
-      "value": 96.6250215107097
+      "value": 95.6408531821344
     },
     {
       "country": "1W",
       "countryName": "World",
       "year": 2010,
-      "value": 73.0581904585649
+      "value": 73.0631473832239
     },
     {
       "country": "AF",
@@ -14520,7 +14510,7 @@
       "country": "ZI",
       "countryName": "Africa Western and Central",
       "year": 2011,
-      "value": 21.3756654103361
+      "value": 21.3822744119347
     },
     {
       "country": "1A",
@@ -14550,7 +14540,7 @@
       "country": "Z4",
       "countryName": "East Asia & Pacific",
       "year": 2011,
-      "value": 93.6943522994353
+      "value": 93.6943522994354
     },
     {
       "country": "4E",
@@ -14568,13 +14558,13 @@
       "country": "XC",
       "countryName": "Euro area",
       "year": 2011,
-      "value": 99.9948294392411
+      "value": 99.7026124958183
     },
     {
       "country": "Z7",
       "countryName": "Europe & Central Asia",
       "year": 2011,
-      "value": 99.476104179971
+      "value": 99.4761041779522
     },
     {
       "country": "7E",
@@ -14595,22 +14585,22 @@
       "value": 99.4932350855689
     },
     {
-      "country": "F1",
-      "countryName": "Fragile and conflict affected situations",
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
       "year": 2011,
-      "value": 27.2581165132979
+      "value": 31.48767874753
     },
     {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2011,
-      "value": 13.6938976691478
+      "value": 13.6920852756242
     },
     {
       "country": "XD",
       "countryName": "High income",
       "year": 2011,
-      "value": 99.5134075481344
+      "value": 99.5134075463718
     },
     {
       "country": "XF",
@@ -14622,7 +14612,7 @@
       "country": "ZT",
       "countryName": "IDA & IBRD total",
       "year": 2011,
-      "value": 72.4637318689025
+      "value": 72.4684619636763
     },
     {
       "country": "XH",
@@ -14634,13 +14624,13 @@
       "country": "XI",
       "countryName": "IDA only",
       "year": 2011,
-      "value": 27.6351356724267
+      "value": 27.6401569435539
     },
     {
       "country": "XG",
       "countryName": "IDA total",
       "year": 2011,
-      "value": 36.9708082765926
+      "value": 36.9768551650097
     },
     {
       "country": "V3",
@@ -14658,43 +14648,43 @@
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 2011,
-      "value": 84.5142731932812
+      "value": 84.6846651077474
     },
     {
       "country": "T2",
       "countryName": "Latin America & the Caribbean (IDA & IBRD countries)",
       "year": 2011,
-      "value": 84.8387859629969
+      "value": 84.8387859629968
     },
     {
       "country": "XL",
       "countryName": "Least developed countries: UN classification",
       "year": 2011,
-      "value": 22.5845975610401
+      "value": 22.5876805292565
     },
     {
       "country": "XO",
       "countryName": "Low & middle income",
       "year": 2011,
-      "value": 73.4828980031574
+      "value": 71.8740163912738
     },
     {
       "country": "XM",
       "countryName": "Low income",
       "year": 2011,
-      "value": 17.0413168657634
+      "value": 15.0750306841016
     },
     {
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 2011,
-      "value": 65.8296536663952
+      "value": 63.6520989343352
     },
     {
       "country": "ZQ",
       "countryName": "Middle East, North Africa, Afghanistan & Pakistan",
       "year": 2011,
-      "value": 82.2462248397788
+      "value": 82.2462248397789
     },
     {
       "country": "XQ",
@@ -14712,7 +14702,7 @@
       "country": "XP",
       "countryName": "Middle income",
       "year": 2011,
-      "value": 77.9948752529218
+      "value": 77.9184149456821
     },
     {
       "country": "XU",
@@ -14748,7 +14738,7 @@
       "country": "V1",
       "countryName": "Pre-demographic dividend",
       "year": 2011,
-      "value": 18.9355118530142
+      "value": 18.9372672869977
     },
     {
       "country": "S1",
@@ -14772,31 +14762,31 @@
       "country": "ZG",
       "countryName": "Sub-Saharan Africa",
       "year": 2011,
-      "value": 18.2250138735795
+      "value": 18.2260349168204
     },
     {
       "country": "ZF",
       "countryName": "Sub-Saharan Africa (excluding high income)",
       "year": 2011,
-      "value": 19.8252050965687
+      "value": 18.2179752184548
     },
     {
       "country": "T6",
       "countryName": "Sub-Saharan Africa (IDA & IBRD countries)",
       "year": 2011,
-      "value": 18.2250138735795
+      "value": 18.2260349168204
     },
     {
       "country": "XT",
       "countryName": "Upper middle income",
       "year": 2011,
-      "value": 96.969323048355
+      "value": 96.1863295828821
     },
     {
       "country": "1W",
       "countryName": "World",
       "year": 2011,
-      "value": 74.2031391331721
+      "value": 74.2077064170812
     },
     {
       "country": "AF",
@@ -15384,7 +15374,7 @@
       "country": "ZI",
       "countryName": "Africa Western and Central",
       "year": 2012,
-      "value": 18.6003388877761
+      "value": 18.6042829933741
     },
     {
       "country": "1A",
@@ -15408,7 +15398,7 @@
       "country": "V2",
       "countryName": "Early-demographic dividend",
       "year": 2012,
-      "value": 71.1141793498436
+      "value": 71.1141793498437
     },
     {
       "country": "Z4",
@@ -15432,13 +15422,13 @@
       "country": "XC",
       "countryName": "Euro area",
       "year": 2012,
-      "value": 100
+      "value": 99.7306017889984
     },
     {
       "country": "Z7",
       "countryName": "Europe & Central Asia",
       "year": 2012,
-      "value": 99.601044282728
+      "value": 99.6010442811788
     },
     {
       "country": "7E",
@@ -15459,34 +15449,34 @@
       "value": 99.5428086030107
     },
     {
-      "country": "F1",
-      "countryName": "Fragile and conflict affected situations",
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
       "year": 2012,
-      "value": 29.4747901051763
+      "value": 33.6320421369665
     },
     {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2012,
-      "value": 17.0967094106547
+      "value": 17.0976670901715
     },
     {
       "country": "XD",
       "countryName": "High income",
       "year": 2012,
-      "value": 99.6237271808663
+      "value": 99.6237271795046
     },
     {
       "country": "XF",
       "countryName": "IBRD only",
       "year": 2012,
-      "value": 87.0092030202125
+      "value": 87.0092030202126
     },
     {
       "country": "ZT",
       "countryName": "IDA & IBRD total",
       "year": 2012,
-      "value": 73.1609844174315
+      "value": 73.1661388216042
     },
     {
       "country": "XH",
@@ -15498,31 +15488,31 @@
       "country": "XI",
       "countryName": "IDA only",
       "year": 2012,
-      "value": 31.056817506331
+      "value": 31.0640111197471
     },
     {
       "country": "XG",
       "countryName": "IDA total",
       "year": 2012,
-      "value": 39.2451671957877
+      "value": 39.2524352456944
     },
     {
       "country": "V3",
       "countryName": "Late-demographic dividend",
       "year": 2012,
-      "value": 98.9285760281891
+      "value": 98.9285760281892
     },
     {
       "country": "ZJ",
       "countryName": "Latin America & Caribbean",
       "year": 2012,
-      "value": 86.362012842488
+      "value": 86.3620128424881
     },
     {
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 2012,
-      "value": 85.7880931860297
+      "value": 86.0153156678785
     },
     {
       "country": "T2",
@@ -15534,25 +15524,25 @@
       "country": "XL",
       "countryName": "Least developed countries: UN classification",
       "year": 2012,
-      "value": 26.9558437619406
+      "value": 26.9616547377237
     },
     {
       "country": "XO",
       "countryName": "Low & middle income",
       "year": 2012,
-      "value": 74.0688141985567
+      "value": 72.5795120051037
     },
     {
       "country": "XM",
       "countryName": "Low income",
       "year": 2012,
-      "value": 20.0162412210229
+      "value": 19.0116867887517
     },
     {
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 2012,
-      "value": 66.3099813278014
+      "value": 64.2821564545301
     },
     {
       "country": "ZQ",
@@ -15576,7 +15566,7 @@
       "country": "XP",
       "countryName": "Middle income",
       "year": 2012,
-      "value": 78.3352572214346
+      "value": 78.2598287114974
     },
     {
       "country": "XU",
@@ -15600,7 +15590,7 @@
       "country": "S2",
       "countryName": "Pacific island small states",
       "year": 2012,
-      "value": 63.3594568080636
+      "value": 63.3594568080637
     },
     {
       "country": "V4",
@@ -15612,7 +15602,7 @@
       "country": "V1",
       "countryName": "Pre-demographic dividend",
       "year": 2012,
-      "value": 20.8542270373881
+      "value": 20.8578016786136
     },
     {
       "country": "S1",
@@ -15636,31 +15626,31 @@
       "country": "ZG",
       "countryName": "Sub-Saharan Africa",
       "year": 2012,
-      "value": 19.0804670346716
+      "value": 19.082311356997
     },
     {
       "country": "ZF",
       "countryName": "Sub-Saharan Africa (excluding high income)",
       "year": 2012,
-      "value": 19.6384705802484
+      "value": 19.0742932055401
     },
     {
       "country": "T6",
       "countryName": "Sub-Saharan Africa (IDA & IBRD countries)",
       "year": 2012,
-      "value": 19.0804670346716
+      "value": 19.082311356997
     },
     {
       "country": "XT",
       "countryName": "Upper middle income",
       "year": 2012,
-      "value": 97.5413061667842
+      "value": 96.5729891061064
     },
     {
       "country": "1W",
       "countryName": "World",
       "year": 2012,
-      "value": 74.8591359600517
+      "value": 74.8641059352209
     },
     {
       "country": "AF",
@@ -16254,7 +16244,7 @@
       "country": "ZI",
       "countryName": "Africa Western and Central",
       "year": 2013,
-      "value": 22.5521377767947
+      "value": 22.5600179748568
     },
     {
       "country": "1A",
@@ -16302,13 +16292,13 @@
       "country": "XC",
       "countryName": "Euro area",
       "year": 2013,
-      "value": 100
+      "value": 99.7586220022634
     },
     {
       "country": "Z7",
       "countryName": "Europe & Central Asia",
       "year": 2013,
-      "value": 99.6474795297561
+      "value": 99.647479272746
     },
     {
       "country": "7E",
@@ -16329,22 +16319,22 @@
       "value": 99.5965864116481
     },
     {
-      "country": "F1",
-      "countryName": "Fragile and conflict affected situations",
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
       "year": 2013,
-      "value": 30.7945053499007
+      "value": 35.5777042325721
     },
     {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2013,
-      "value": 17.7700859263997
+      "value": 17.7705883428194
     },
     {
       "country": "XD",
       "countryName": "High income",
       "year": 2013,
-      "value": 99.649381919702
+      "value": 99.6493816850138
     },
     {
       "country": "XF",
@@ -16356,25 +16346,25 @@
       "country": "ZT",
       "countryName": "IDA & IBRD total",
       "year": 2013,
-      "value": 74.3180079218715
+      "value": 74.3235340847094
     },
     {
       "country": "XH",
       "countryName": "IDA blend",
       "year": 2013,
-      "value": 57.0867863576231
+      "value": 57.0867863576232
     },
     {
       "country": "XI",
       "countryName": "IDA only",
       "year": 2013,
-      "value": 31.2386767057004
+      "value": 31.2456124623919
     },
     {
       "country": "XG",
       "countryName": "IDA total",
       "year": 2013,
-      "value": 39.9494325250137
+      "value": 39.9568627795413
     },
     {
       "country": "V3",
@@ -16392,7 +16382,7 @@
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 2013,
-      "value": 86.7827329101497
+      "value": 87.0009143875596
     },
     {
       "country": "T2",
@@ -16404,25 +16394,25 @@
       "country": "XL",
       "countryName": "Least developed countries: UN classification",
       "year": 2013,
-      "value": 26.7581773828608
+      "value": 26.7633703520094
     },
     {
       "country": "XO",
       "countryName": "Low & middle income",
       "year": 2013,
-      "value": 75.2671872662194
+      "value": 73.7659995471564
     },
     {
       "country": "XM",
       "countryName": "Low income",
       "year": 2013,
-      "value": 20.4672651005857
+      "value": 19.8259152723306
     },
     {
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 2013,
-      "value": 69.1987154448702
+      "value": 67.314908956404
     },
     {
       "country": "ZQ",
@@ -16446,7 +16436,7 @@
       "country": "XP",
       "countryName": "Middle income",
       "year": 2013,
-      "value": 80.0280258599699
+      "value": 79.9492802187128
     },
     {
       "country": "XU",
@@ -16458,13 +16448,13 @@
       "country": "OE",
       "countryName": "OECD members",
       "year": 2013,
-      "value": 99.276613668832
+      "value": 99.2766131718286
     },
     {
       "country": "S4",
       "countryName": "Other small states",
       "year": 2013,
-      "value": 73.6858246556998
+      "value": 73.6858246556999
     },
     {
       "country": "S2",
@@ -16476,13 +16466,13 @@
       "country": "V4",
       "countryName": "Post-demographic dividend",
       "year": 2013,
-      "value": 99.7209919220869
+      "value": 99.7209916826105
     },
     {
       "country": "V1",
       "countryName": "Pre-demographic dividend",
       "year": 2013,
-      "value": 21.2384584559523
+      "value": 21.2414369151952
     },
     {
       "country": "S1",
@@ -16506,31 +16496,31 @@
       "country": "ZG",
       "countryName": "Sub-Saharan Africa",
       "year": 2013,
-      "value": 20.2902403340355
+      "value": 20.2920825802007
     },
     {
       "country": "ZF",
       "countryName": "Sub-Saharan Africa (excluding high income)",
       "year": 2013,
-      "value": 20.7394857167139
+      "value": 20.2845041522417
     },
     {
       "country": "T6",
       "countryName": "Sub-Saharan Africa (IDA & IBRD countries)",
       "year": 2013,
-      "value": 20.2902403340355
+      "value": 20.2920825802007
     },
     {
       "country": "XT",
       "countryName": "Upper middle income",
       "year": 2013,
-      "value": 97.7813350686797
+      "value": 96.9290433881131
     },
     {
       "country": "1W",
       "countryName": "World",
       "year": 2013,
-      "value": 75.9359765191124
+      "value": 75.9412984209976
     },
     {
       "country": "AF",
@@ -17130,7 +17120,7 @@
       "country": "ZI",
       "countryName": "Africa Western and Central",
       "year": 2014,
-      "value": 21.9220006417219
+      "value": 21.923251501434
     },
     {
       "country": "1A",
@@ -17166,25 +17156,25 @@
       "country": "4E",
       "countryName": "East Asia & Pacific (excluding high income)",
       "year": 2014,
-      "value": 94.3585630194522
+      "value": 94.3585630194521
     },
     {
       "country": "T4",
       "countryName": "East Asia & Pacific (IDA & IBRD countries)",
       "year": 2014,
-      "value": 94.3585803762619
+      "value": 94.3585803762618
     },
     {
       "country": "XC",
       "countryName": "Euro area",
       "year": 2014,
-      "value": 100
+      "value": 99.7904211485209
     },
     {
       "country": "Z7",
       "countryName": "Europe & Central Asia",
       "year": 2014,
-      "value": 99.7043046920059
+      "value": 99.70430447534
     },
     {
       "country": "7E",
@@ -17205,22 +17195,22 @@
       "value": 99.6586269632957
     },
     {
-      "country": "F1",
-      "countryName": "Fragile and conflict affected situations",
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
       "year": 2014,
-      "value": 29.2786855175716
+      "value": 34.1676616126503
     },
     {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2014,
-      "value": 19.6343427970721
+      "value": 19.6332285594586
     },
     {
       "country": "XD",
       "countryName": "High income",
       "year": 2014,
-      "value": 99.6928995094536
+      "value": 99.6928993062135
     },
     {
       "country": "XF",
@@ -17232,7 +17222,7 @@
       "country": "ZT",
       "countryName": "IDA & IBRD total",
       "year": 2014,
-      "value": 74.5340719432941
+      "value": 74.5396575636304
     },
     {
       "country": "XH",
@@ -17244,13 +17234,13 @@
       "country": "XI",
       "countryName": "IDA only",
       "year": 2014,
-      "value": 31.4360608924257
+      "value": 31.4413316263559
     },
     {
       "country": "XG",
       "countryName": "IDA total",
       "year": 2014,
-      "value": 39.3734933870142
+      "value": 39.3797436722542
     },
     {
       "country": "V3",
@@ -17268,7 +17258,7 @@
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 2014,
-      "value": 87.2823142202526
+      "value": 87.6355838023009
     },
     {
       "country": "T2",
@@ -17280,25 +17270,25 @@
       "country": "XL",
       "countryName": "Least developed countries: UN classification",
       "year": 2014,
-      "value": 26.8245734558793
+      "value": 26.8277562973246
     },
     {
       "country": "XO",
       "countryName": "Low & middle income",
       "year": 2014,
-      "value": 75.6725882730443
+      "value": 73.9891618267932
     },
     {
       "country": "XM",
       "countryName": "Low income",
       "year": 2014,
-      "value": 21.8882627522973
+      "value": 19.4994397175426
     },
     {
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 2014,
-      "value": 70.6888461567414
+      "value": 68.7932892458438
     },
     {
       "country": "ZQ",
@@ -17322,7 +17312,7 @@
       "country": "XP",
       "countryName": "Middle income",
       "year": 2014,
-      "value": 80.867185402882
+      "value": 80.7977160692703
     },
     {
       "country": "XU",
@@ -17334,7 +17324,7 @@
       "country": "OE",
       "countryName": "OECD members",
       "year": 2014,
-      "value": 99.3173614098823
+      "value": 99.3173609399132
     },
     {
       "country": "S4",
@@ -17346,19 +17336,19 @@
       "country": "S2",
       "countryName": "Pacific island small states",
       "year": 2014,
-      "value": 67.5806929093272
+      "value": 67.5806929093271
     },
     {
       "country": "V4",
       "countryName": "Post-demographic dividend",
       "year": 2014,
-      "value": 99.7660592932119
+      "value": 99.7660590943979
     },
     {
       "country": "V1",
       "countryName": "Pre-demographic dividend",
       "year": 2014,
-      "value": 22.3421711532557
+      "value": 22.3430809945656
     },
     {
       "country": "S1",
@@ -17382,31 +17372,31 @@
       "country": "ZG",
       "countryName": "Sub-Saharan Africa",
       "year": 2014,
-      "value": 19.3410282712257
+      "value": 19.3399832395253
     },
     {
       "country": "ZF",
       "countryName": "Sub-Saharan Africa (excluding high income)",
       "year": 2014,
-      "value": 20.6247450149295
+      "value": 19.3322889819816
     },
     {
       "country": "T6",
       "countryName": "Sub-Saharan Africa (IDA & IBRD countries)",
       "year": 2014,
-      "value": 19.3410282712257
+      "value": 19.3399832395253
     },
     {
       "country": "XT",
       "countryName": "Upper middle income",
       "year": 2014,
-      "value": 97.9943872308514
+      "value": 97.3331177990502
     },
     {
       "country": "1W",
       "countryName": "World",
       "year": 2014,
-      "value": 76.1282191477941
+      "value": 76.1336089878728
     },
     {
       "country": "AF",
@@ -18006,7 +17996,7 @@
       "country": "ZI",
       "countryName": "Africa Western and Central",
       "year": 2015,
-      "value": 22.4001782995797
+      "value": 22.4047505200123
     },
     {
       "country": "1A",
@@ -18054,13 +18044,13 @@
       "country": "XC",
       "countryName": "Euro area",
       "year": 2015,
-      "value": 100
+      "value": 99.8277165588284
     },
     {
       "country": "Z7",
       "countryName": "Europe & Central Asia",
       "year": 2015,
-      "value": 99.2019105488641
+      "value": 99.2019099635586
     },
     {
       "country": "7E",
@@ -18081,34 +18071,34 @@
       "value": 99.7328311993417
     },
     {
-      "country": "F1",
-      "countryName": "Fragile and conflict affected situations",
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
       "year": 2015,
-      "value": 27.6089012046098
+      "value": 31.9662196890387
     },
     {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2015,
-      "value": 17.7068912665159
+      "value": 17.7053028133061
     },
     {
       "country": "XD",
       "countryName": "High income",
       "year": 2015,
-      "value": 99.2750006793743
+      "value": 99.2750002053566
     },
     {
       "country": "XF",
       "countryName": "IBRD only",
       "year": 2015,
-      "value": 91.1532868380513
+      "value": 91.1532868380512
     },
     {
       "country": "ZT",
       "countryName": "IDA & IBRD total",
       "year": 2015,
-      "value": 75.0423465694591
+      "value": 75.0486014669856
     },
     {
       "country": "XH",
@@ -18120,13 +18110,13 @@
       "country": "XI",
       "countryName": "IDA only",
       "year": 2015,
-      "value": 32.6822571348417
+      "value": 32.6890129446928
     },
     {
       "country": "XG",
       "countryName": "IDA total",
       "year": 2015,
-      "value": 40.2406058033476
+      "value": 40.2479214573689
     },
     {
       "country": "V3",
@@ -18144,7 +18134,7 @@
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 2015,
-      "value": 88.5505911655998
+      "value": 88.8711266280343
     },
     {
       "country": "T2",
@@ -18156,25 +18146,25 @@
       "country": "XL",
       "countryName": "Least developed countries: UN classification",
       "year": 2015,
-      "value": 28.1501134407853
+      "value": 28.1547872875731
     },
     {
       "country": "XO",
       "countryName": "Low & middle income",
       "year": 2015,
-      "value": 76.1706105938244
+      "value": 74.556242359573
     },
     {
       "country": "XM",
       "countryName": "Low income",
       "year": 2015,
-      "value": 17.7644237393332
+      "value": 17.2385718970579
     },
     {
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 2015,
-      "value": 73.7509131261646
+      "value": 72.1394165559575
     },
     {
       "country": "ZQ",
@@ -18198,7 +18188,7 @@
       "country": "XP",
       "countryName": "Middle income",
       "year": 2015,
-      "value": 82.6502836843867
+      "value": 82.5728596295746
     },
     {
       "country": "XU",
@@ -18210,7 +18200,7 @@
       "country": "OE",
       "countryName": "OECD members",
       "year": 2015,
-      "value": 99.4353085871501
+      "value": 99.4353081990531
     },
     {
       "country": "S4",
@@ -18228,13 +18218,13 @@
       "country": "V4",
       "countryName": "Post-demographic dividend",
       "year": 2015,
-      "value": 99.8021806635894
+      "value": 99.8021804971883
     },
     {
       "country": "V1",
       "countryName": "Pre-demographic dividend",
       "year": 2015,
-      "value": 19.5248453201085
+      "value": 19.52464733735
     },
     {
       "country": "S1",
@@ -18258,31 +18248,31 @@
       "country": "ZG",
       "countryName": "Sub-Saharan Africa",
       "year": 2015,
-      "value": 18.4918973117563
+      "value": 18.4911203954586
     },
     {
       "country": "ZF",
       "countryName": "Sub-Saharan Africa (excluding high income)",
       "year": 2015,
-      "value": 18.9674844809491
+      "value": 18.4839049406418
     },
     {
       "country": "T6",
       "countryName": "Sub-Saharan Africa (IDA & IBRD countries)",
       "year": 2015,
-      "value": 18.4918973117563
+      "value": 18.4911203954586
     },
     {
       "country": "XT",
       "countryName": "Upper middle income",
       "year": 2015,
-      "value": 98.1762757634308
+      "value": 97.4481768600571
     },
     {
       "country": "1W",
       "countryName": "World",
       "year": 2015,
-      "value": 76.5875946922566
+      "value": 76.5936242261213
     },
     {
       "country": "AF",
@@ -18894,7 +18884,7 @@
       "country": "ZI",
       "countryName": "Africa Western and Central",
       "year": 2016,
-      "value": 26.6925275200336
+      "value": 26.7034051913366
     },
     {
       "country": "1A",
@@ -18930,7 +18920,7 @@
       "country": "4E",
       "countryName": "East Asia & Pacific (excluding high income)",
       "year": 2016,
-      "value": 94.7577431203031
+      "value": 94.757743120303
     },
     {
       "country": "T4",
@@ -18942,13 +18932,13 @@
       "country": "XC",
       "countryName": "Euro area",
       "year": 2016,
-      "value": 100
+      "value": 99.8711406902173
     },
     {
       "country": "Z7",
       "countryName": "Europe & Central Asia",
       "year": 2016,
-      "value": 99.8209809870392
+      "value": 99.8209808558944
     },
     {
       "country": "7E",
@@ -18969,22 +18959,22 @@
       "value": 99.795713499788
     },
     {
-      "country": "F1",
-      "countryName": "Fragile and conflict affected situations",
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
       "year": 2016,
-      "value": 33.9517708258745
+      "value": 38.2677517357428
     },
     {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2016,
-      "value": 25.670634991266
+      "value": 25.6746581572935
     },
     {
       "country": "XD",
       "countryName": "High income",
       "year": 2016,
-      "value": 99.7719964288905
+      "value": 99.7719962807194
     },
     {
       "country": "XF",
@@ -18996,7 +18986,7 @@
       "country": "ZT",
       "countryName": "IDA & IBRD total",
       "year": 2016,
-      "value": 77.766762198087
+      "value": 77.7739214437624
     },
     {
       "country": "XH",
@@ -19008,13 +18998,13 @@
       "country": "XI",
       "countryName": "IDA only",
       "year": 2016,
-      "value": 38.9845253927512
+      "value": 38.9951269949235
     },
     {
       "country": "XG",
       "countryName": "IDA total",
       "year": 2016,
-      "value": 45.9824142814988
+      "value": 45.9923678384661
     },
     {
       "country": "V3",
@@ -19032,7 +19022,7 @@
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 2016,
-      "value": 93.3731372036034
+      "value": 93.4180413863021
     },
     {
       "country": "T2",
@@ -19044,25 +19034,25 @@
       "country": "XL",
       "countryName": "Least developed countries: UN classification",
       "year": 2016,
-      "value": 34.8989594216456
+      "value": 34.9078717789724
     },
     {
       "country": "XO",
       "countryName": "Low & middle income",
       "year": 2016,
-      "value": 78.5620356727932
+      "value": 77.2941018932589
     },
     {
       "country": "XM",
       "countryName": "Low income",
       "year": 2016,
-      "value": 23.7961794397429
+      "value": 25.8303509363631
     },
     {
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 2016,
-      "value": 76.7154048389167
+      "value": 75.128205515912
     },
     {
       "country": "ZQ",
@@ -19086,7 +19076,7 @@
       "country": "XP",
       "countryName": "Middle income",
       "year": 2016,
-      "value": 84.4428727186043
+      "value": 84.3541760169486
     },
     {
       "country": "XU",
@@ -19098,7 +19088,7 @@
       "country": "OE",
       "countryName": "OECD members",
       "year": 2016,
-      "value": 99.5186318372456
+      "value": 99.5186315076135
     },
     {
       "country": "S4",
@@ -19116,13 +19106,13 @@
       "country": "V4",
       "countryName": "Post-demographic dividend",
       "year": 2016,
-      "value": 99.8524710616902
+      "value": 99.8524709381456
     },
     {
       "country": "V1",
       "countryName": "Pre-demographic dividend",
       "year": 2016,
-      "value": 26.345850904032
+      "value": 26.3502632433642
     },
     {
       "country": "S1",
@@ -19146,31 +19136,31 @@
       "country": "ZG",
       "countryName": "Sub-Saharan Africa",
       "year": 2016,
-      "value": 25.3302139983482
+      "value": 25.3331364484408
     },
     {
       "country": "ZF",
       "countryName": "Sub-Saharan Africa (excluding high income)",
       "year": 2016,
-      "value": 24.1078757614551
+      "value": 25.3262584092796
     },
     {
       "country": "T6",
       "countryName": "Sub-Saharan Africa (IDA & IBRD countries)",
       "year": 2016,
-      "value": 25.3302139983482
+      "value": 25.3331364484408
     },
     {
       "country": "XT",
       "countryName": "Upper middle income",
       "year": 2016,
-      "value": 98.1798492689475
+      "value": 97.7177141990371
     },
     {
       "country": "1W",
       "countryName": "World",
       "year": 2016,
-      "value": 79.1577083035216
+      "value": 79.1645819936555
     },
     {
       "country": "AF",
@@ -19764,7 +19754,7 @@
       "country": "ZI",
       "countryName": "Africa Western and Central",
       "year": 2017,
-      "value": 22.953401138195
+      "value": 22.9611442145573
     },
     {
       "country": "1A",
@@ -19812,13 +19802,13 @@
       "country": "XC",
       "countryName": "Euro area",
       "year": 2017,
-      "value": 100
+      "value": 99.9126808921745
     },
     {
       "country": "Z7",
       "countryName": "Europe & Central Asia",
       "year": 2017,
-      "value": 99.9114001108197
+      "value": 99.9113999824254
     },
     {
       "country": "7E",
@@ -19839,22 +19829,22 @@
       "value": 99.936986264584
     },
     {
-      "country": "F1",
-      "countryName": "Fragile and conflict affected situations",
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
       "year": 2017,
-      "value": 34.6809006032895
+      "value": 38.9545582987151
     },
     {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2017,
-      "value": 26.1230836580125
+      "value": 26.1293774092322
     },
     {
       "country": "XD",
       "countryName": "High income",
       "year": 2017,
-      "value": 99.9445376685667
+      "value": 99.9445375973567
     },
     {
       "country": "XF",
@@ -19866,7 +19856,7 @@
       "country": "ZT",
       "countryName": "IDA & IBRD total",
       "year": 2017,
-      "value": 79.5666022486073
+      "value": 79.5749977985785
     },
     {
       "country": "XH",
@@ -19878,13 +19868,13 @@
       "country": "XI",
       "countryName": "IDA only",
       "year": 2017,
-      "value": 43.8997785224331
+      "value": 43.9156599194934
     },
     {
       "country": "XG",
       "countryName": "IDA total",
       "year": 2017,
-      "value": 48.7563905503397
+      "value": 48.7692226438817
     },
     {
       "country": "V3",
@@ -19902,7 +19892,7 @@
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 2017,
-      "value": 90.0059011897531
+      "value": 90.0949398125764
     },
     {
       "country": "T2",
@@ -19914,25 +19904,25 @@
       "country": "XL",
       "countryName": "Least developed countries: UN classification",
       "year": 2017,
-      "value": 40.3070521111228
+      "value": 40.321798681682
     },
     {
       "country": "XO",
       "countryName": "Low & middle income",
       "year": 2017,
-      "value": 80.5182427230457
+      "value": 79.1205619727483
     },
     {
       "country": "XM",
       "countryName": "Low income",
       "year": 2017,
-      "value": 26.9451033929486
+      "value": 28.0226765159936
     },
     {
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 2017,
-      "value": 79.3471322716708
+      "value": 77.8572806618842
     },
     {
       "country": "ZQ",
@@ -19956,7 +19946,7 @@
       "country": "XP",
       "countryName": "Middle income",
       "year": 2017,
-      "value": 86.1079652732423
+      "value": 86.0088559648609
     },
     {
       "country": "XU",
@@ -19968,7 +19958,7 @@
       "country": "OE",
       "countryName": "OECD members",
       "year": 2017,
-      "value": 99.6914240642553
+      "value": 99.6914236485652
     },
     {
       "country": "S4",
@@ -19986,13 +19976,13 @@
       "country": "V4",
       "countryName": "Post-demographic dividend",
       "year": 2017,
-      "value": 99.9006475104207
+      "value": 99.9006473464404
     },
     {
       "country": "V1",
       "countryName": "Pre-demographic dividend",
       "year": 2017,
-      "value": 25.6144804266978
+      "value": 25.620125019494
     },
     {
       "country": "S1",
@@ -20016,31 +20006,31 @@
       "country": "ZG",
       "countryName": "Sub-Saharan Africa",
       "year": 2017,
-      "value": 24.5616798709726
+      "value": 24.5654860354815
     },
     {
       "country": "ZF",
       "countryName": "Sub-Saharan Africa (excluding high income)",
       "year": 2017,
-      "value": 23.4097311010811
+      "value": 24.558430163363
     },
     {
       "country": "T6",
       "countryName": "Sub-Saharan Africa (IDA & IBRD countries)",
       "year": 2017,
-      "value": 24.5616798709726
+      "value": 24.5654860354815
     },
     {
       "country": "XT",
       "countryName": "Upper middle income",
       "year": 2017,
-      "value": 98.4855736179086
+      "value": 98.1452178125869
     },
     {
       "country": "1W",
       "countryName": "World",
       "year": 2017,
-      "value": 80.8494957682474
+      "value": 80.8575292596874
     },
     {
       "country": "AF",
@@ -20628,13 +20618,13 @@
       "country": "ZI",
       "countryName": "Africa Western and Central",
       "year": 2018,
-      "value": 28.0174094646131
+      "value": 28.0212582034382
     },
     {
       "country": "1A",
       "countryName": "Arab World",
       "year": 2018,
-      "value": 84.1869568996095
+      "value": 84.1869568996094
     },
     {
       "country": "S3",
@@ -20676,13 +20666,13 @@
       "country": "XC",
       "countryName": "Euro area",
       "year": 2018,
-      "value": 100
+      "value": 99.9441675461269
     },
     {
       "country": "Z7",
       "countryName": "Europe & Central Asia",
       "year": 2018,
-      "value": 99.9411033753752
+      "value": 99.9410833989655
     },
     {
       "country": "7E",
@@ -20700,25 +20690,25 @@
       "country": "EU",
       "countryName": "European Union",
       "year": 2018,
-      "value": 99.9518413750409
+      "value": 99.9518065353052
     },
     {
-      "country": "F1",
-      "countryName": "Fragile and conflict affected situations",
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
       "year": 2018,
-      "value": 34.1535773345728
+      "value": 38.3838271717183
     },
     {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2018,
-      "value": 27.7220969009586
+      "value": 27.7234365866889
     },
     {
       "country": "XD",
       "countryName": "High income",
       "year": 2018,
-      "value": 99.9519323582736
+      "value": 99.9519178604823
     },
     {
       "country": "XF",
@@ -20730,7 +20720,7 @@
       "country": "ZT",
       "countryName": "IDA & IBRD total",
       "year": 2018,
-      "value": 80.7251644697994
+      "value": 80.7333592378611
     },
     {
       "country": "XH",
@@ -20742,13 +20732,13 @@
       "country": "XI",
       "countryName": "IDA only",
       "year": 2018,
-      "value": 42.7227429072395
+      "value": 42.7339948175416
     },
     {
       "country": "XG",
       "countryName": "IDA total",
       "year": 2018,
-      "value": 49.043072541936
+      "value": 49.0536355548708
     },
     {
       "country": "V3",
@@ -20766,7 +20756,7 @@
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 2018,
-      "value": 89.9228166285081
+      "value": 90.1690629793822
     },
     {
       "country": "T2",
@@ -20778,25 +20768,25 @@
       "country": "XL",
       "countryName": "Least developed countries: UN classification",
       "year": 2018,
-      "value": 38.4277036419931
+      "value": 38.4365889963587
     },
     {
       "country": "XO",
       "countryName": "Low & middle income",
       "year": 2018,
-      "value": 81.7220576825087
+      "value": 80.317818930576
     },
     {
       "country": "XM",
       "countryName": "Low income",
       "year": 2018,
-      "value": 24.451457587368
+      "value": 26.3139202733643
     },
     {
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 2018,
-      "value": 82.5337080677451
+      "value": 81.266341702383
     },
     {
       "country": "ZQ",
@@ -20820,7 +20810,7 @@
       "country": "XP",
       "countryName": "Middle income",
       "year": 2018,
-      "value": 88.0548478748532
+      "value": 87.9670726556386
     },
     {
       "country": "XU",
@@ -20832,7 +20822,7 @@
       "country": "OE",
       "countryName": "OECD members",
       "year": 2018,
-      "value": 99.5066941920851
+      "value": 99.5065386914356
     },
     {
       "country": "S4",
@@ -20850,13 +20840,13 @@
       "country": "V4",
       "countryName": "Post-demographic dividend",
       "year": 2018,
-      "value": 99.9402169386379
+      "value": 99.9401938170169
     },
     {
       "country": "V1",
       "countryName": "Pre-demographic dividend",
       "year": 2018,
-      "value": 28.1344880634354
+      "value": 28.1361394867338
     },
     {
       "country": "S1",
@@ -20880,31 +20870,31 @@
       "country": "ZG",
       "countryName": "Sub-Saharan Africa",
       "year": 2018,
-      "value": 27.3009589075874
+      "value": 27.3017065552533
     },
     {
       "country": "ZF",
       "countryName": "Sub-Saharan Africa (excluding high income)",
       "year": 2018,
-      "value": 26.4397790704601
+      "value": 27.2954460992132
     },
     {
       "country": "T6",
       "countryName": "Sub-Saharan Africa (IDA & IBRD countries)",
       "year": 2018,
-      "value": 27.3009589075874
+      "value": 27.3017065552533
     },
     {
       "country": "XT",
       "countryName": "Upper middle income",
       "year": 2018,
-      "value": 98.5041877993472
+      "value": 98.2605969863544
     },
     {
       "country": "1W",
       "countryName": "World",
       "year": 2018,
-      "value": 81.9292141325548
+      "value": 81.9366171403556
     },
     {
       "country": "AF",
@@ -21504,13 +21494,13 @@
       "country": "ZI",
       "countryName": "Africa Western and Central",
       "year": 2019,
-      "value": 26.2513583848746
+      "value": 26.25714327759
     },
     {
       "country": "1A",
       "countryName": "Arab World",
       "year": 2019,
-      "value": 84.0353382124263
+      "value": 84.0353382124262
     },
     {
       "country": "S3",
@@ -21552,13 +21542,13 @@
       "country": "XC",
       "countryName": "Euro area",
       "year": 2019,
-      "value": 100
+      "value": 99.9661070043019
     },
     {
       "country": "Z7",
       "countryName": "Europe & Central Asia",
       "year": 2019,
-      "value": 99.9704741140808
+      "value": 99.9704740510635
     },
     {
       "country": "7E",
@@ -21579,34 +21569,34 @@
       "value": 99.9756217005168
     },
     {
-      "country": "F1",
-      "countryName": "Fragile and conflict affected situations",
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
       "year": 2019,
-      "value": 36.1445872128768
+      "value": 39.3591996428729
     },
     {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2019,
-      "value": 28.8195108437968
+      "value": 28.8244504732623
     },
     {
       "country": "XD",
       "countryName": "High income",
       "year": 2019,
-      "value": 99.9633744469327
+      "value": 99.9633743776461
     },
     {
       "country": "XF",
       "countryName": "IBRD only",
       "year": 2019,
-      "value": 96.4399803810136
+      "value": 96.4399803810137
     },
     {
       "country": "ZT",
       "countryName": "IDA & IBRD total",
       "year": 2019,
-      "value": 81.4421132770678
+      "value": 81.4512061311095
     },
     {
       "country": "XH",
@@ -21618,13 +21608,13 @@
       "country": "XI",
       "countryName": "IDA only",
       "year": 2019,
-      "value": 45.2085904541262
+      "value": 45.2237243653817
     },
     {
       "country": "XG",
       "countryName": "IDA total",
       "year": 2019,
-      "value": 50.7969929601863
+      "value": 50.8099320268943
     },
     {
       "country": "V3",
@@ -21642,7 +21632,7 @@
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 2019,
-      "value": 90.8376742835073
+      "value": 91.0445976714067
     },
     {
       "country": "T2",
@@ -21654,25 +21644,25 @@
       "country": "XL",
       "countryName": "Least developed countries: UN classification",
       "year": 2019,
-      "value": 41.5516481635898
+      "value": 41.5652864404257
     },
     {
       "country": "XO",
       "countryName": "Low & middle income",
       "year": 2019,
-      "value": 82.4074483951438
+      "value": 81.0503721746754
     },
     {
       "country": "XM",
       "countryName": "Low income",
       "year": 2019,
-      "value": 27.504789845442
+      "value": 29.5236631471822
     },
     {
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 2019,
-      "value": 83.5467022547569
+      "value": 82.3210674947761
     },
     {
       "country": "ZQ",
@@ -21690,13 +21680,13 @@
       "country": "T3",
       "countryName": "Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",
       "year": 2019,
-      "value": 92.3738334015261
+      "value": 92.3738334015262
     },
     {
       "country": "XP",
       "countryName": "Middle income",
       "year": 2019,
-      "value": 88.7326161402164
+      "value": 88.6358779769106
     },
     {
       "country": "XU",
@@ -21708,7 +21698,7 @@
       "country": "OE",
       "countryName": "OECD members",
       "year": 2019,
-      "value": 99.696308583823
+      "value": 99.6963079855353
     },
     {
       "country": "S4",
@@ -21726,13 +21716,13 @@
       "country": "V4",
       "countryName": "Post-demographic dividend",
       "year": 2019,
-      "value": 99.9810985767212
+      "value": 99.9810985310402
     },
     {
       "country": "V1",
       "countryName": "Pre-demographic dividend",
       "year": 2019,
-      "value": 28.5615421789061
+      "value": 28.5661111948677
     },
     {
       "country": "S1",
@@ -21756,31 +21746,31 @@
       "country": "ZG",
       "countryName": "Sub-Saharan Africa",
       "year": 2019,
-      "value": 28.0889864566498
+      "value": 28.0923542652665
     },
     {
       "country": "ZF",
       "countryName": "Sub-Saharan Africa (excluding high income)",
       "year": 2019,
-      "value": 26.7037753526144
+      "value": 28.085952480857
     },
     {
       "country": "T6",
       "countryName": "Sub-Saharan Africa (IDA & IBRD countries)",
       "year": 2019,
-      "value": 28.0889864566499
+      "value": 28.0923542652665
     },
     {
       "country": "XT",
       "countryName": "Upper middle income",
       "year": 2019,
-      "value": 98.6931430505888
+      "value": 98.4532893766934
     },
     {
       "country": "1W",
       "countryName": "World",
       "year": 2019,
-      "value": 82.6071615160973
+      "value": 82.6158530717673
     },
     {
       "country": "AF",
@@ -22374,7 +22364,7 @@
       "country": "ZI",
       "countryName": "Africa Western and Central",
       "year": 2020,
-      "value": 24.688796606346
+      "value": 24.6897159445783
     },
     {
       "country": "1A",
@@ -22422,13 +22412,13 @@
       "country": "XC",
       "countryName": "Euro area",
       "year": 2020,
-      "value": 100
+      "value": 99.9871856737452
     },
     {
       "country": "Z7",
       "countryName": "Europe & Central Asia",
       "year": 2020,
-      "value": 99.9846019356342
+      "value": 99.9846018922497
     },
     {
       "country": "7E",
@@ -22449,22 +22439,22 @@
       "value": 99.9907808849771
     },
     {
-      "country": "F1",
-      "countryName": "Fragile and conflict affected situations",
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
       "year": 2020,
-      "value": 36.5645444398028
+      "value": 40.4300384170216
     },
     {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2020,
-      "value": 29.3491385473778
+      "value": 29.3541270753589
     },
     {
       "country": "XD",
       "countryName": "High income",
       "year": 2020,
-      "value": 99.8984101870075
+      "value": 99.8984099636292
     },
     {
       "country": "XF",
@@ -22476,7 +22466,7 @@
       "country": "ZT",
       "countryName": "IDA & IBRD total",
       "year": 2020,
-      "value": 81.8034301447197
+      "value": 81.812786820815
     },
     {
       "country": "XH",
@@ -22488,13 +22478,13 @@
       "country": "XI",
       "countryName": "IDA only",
       "year": 2020,
-      "value": 46.2247156522613
+      "value": 46.2402429835307
     },
     {
       "country": "XG",
       "countryName": "IDA total",
       "year": 2020,
-      "value": 51.57422482379
+      "value": 51.5874324008419
     },
     {
       "country": "V3",
@@ -22512,7 +22502,7 @@
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 2020,
-      "value": 96.0201936817868
+      "value": 96.109017520992
     },
     {
       "country": "T2",
@@ -22524,25 +22514,25 @@
       "country": "XL",
       "countryName": "Least developed countries: UN classification",
       "year": 2020,
-      "value": 42.6804982903559
+      "value": 42.694626425334
     },
     {
       "country": "XO",
       "countryName": "Low & middle income",
       "year": 2020,
-      "value": 82.7056114556645
+      "value": 81.4222248373689
     },
     {
       "country": "XM",
       "countryName": "Low income",
       "year": 2020,
-      "value": 26.6474598235468
+      "value": 29.4827869698089
     },
     {
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 2020,
-      "value": 85.2878250660074
+      "value": 84.1212525884434
     },
     {
       "country": "ZQ",
@@ -22566,7 +22556,7 @@
       "country": "XP",
       "countryName": "Middle income",
       "year": 2020,
-      "value": 89.7947400484796
+      "value": 89.6942594629839
     },
     {
       "country": "XU",
@@ -22578,7 +22568,7 @@
       "country": "OE",
       "countryName": "OECD members",
       "year": 2020,
-      "value": 99.6985634758042
+      "value": 99.698562782082
     },
     {
       "country": "S4",
@@ -22596,13 +22586,13 @@
       "country": "V4",
       "countryName": "Post-demographic dividend",
       "year": 2020,
-      "value": 99.9915591192036
+      "value": 99.9915590953889
     },
     {
       "country": "V1",
       "countryName": "Pre-demographic dividend",
       "year": 2020,
-      "value": 28.1054416740418
+      "value": 28.1090862283032
     },
     {
       "country": "S1",
@@ -22626,31 +22616,31 @@
       "country": "ZG",
       "countryName": "Sub-Saharan Africa",
       "year": 2020,
-      "value": 28.8179880486692
+      "value": 28.8215748340143
     },
     {
       "country": "ZF",
       "countryName": "Sub-Saharan Africa (excluding high income)",
       "year": 2020,
-      "value": 27.0266233670101
+      "value": 28.815525895094
     },
     {
       "country": "T6",
       "countryName": "Sub-Saharan Africa (IDA & IBRD countries)",
       "year": 2020,
-      "value": 28.8179880486692
+      "value": 28.8215748340143
     },
     {
       "country": "XT",
       "countryName": "Upper middle income",
       "year": 2020,
-      "value": 98.5906971293871
+      "value": 98.4870943084416
     },
     {
       "country": "1W",
       "countryName": "World",
       "year": 2020,
-      "value": 82.9392150439591
+      "value": 82.9481576662001
     },
     {
       "country": "AF",
@@ -23256,7 +23246,7 @@
       "country": "ZI",
       "countryName": "Africa Western and Central",
       "year": 2021,
-      "value": 25.8090354912933
+      "value": 25.8117866418889
     },
     {
       "country": "1A",
@@ -23304,13 +23294,13 @@
       "country": "XC",
       "countryName": "Euro area",
       "year": 2021,
-      "value": 100
+      "value": 99.9893564088667
     },
     {
       "country": "Z7",
       "countryName": "Europe & Central Asia",
       "year": 2021,
-      "value": 99.9686363292861
+      "value": 99.9686362230064
     },
     {
       "country": "7E",
@@ -23328,25 +23318,25 @@
       "country": "EU",
       "countryName": "European Union",
       "year": 2021,
-      "value": 99.9923346124551
+      "value": 99.9923346260063
     },
     {
-      "country": "F1",
-      "countryName": "Fragile and conflict affected situations",
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
       "year": 2021,
-      "value": 37.6955800630767
+      "value": 41.6405219925769
     },
     {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2021,
-      "value": 30.8830345967456
+      "value": 30.889383779111
     },
     {
       "country": "XD",
       "countryName": "High income",
       "year": 2021,
-      "value": 99.9776226752173
+      "value": 99.9776226148425
     },
     {
       "country": "XF",
@@ -23358,7 +23348,7 @@
       "country": "ZT",
       "countryName": "IDA & IBRD total",
       "year": 2021,
-      "value": 83.4400180777669
+      "value": 83.4501565075099
     },
     {
       "country": "XH",
@@ -23370,31 +23360,31 @@
       "country": "XI",
       "countryName": "IDA only",
       "year": 2021,
-      "value": 47.7400394489777
+      "value": 47.7570608326256
     },
     {
       "country": "XG",
       "countryName": "IDA total",
       "year": 2021,
-      "value": 52.9823407836622
+      "value": 52.9966565963629
     },
     {
       "country": "V3",
       "countryName": "Late-demographic dividend",
       "year": 2021,
-      "value": 99.8887278883299
+      "value": 99.8887278884733
     },
     {
       "country": "ZJ",
       "countryName": "Latin America & Caribbean",
       "year": 2021,
-      "value": 96.8068548729215
+      "value": 96.8068548997881
     },
     {
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 2021,
-      "value": 96.6157325169261
+      "value": 96.7041341186743
     },
     {
       "country": "T2",
@@ -23406,25 +23396,25 @@
       "country": "XL",
       "countryName": "Least developed countries: UN classification",
       "year": 2021,
-      "value": 44.3157332550235
+      "value": 44.3314580691082
     },
     {
       "country": "XO",
       "countryName": "Low & middle income",
       "year": 2021,
-      "value": 84.3554725166931
+      "value": 83.0992393659217
     },
     {
       "country": "XM",
       "countryName": "Low income",
       "year": 2021,
-      "value": 27.6884525869304
+      "value": 31.0460279955515
     },
     {
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 2021,
-      "value": 87.9689293289153
+      "value": 86.9503242019138
     },
     {
       "country": "ZQ",
@@ -23448,7 +23438,7 @@
       "country": "XP",
       "countryName": "Middle income",
       "year": 2021,
-      "value": 91.7035509229972
+      "value": 91.5972728289242
     },
     {
       "country": "XU",
@@ -23478,13 +23468,13 @@
       "country": "V4",
       "countryName": "Post-demographic dividend",
       "year": 2021,
-      "value": 99.9959513098324
+      "value": 99.9959512958638
     },
     {
       "country": "V1",
       "countryName": "Pre-demographic dividend",
       "year": 2021,
-      "value": 29.5686759975527
+      "value": 29.5735340766741
     },
     {
       "country": "S1",
@@ -23508,31 +23498,31 @@
       "country": "ZG",
       "countryName": "Sub-Saharan Africa",
       "year": 2021,
-      "value": 30.4082418878284
+      "value": 30.4129569040906
     },
     {
       "country": "ZF",
       "countryName": "Sub-Saharan Africa (excluding high income)",
       "year": 2021,
-      "value": 28.3089390167167
+      "value": 30.4071418021971
     },
     {
       "country": "T6",
       "countryName": "Sub-Saharan Africa (IDA & IBRD countries)",
       "year": 2021,
-      "value": 30.4082418878284
+      "value": 30.4129569040906
     },
     {
       "country": "XT",
       "countryName": "Upper middle income",
       "year": 2021,
-      "value": 99.1963084876589
+      "value": 99.1208987925646
     },
     {
       "country": "1W",
       "countryName": "World",
       "year": 2021,
-      "value": 84.4699686301227
+      "value": 84.4796396816111
     },
     {
       "country": "AF",
@@ -24126,25 +24116,25 @@
       "country": "ZH",
       "countryName": "Africa Eastern and Southern",
       "year": 2022,
-      "value": 33.7472215050713
+      "value": 33.9981786802343
     },
     {
       "country": "ZI",
       "countryName": "Africa Western and Central",
       "year": 2022,
-      "value": 25.059746871872
+      "value": 25.1882679024413
     },
     {
       "country": "1A",
       "countryName": "Arab World",
       "year": 2022,
-      "value": 82.7801210332606
+      "value": 82.6239594636249
     },
     {
       "country": "S3",
       "countryName": "Caribbean small states",
       "year": 2022,
-      "value": 97.0533818556129
+      "value": 97.1513862838627
     },
     {
       "country": "B8",
@@ -24156,37 +24146,37 @@
       "country": "V2",
       "countryName": "Early-demographic dividend",
       "year": 2022,
-      "value": 92.5452242564781
+      "value": 92.4353397866542
     },
     {
       "country": "Z4",
       "countryName": "East Asia & Pacific",
       "year": 2022,
-      "value": 96.5075078369881
+      "value": 96.5281950900357
     },
     {
       "country": "4E",
       "countryName": "East Asia & Pacific (excluding high income)",
       "year": 2022,
-      "value": 96.4050198328978
+      "value": 96.4263141582525
     },
     {
       "country": "T4",
       "countryName": "East Asia & Pacific (IDA & IBRD countries)",
       "year": 2022,
-      "value": 96.4050359880293
+      "value": 96.4263302176915
     },
     {
       "country": "XC",
       "countryName": "Euro area",
       "year": 2022,
-      "value": 100
+      "value": 99.991560489863
     },
     {
       "country": "Z7",
       "countryName": "Europe & Central Asia",
       "year": 2022,
-      "value": 99.9896323130086
+      "value": 99.989632553421
     },
     {
       "country": "7E",
@@ -24204,127 +24194,127 @@
       "country": "EU",
       "countryName": "European Union",
       "year": 2022,
-      "value": 99.9939225875872
+      "value": 99.9939225982505
     },
     {
-      "country": "F1",
-      "countryName": "Fragile and conflict affected situations",
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
       "year": 2022,
-      "value": 35.951399205135
+      "value": 39.56412523026
     },
     {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2022,
-      "value": 30.4727810912839
+      "value": 30.5698718768694
     },
     {
       "country": "XD",
       "countryName": "High income",
       "year": 2022,
-      "value": 99.9791263550241
+      "value": 99.9791266513756
     },
     {
       "country": "XF",
       "countryName": "IBRD only",
       "year": 2022,
-      "value": 99.0785529507206
+      "value": 98.995522633428
     },
     {
       "country": "ZT",
       "countryName": "IDA & IBRD total",
       "year": 2022,
-      "value": 82.964353224126
+      "value": 82.9563300446787
     },
     {
       "country": "XH",
       "countryName": "IDA blend",
       "year": 2022,
-      "value": 64.8924509417867
+      "value": 65.2728026758115
     },
     {
       "country": "XI",
       "countryName": "IDA only",
       "year": 2022,
-      "value": 47.8611084828854
+      "value": 47.8559068622359
     },
     {
       "country": "XG",
       "countryName": "IDA total",
       "year": 2022,
-      "value": 53.070563635923
+      "value": 53.1860863363786
     },
     {
       "country": "V3",
       "countryName": "Late-demographic dividend",
       "year": 2022,
-      "value": 99.8892905756748
+      "value": 99.8907265662936
     },
     {
       "country": "ZJ",
       "countryName": "Latin America & Caribbean",
       "year": 2022,
-      "value": 97.0353826882991
+      "value": 97.0461230526243
     },
     {
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 2022,
-      "value": 96.8171748116673
+      "value": 96.9142269419636
     },
     {
       "country": "T2",
       "countryName": "Latin America & the Caribbean (IDA & IBRD countries)",
       "year": 2022,
-      "value": 96.9624996057322
+      "value": 96.9735039892892
     },
     {
       "country": "XL",
       "countryName": "Least developed countries: UN classification",
       "year": 2022,
-      "value": 44.627353150645
+      "value": 44.6180974033944
     },
     {
       "country": "XO",
       "countryName": "Low & middle income",
       "year": 2022,
-      "value": 83.8543635710104
+      "value": 82.5929190379547
     },
     {
       "country": "XM",
       "countryName": "Low income",
       "year": 2022,
-      "value": 25.4721555472909
+      "value": 29.1088601139619
     },
     {
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 2022,
-      "value": 88.3655560858017
+      "value": 87.5363727808132
     },
     {
       "country": "ZQ",
       "countryName": "Middle East, North Africa, Afghanistan & Pakistan",
       "year": 2022,
-      "value": 92.4583840915498
+      "value": 92.3581435686276
     },
     {
       "country": "XQ",
       "countryName": "Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",
       "year": 2022,
-      "value": 92.2738213813434
+      "value": 92.1711277153803
     },
     {
       "country": "T3",
       "countryName": "Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",
       "year": 2022,
-      "value": 92.2585111369201
+      "value": 92.155613972539
     },
     {
       "country": "XP",
       "countryName": "Middle income",
       "year": 2022,
-      "value": 91.9185124920081
+      "value": 91.8021868808629
     },
     {
       "country": "XU",
@@ -24342,73 +24332,73 @@
       "country": "S4",
       "countryName": "Other small states",
       "year": 2022,
-      "value": 91.6434863522501
+      "value": 91.9971528402121
     },
     {
       "country": "S2",
       "countryName": "Pacific island small states",
       "year": 2022,
-      "value": 80.3146497628118
+      "value": 80.468229869451
     },
     {
       "country": "V4",
       "countryName": "Post-demographic dividend",
       "year": 2022,
-      "value": 99.9967810311219
+      "value": 99.9967810903918
     },
     {
       "country": "V1",
       "countryName": "Pre-demographic dividend",
       "year": 2022,
-      "value": 29.1657841362383
+      "value": 29.4187523684025
     },
     {
       "country": "S1",
       "countryName": "Small states",
       "year": 2022,
-      "value": 91.0372734610046
+      "value": 91.3000547580664
     },
     {
       "country": "8S",
       "countryName": "South Asia",
       "year": 2022,
-      "value": 99.2490901230102
+      "value": 99.075948466226
     },
     {
       "country": "T5",
       "countryName": "South Asia (IDA & IBRD)",
       "year": 2022,
-      "value": 99.2490901230102
+      "value": 99.075948466226
     },
     {
       "country": "ZG",
       "countryName": "Sub-Saharan Africa",
       "year": 2022,
-      "value": 30.7278188877659
+      "value": 30.9411284005143
     },
     {
       "country": "ZF",
       "countryName": "Sub-Saharan Africa (excluding high income)",
       "year": 2022,
-      "value": 28.70075103901
+      "value": 30.9344710058911
     },
     {
       "country": "T6",
       "countryName": "Sub-Saharan Africa (IDA & IBRD countries)",
       "year": 2022,
-      "value": 30.7278188877659
+      "value": 30.9411284005143
     },
     {
       "country": "XT",
       "countryName": "Upper middle income",
       "year": 2022,
-      "value": 99.2072330049522
+      "value": 98.8647103956832
     },
     {
       "country": "1W",
       "countryName": "World",
       "year": 2022,
-      "value": 84.0140939435731
+      "value": 84.0067645437043
     },
     {
       "country": "AF",
@@ -24588,13 +24578,13 @@
       "country": "BI",
       "countryName": "Burundi",
       "year": 2022,
-      "value": 1.6
+      "value": 1.7
     },
     {
       "country": "CV",
       "countryName": "Cabo Verde",
       "year": 2022,
-      "value": 96.9
+      "value": 97.4
     },
     {
       "country": "KH",
@@ -24660,7 +24650,7 @@
       "country": "KM",
       "countryName": "Comoros",
       "year": 2022,
-      "value": 82.9
+      "value": 85.7
     },
     {
       "country": "CD",
@@ -24672,7 +24662,7 @@
       "country": "CG",
       "countryName": "Congo, Rep.",
       "year": 2022,
-      "value": 12.4
+      "value": 13
     },
     {
       "country": "CR",
@@ -24726,7 +24716,7 @@
       "country": "DJ",
       "countryName": "Djibouti",
       "year": 2022,
-      "value": 36.6
+      "value": 37.3
     },
     {
       "country": "DM",
@@ -24828,7 +24818,7 @@
       "country": "GM",
       "countryName": "Gambia, The",
       "year": 2022,
-      "value": 31.2
+      "value": 31.5
     },
     {
       "country": "GE",
@@ -24876,7 +24866,7 @@
       "country": "GT",
       "countryName": "Guatemala",
       "year": 2022,
-      "value": 98.1
+      "value": 98.2
     },
     {
       "country": "GN",
@@ -24888,7 +24878,7 @@
       "country": "GW",
       "countryName": "Guinea-Bissau",
       "year": 2022,
-      "value": 15.8
+      "value": 17
     },
     {
       "country": "GY",
@@ -24924,13 +24914,13 @@
       "country": "IN",
       "countryName": "India",
       "year": 2022,
-      "value": 99.3
+      "value": 99.1
     },
     {
       "country": "ID",
       "countryName": "Indonesia",
       "year": 2022,
-      "value": 98.2
+      "value": 98.3
     },
     {
       "country": "IR",
@@ -24984,7 +24974,7 @@
       "country": "JO",
       "countryName": "Jordan",
       "year": 2022,
-      "value": 98.8
+      "value": 98.9
     },
     {
       "country": "KZ",
@@ -24996,7 +24986,7 @@
       "country": "KE",
       "countryName": "Kenya",
       "year": 2022,
-      "value": 65
+      "value": 68.4
     },
     {
       "country": "KR",
@@ -25014,7 +25004,7 @@
       "country": "ZI",
       "countryName": "Africa Western and Central",
       "year": 2023,
-      "value": 28.9613438212524
+      "value": 28.9574197737725
     },
     {
       "country": "1A",
@@ -25089,34 +25079,34 @@
       "value": 100
     },
     {
-      "country": "F1",
-      "countryName": "Fragile and conflict affected situations",
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
       "year": 2023,
-      "value": 38.0427452044153
+      "value": 41.4424301028817
     },
     {
       "country": "XE",
       "countryName": "Heavily indebted poor countries (HIPC)",
       "year": 2023,
-      "value": 31.7581909351629
+      "value": 31.7595404367757
     },
     {
       "country": "XD",
       "countryName": "High income",
       "year": 2023,
-      "value": 99.925772512044
+      "value": 99.9257696945559
     },
     {
       "country": "XF",
       "countryName": "IBRD only",
       "year": 2023,
-      "value": 99.1962209933263
+      "value": 99.1962205969678
     },
     {
       "country": "ZT",
       "countryName": "IDA & IBRD total",
       "year": 2023,
-      "value": 83.3764951302133
+      "value": 83.3866144445663
     },
     {
       "country": "XH",
@@ -25128,19 +25118,19 @@
       "country": "XI",
       "countryName": "IDA only",
       "year": 2023,
-      "value": 49.0909223203518
+      "value": 49.105321083245
     },
     {
       "country": "XG",
       "countryName": "IDA total",
       "year": 2023,
-      "value": 54.6136019866067
+      "value": 54.6266185152357
     },
     {
       "country": "V3",
       "countryName": "Late-demographic dividend",
       "year": 2023,
-      "value": 99.8568503200162
+      "value": 99.8568501281192
     },
     {
       "country": "ZJ",
@@ -25152,7 +25142,7 @@
       "country": "XJ",
       "countryName": "Latin America & Caribbean (excluding high income)",
       "year": 2023,
-      "value": 92.3414955611772
+      "value": 92.5392233051628
     },
     {
       "country": "T2",
@@ -25164,25 +25154,25 @@
       "country": "XL",
       "countryName": "Least developed countries: UN classification",
       "year": 2023,
-      "value": 45.8746123115928
+      "value": 45.8874791441244
     },
     {
       "country": "XO",
       "countryName": "Low & middle income",
       "year": 2023,
-      "value": 84.3005629302871
+      "value": 83.0411913541279
     },
     {
       "country": "XM",
       "countryName": "Low income",
       "year": 2023,
-      "value": 28.3344369401488
+      "value": 31.5385227553978
     },
     {
       "country": "XN",
       "countryName": "Lower middle income",
       "year": 2023,
-      "value": 88.8025544779337
+      "value": 87.8585566696802
     },
     {
       "country": "ZQ",
@@ -25206,7 +25196,7 @@
       "country": "XP",
       "countryName": "Middle income",
       "year": 2023,
-      "value": 92.1788668981158
+      "value": 92.0798803240211
     },
     {
       "country": "XU",
@@ -25218,7 +25208,7 @@
       "country": "OE",
       "countryName": "OECD members",
       "year": 2023,
-      "value": 99.6840677031301
+      "value": 99.6840551072651
     },
     {
       "country": "S4",
@@ -25242,13 +25232,13 @@
       "country": "V1",
       "countryName": "Pre-demographic dividend",
       "year": 2023,
-      "value": 31.0590899473633
+      "value": 31.0596811038723
     },
     {
       "country": "S1",
       "countryName": "Small states",
       "year": 2023,
-      "value": 92.1617428840377
+      "value": 92.1617428840376
     },
     {
       "country": "8S",
@@ -25266,31 +25256,31 @@
       "country": "ZG",
       "countryName": "Sub-Saharan Africa",
       "year": 2023,
-      "value": 33.0687169607395
+      "value": 33.070978820353
     },
     {
       "country": "ZF",
       "countryName": "Sub-Saharan Africa (excluding high income)",
       "year": 2023,
-      "value": 31.3172830283512
+      "value": 33.0646580196281
     },
     {
       "country": "T6",
       "countryName": "Sub-Saharan Africa (IDA & IBRD countries)",
       "year": 2023,
-      "value": 33.0687169607395
+      "value": 33.070978820353
     },
     {
       "country": "XT",
       "countryName": "Upper middle income",
       "year": 2023,
-      "value": 99.2284151580656
+      "value": 99.1925824813825
     },
     {
       "country": "1W",
       "countryName": "World",
       "year": 2023,
-      "value": 84.3993975399612
+      "value": 84.4090302366377
     },
     {
       "country": "AF",
@@ -25890,6 +25880,900 @@
       "country": "KR",
       "countryName": "Korea, Rep.",
       "year": 2023,
+      "value": 100
+    },
+    {
+      "country": "ZH",
+      "countryName": "Africa Eastern and Southern",
+      "year": 2024,
+      "value": 36.0805715658078
+    },
+    {
+      "country": "ZI",
+      "countryName": "Africa Western and Central",
+      "year": 2024,
+      "value": 34.9534616228452
+    },
+    {
+      "country": "1A",
+      "countryName": "Arab World",
+      "year": 2024,
+      "value": 85.012232151515
+    },
+    {
+      "country": "S3",
+      "countryName": "Caribbean small states",
+      "year": 2024,
+      "value": 97.0071877591993
+    },
+    {
+      "country": "B8",
+      "countryName": "Central Europe and the Baltics",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "V2",
+      "countryName": "Early-demographic dividend",
+      "year": 2024,
+      "value": 93.3906038348416
+    },
+    {
+      "country": "Z4",
+      "countryName": "East Asia & Pacific",
+      "year": 2024,
+      "value": 97.3209597404021
+    },
+    {
+      "country": "4E",
+      "countryName": "East Asia & Pacific (excluding high income)",
+      "year": 2024,
+      "value": 97.2418580798811
+    },
+    {
+      "country": "T4",
+      "countryName": "East Asia & Pacific (IDA & IBRD countries)",
+      "year": 2024,
+      "value": 97.2418705718474
+    },
+    {
+      "country": "XC",
+      "countryName": "Euro area",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "Z7",
+      "countryName": "Europe & Central Asia",
+      "year": 2024,
+      "value": 99.9967547942951
+    },
+    {
+      "country": "7E",
+      "countryName": "Europe & Central Asia (excluding high income)",
+      "year": 2024,
+      "value": 99.9900603583161
+    },
+    {
+      "country": "T7",
+      "countryName": "Europe & Central Asia (IDA & IBRD countries)",
+      "year": 2024,
+      "value": 99.9944739939692
+    },
+    {
+      "country": "EU",
+      "countryName": "European Union",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "F2",
+      "countryName": "Fragility, Conflict, and Violence (FCV) situations",
+      "year": 2024,
+      "value": 42.4387942943559
+    },
+    {
+      "country": "XE",
+      "countryName": "Heavily indebted poor countries (HIPC)",
+      "year": 2024,
+      "value": 37.6891708317074
+    },
+    {
+      "country": "XD",
+      "countryName": "High income",
+      "year": 2024,
+      "value": 99.8594311730686
+    },
+    {
+      "country": "XF",
+      "countryName": "IBRD only",
+      "year": 2024,
+      "value": 98.6177116846419
+    },
+    {
+      "country": "ZT",
+      "countryName": "IDA & IBRD total",
+      "year": 2024,
+      "value": 83.9067071854987
+    },
+    {
+      "country": "XH",
+      "countryName": "IDA blend",
+      "year": 2024,
+      "value": 66.6756198482142
+    },
+    {
+      "country": "XI",
+      "countryName": "IDA only",
+      "year": 2024,
+      "value": 53.3922283003407
+    },
+    {
+      "country": "XG",
+      "countryName": "IDA total",
+      "year": 2024,
+      "value": 57.3989331831117
+    },
+    {
+      "country": "V3",
+      "countryName": "Late-demographic dividend",
+      "year": 2024,
+      "value": 99.8521386671832
+    },
+    {
+      "country": "ZJ",
+      "countryName": "Latin America & Caribbean",
+      "year": 2024,
+      "value": 91.0260439229497
+    },
+    {
+      "country": "XJ",
+      "countryName": "Latin America & Caribbean (excluding high income)",
+      "year": 2024,
+      "value": 90.8436796303677
+    },
+    {
+      "country": "T2",
+      "countryName": "Latin America & the Caribbean (IDA & IBRD countries)",
+      "year": 2024,
+      "value": 90.8151824517992
+    },
+    {
+      "country": "XL",
+      "countryName": "Least developed countries: UN classification",
+      "year": 2024,
+      "value": 49.8100859002347
+    },
+    {
+      "country": "XO",
+      "countryName": "Low & middle income",
+      "year": 2024,
+      "value": 83.5823967914712
+    },
+    {
+      "country": "XM",
+      "countryName": "Low income",
+      "year": 2024,
+      "value": 37.0892317837697
+    },
+    {
+      "country": "XN",
+      "countryName": "Lower middle income",
+      "year": 2024,
+      "value": 88.0440724824424
+    },
+    {
+      "country": "ZQ",
+      "countryName": "Middle East, North Africa, Afghanistan & Pakistan",
+      "year": 2024,
+      "value": 93.979239181816
+    },
+    {
+      "country": "XQ",
+      "countryName": "Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",
+      "year": 2024,
+      "value": 93.8242026204684
+    },
+    {
+      "country": "T3",
+      "countryName": "Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",
+      "year": 2024,
+      "value": 93.8121704796967
+    },
+    {
+      "country": "XP",
+      "countryName": "Middle income",
+      "year": 2024,
+      "value": 91.8721594540407
+    },
+    {
+      "country": "XU",
+      "countryName": "North America",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "OE",
+      "countryName": "OECD members",
+      "year": 2024,
+      "value": 99.6324664309058
+    },
+    {
+      "country": "S4",
+      "countryName": "Other small states",
+      "year": 2024,
+      "value": 92.7685984747745
+    },
+    {
+      "country": "S2",
+      "countryName": "Pacific island small states",
+      "year": 2024,
+      "value": 83.7875893057625
+    },
+    {
+      "country": "V4",
+      "countryName": "Post-demographic dividend",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "V1",
+      "countryName": "Pre-demographic dividend",
+      "year": 2024,
+      "value": 34.347700422358
+    },
+    {
+      "country": "S1",
+      "countryName": "Small states",
+      "year": 2024,
+      "value": 92.2683344972475
+    },
+    {
+      "country": "8S",
+      "countryName": "South Asia",
+      "year": 2024,
+      "value": 99.8174261769095
+    },
+    {
+      "country": "T5",
+      "countryName": "South Asia (IDA & IBRD)",
+      "year": 2024,
+      "value": 99.8174261769095
+    },
+    {
+      "country": "ZG",
+      "countryName": "Sub-Saharan Africa",
+      "year": 2024,
+      "value": 35.6988497074766
+    },
+    {
+      "country": "ZF",
+      "countryName": "Sub-Saharan Africa (excluding high income)",
+      "year": 2024,
+      "value": 35.6929065772948
+    },
+    {
+      "country": "T6",
+      "countryName": "Sub-Saharan Africa (IDA & IBRD countries)",
+      "year": 2024,
+      "value": 35.6988497074766
+    },
+    {
+      "country": "XT",
+      "countryName": "Upper middle income",
+      "year": 2024,
+      "value": 98.458382164001
+    },
+    {
+      "country": "1W",
+      "countryName": "World",
+      "year": 2024,
+      "value": 84.8934296194104
+    },
+    {
+      "country": "AF",
+      "countryName": "Afghanistan",
+      "year": 2024,
+      "value": 84.6
+    },
+    {
+      "country": "AL",
+      "countryName": "Albania",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "DZ",
+      "countryName": "Algeria",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "AD",
+      "countryName": "Andorra",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "AO",
+      "countryName": "Angola",
+      "year": 2024,
+      "value": 1.3
+    },
+    {
+      "country": "AG",
+      "countryName": "Antigua and Barbuda",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "AR",
+      "countryName": "Argentina",
+      "year": 2024,
+      "value": 79.8
+    },
+    {
+      "country": "AM",
+      "countryName": "Armenia",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "AW",
+      "countryName": "Aruba",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "AU",
+      "countryName": "Australia",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "AT",
+      "countryName": "Austria",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "AZ",
+      "countryName": "Azerbaijan",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "BS",
+      "countryName": "Bahamas, The",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "BH",
+      "countryName": "Bahrain",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "BD",
+      "countryName": "Bangladesh",
+      "year": 2024,
+      "value": 99.6
+    },
+    {
+      "country": "BB",
+      "countryName": "Barbados",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "BY",
+      "countryName": "Belarus",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "BE",
+      "countryName": "Belgium",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "BZ",
+      "countryName": "Belize",
+      "year": 2024,
+      "value": 99.5
+    },
+    {
+      "country": "BJ",
+      "countryName": "Benin",
+      "year": 2024,
+      "value": 45
+    },
+    {
+      "country": "BM",
+      "countryName": "Bermuda",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "BT",
+      "countryName": "Bhutan",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "BO",
+      "countryName": "Bolivia",
+      "year": 2024,
+      "value": 88.7
+    },
+    {
+      "country": "BA",
+      "countryName": "Bosnia and Herzegovina",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "BW",
+      "countryName": "Botswana",
+      "year": 2024,
+      "value": 45.9
+    },
+    {
+      "country": "BR",
+      "countryName": "Brazil",
+      "year": 2024,
+      "value": 99.2
+    },
+    {
+      "country": "VG",
+      "countryName": "British Virgin Islands",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "BN",
+      "countryName": "Brunei Darussalam",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "BG",
+      "countryName": "Bulgaria",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "BF",
+      "countryName": "Burkina Faso",
+      "year": 2024,
+      "value": 12.7
+    },
+    {
+      "country": "BI",
+      "countryName": "Burundi",
+      "year": 2024,
+      "value": 3.6
+    },
+    {
+      "country": "CV",
+      "countryName": "Cabo Verde",
+      "year": 2024,
+      "value": 97.7
+    },
+    {
+      "country": "KH",
+      "countryName": "Cambodia",
+      "year": 2024,
+      "value": 98.6
+    },
+    {
+      "country": "CM",
+      "countryName": "Cameroon",
+      "year": 2024,
+      "value": 42.7
+    },
+    {
+      "country": "CA",
+      "countryName": "Canada",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "KY",
+      "countryName": "Cayman Islands",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "CF",
+      "countryName": "Central African Republic",
+      "year": 2024,
+      "value": 2
+    },
+    {
+      "country": "TD",
+      "countryName": "Chad",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "JG",
+      "countryName": "Channel Islands",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "CL",
+      "countryName": "Chile",
+      "year": 2024,
+      "value": 90.7
+    },
+    {
+      "country": "CN",
+      "countryName": "China",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "CO",
+      "countryName": "Colombia",
+      "year": 2024,
+      "value": 95.2
+    },
+    {
+      "country": "KM",
+      "countryName": "Comoros",
+      "year": 2024,
+      "value": 88.2
+    },
+    {
+      "country": "CD",
+      "countryName": "Congo, Dem. Rep.",
+      "year": 2024,
+      "value": 1
+    },
+    {
+      "country": "CG",
+      "countryName": "Congo, Rep.",
+      "year": 2024,
+      "value": 19.4
+    },
+    {
+      "country": "CR",
+      "countryName": "Costa Rica",
+      "year": 2024,
+      "value": 99.4
+    },
+    {
+      "country": "CI",
+      "countryName": "Cote d'Ivoire",
+      "year": 2024,
+      "value": 47.7
+    },
+    {
+      "country": "HR",
+      "countryName": "Croatia",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "CU",
+      "countryName": "Cuba",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "CW",
+      "countryName": "Curacao",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "CY",
+      "countryName": "Cyprus",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "CZ",
+      "countryName": "Czechia",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "DK",
+      "countryName": "Denmark",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "DJ",
+      "countryName": "Djibouti",
+      "year": 2024,
+      "value": 53.9
+    },
+    {
+      "country": "DM",
+      "countryName": "Dominica",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "DO",
+      "countryName": "Dominican Republic",
+      "year": 2024,
+      "value": 98.7
+    },
+    {
+      "country": "EC",
+      "countryName": "Ecuador",
+      "year": 2024,
+      "value": 95.9
+    },
+    {
+      "country": "EG",
+      "countryName": "Egypt, Arab Rep.",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "SV",
+      "countryName": "El Salvador",
+      "year": 2024,
+      "value": 96.6
+    },
+    {
+      "country": "GQ",
+      "countryName": "Equatorial Guinea",
+      "year": 2024,
+      "value": 5.1
+    },
+    {
+      "country": "ER",
+      "countryName": "Eritrea",
+      "year": 2024,
+      "value": 43.2
+    },
+    {
+      "country": "EE",
+      "countryName": "Estonia",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "SZ",
+      "countryName": "Eswatini",
+      "year": 2024,
+      "value": 88.3
+    },
+    {
+      "country": "ET",
+      "countryName": "Ethiopia",
+      "year": 2024,
+      "value": 44.8
+    },
+    {
+      "country": "FO",
+      "countryName": "Faroe Islands",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "FJ",
+      "countryName": "Fiji",
+      "year": 2024,
+      "value": 92.5
+    },
+    {
+      "country": "FI",
+      "countryName": "Finland",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "FR",
+      "countryName": "France",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "PF",
+      "countryName": "French Polynesia",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "GA",
+      "countryName": "Gabon",
+      "year": 2024,
+      "value": 51.3
+    },
+    {
+      "country": "GM",
+      "countryName": "Gambia, The",
+      "year": 2024,
+      "value": 39.2
+    },
+    {
+      "country": "GE",
+      "countryName": "Georgia",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "DE",
+      "countryName": "Germany",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "GH",
+      "countryName": "Ghana",
+      "year": 2024,
+      "value": 82.6
+    },
+    {
+      "country": "GI",
+      "countryName": "Gibraltar",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "GR",
+      "countryName": "Greece",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "GL",
+      "countryName": "Greenland",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "GU",
+      "countryName": "Guam",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "GT",
+      "countryName": "Guatemala",
+      "year": 2024,
+      "value": 80.4
+    },
+    {
+      "country": "GN",
+      "countryName": "Guinea",
+      "year": 2024,
+      "value": 29.4
+    },
+    {
+      "country": "GW",
+      "countryName": "Guinea-Bissau",
+      "year": 2024,
+      "value": 24.9
+    },
+    {
+      "country": "GY",
+      "countryName": "Guyana",
+      "year": 2024,
+      "value": 90.5
+    },
+    {
+      "country": "HT",
+      "countryName": "Haiti",
+      "year": 2024,
+      "value": 15
+    },
+    {
+      "country": "HN",
+      "countryName": "Honduras",
+      "year": 2024,
+      "value": 90.1
+    },
+    {
+      "country": "HK",
+      "countryName": "Hong Kong SAR, China",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "HU",
+      "countryName": "Hungary",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "IS",
+      "countryName": "Iceland",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "IN",
+      "countryName": "India",
+      "year": 2024,
+      "value": 99.9
+    },
+    {
+      "country": "ID",
+      "countryName": "Indonesia",
+      "year": 2024,
+      "value": 99.7
+    },
+    {
+      "country": "IR",
+      "countryName": "Iran, Islamic Rep.",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "IQ",
+      "countryName": "Iraq",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "IE",
+      "countryName": "Ireland",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "IM",
+      "countryName": "Isle of Man",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "IL",
+      "countryName": "Israel",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "IT",
+      "countryName": "Italy",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "JM",
+      "countryName": "Jamaica",
+      "year": 2024,
+      "value": 95.7
+    },
+    {
+      "country": "JP",
+      "countryName": "Japan",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "JO",
+      "countryName": "Jordan",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "KZ",
+      "countryName": "Kazakhstan",
+      "year": 2024,
+      "value": 100
+    },
+    {
+      "country": "KE",
+      "countryName": "Kenya",
+      "year": 2024,
+      "value": 67.1
+    },
+    {
+      "country": "KR",
+      "countryName": "Korea, Rep.",
+      "year": 2024,
       "value": 100
     }
   ]

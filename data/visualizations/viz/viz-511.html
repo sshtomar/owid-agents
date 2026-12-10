@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 540px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Nurses and Midwives per 1,000 People — Change since 1990</h1>
+<p class="subtitle">Each line connects a country's nursing workforce density around 1990 (left) to its most recent value (right). Korea and Japan doubled or more; Colombia and India remain far below the global median despite modest gains.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — Nurses and Midwives (SH.MED.NUMW.P3)</p>
+<script>
+const data = [{"n":"Iceland","a":13.27,"ay":1990,"b":15.86,"by":2023},{"n":"Ireland","a":11.49,"ay":1994,"b":14.78,"by":2023},{"n":"Finland","a":10.31,"ay":1990,"b":14.01,"by":2021},{"n":"Australia","a":11.59,"ay":1990,"b":13.45,"by":2022},{"n":"Japan","a":6.37,"ay":1990,"b":12.98,"by":2022},{"n":"Denmark","a":12.11,"ay":1990,"b":12.19,"by":2021},{"n":"Austria","a":4.05,"ay":1990,"b":11.28,"by":2022},{"n":"Canada","a":11.07,"ay":1990,"b":11.26,"by":2023},{"n":"Belarus","a":7.5,"ay":1990,"b":10.82,"by":2023},{"n":"Czechia","a":7.8,"ay":1990,"b":9.53,"by":2022},{"n":"Korea, Rep.","a":1.09,"ay":1994,"b":9.09,"by":2022},{"n":"Croatia","a":5.0,"ay":1990,"b":8.0,"by":2022},{"n":"Brazil","a":0.95,"ay":1990,"b":5.5,"by":2023},{"n":"Andorra","a":2.46,"ay":1995,"b":4.72,"by":2023},{"n":"Bulgaria","a":6.95,"ay":1990,"b":4.2,"by":2023},{"n":"Cyprus","a":3.14,"ay":1990,"b":3.89,"by":2022},{"n":"China","a":0.84,"ay":1990,"b":3.67,"by":2022},{"n":"Barbados","a":5.19,"ay":1995,"b":3.67,"by":2023},{"n":"Indonesia","a":0.62,"ay":1992,"b":3.24,"by":2023},{"n":"Costa Rica","a":0.87,"ay":1990,"b":3.07,"by":2022},{"n":"Ecuador","a":1.56,"ay":1990,"b":2.51,"by":2018},{"n":"India","a":0.38,"ay":1991,"b":1.72,"by":2020},{"n":"Colombia","a":0.33,"ay":1990,"b":1.54,"by":2023}];
+
+const W = 700, H = 580;
+const pad = { left: 148, right: 148, top: 44, bottom: 20 };
+const innerW = W - pad.left - pad.right;
+const innerH = H - pad.top - pad.bottom;
+
+const allVals = data.flatMap(d => [d.a, d.b]);
+const minV = 0, maxV = Math.ceil(Math.max(...allVals) / 2) * 2;
+const scale = v => pad.top + (maxV - v) / (maxV - minV) * innerH;
+
+const xL = pad.left;
+const xR = W - pad.right;
+
+function colorFor(d) {
+  const change = d.b - d.a;
+  if (change > 5) return "#3D7A5A";
+  if (change > 2) return "#5B9E78";
+  if (change > 0) return "#8BAD72";
+  return "#C4715A";
+}
+
+function mkEl(tag, attrs) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 30; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i-1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i-1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  // Clamp to bounds
+  for (const item of sorted) {
+    item.y = Math.max(pad.top + 6, Math.min(H - pad.bottom - 6, item.y));
+  }
+  return sorted;
+}
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+// Grid lines
+[2, 4, 6, 8, 10, 12, 14, 16].forEach(v => {
+  if (v <= maxV) {
+    svg.appendChild(mkEl("line", { x1: xL, y1: scale(v), x2: xR, y2: scale(v), stroke: "#E2E0D5", "stroke-width": "0.5" }));
+    svg.appendChild(mkEl("text", { x: xL - 6, y: scale(v) + 3.5, "text-anchor": "end", fill: "#9A9890", "font-family": "JetBrains Mono, monospace", "font-size": "9", "font-weight": "400" })).textContent = v;
+  }
+});
+
+// Axis columns
+svg.appendChild(mkEl("text", { x: xL, y: pad.top - 18, "text-anchor": "middle", fill: "#7A786F", "font-family": "JetBrains Mono, monospace", "font-size": "10" })).textContent = "~1990";
+svg.appendChild(mkEl("text", { x: xR, y: pad.top - 18, "text-anchor": "middle", fill: "#7A786F", "font-family": "JetBrains Mono, monospace", "font-size": "10" })).textContent = "2022";
+
+// Label de-conflict
+const leftLabels = data.map(d => ({ d, y: scale(d.a) }));
+const rightLabels = data.map(d => ({ d, y: scale(d.b) }));
+resolveCollisions(leftLabels, 11);
+resolveCollisions(rightLabels, 11);
+
+const leftMap = Object.fromEntries(leftLabels.map(l => [l.d.n, l.y]));
+const rightMap = Object.fromEntries(rightLabels.map(l => [l.d.n, l.y]));
+
+const tip = document.getElementById("tip");
+function showTip(text, e) { tip.textContent = text; tip.style.opacity = "1"; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY - 20) + "px"; }
+function hideTip() { tip.style.opacity = "0"; }
+
+const groups = [];
+data.forEach(d => {
+  const col = colorFor(d);
+  const ya = scale(d.a);
+  const yb = scale(d.b);
+
+  const g = mkEl("g", {});
+
+  // Line
+  const line = mkEl("line", { x1: xL, y1: ya, x2: xR, y2: yb, stroke: col, "stroke-width": "1.5", opacity: "1" });
+  g.appendChild(line);
+
+  // Dots
+  g.appendChild(mkEl("circle", { cx: xL, cy: ya, r: "3", fill: col }));
+  g.appendChild(mkEl("circle", { cx: xR, cy: yb, r: "3", fill: col }));
+
+  // Hit area
+  const hit = mkEl("line", { x1: xL, y1: ya, x2: xR, y2: yb, stroke: "transparent", "stroke-width": "12", cursor: "pointer" });
+  hit.addEventListener("mousemove", e => {
+    groups.forEach(gg => gg.style.opacity = "0.1");
+    g.style.opacity = "1";
+    const change = d.b - d.a;
+    showTip(`${d.n}: ${d.a} → ${d.b} per 1,000 (${change >= 0 ? "+" : ""}${change.toFixed(2)})`, e);
+  });
+  hit.addEventListener("mouseleave", () => {
+    groups.forEach(gg => gg.style.opacity = "1");
+    hideTip();
+  });
+  g.appendChild(hit);
+  groups.push(g);
+  svg.appendChild(g);
+});
+
+// Left labels (right-aligned)
+data.forEach(d => {
+  const ly = leftMap[d.n];
+  const ya = scale(d.a);
+  // leader line if label moved
+  if (Math.abs(ly - ya) > 2) {
+    svg.appendChild(mkEl("line", { x1: xL - 4, y1: ya, x2: xL - 10, y2: ly, stroke: "#C2C0B5", "stroke-width": "0.5" }));
+  }
+  const label = mkEl("text", { x: xL - 14, y: ly + 3.5, "text-anchor": "end", fill: "#2B2A27", "font-size": "9.5", "font-weight": "500" });
+  label.textContent = `${d.n}  ${d.a}`;
+  svg.appendChild(label);
+});
+
+// Right labels (left-aligned)
+data.forEach(d => {
+  const ry = rightMap[d.n];
+  const yb = scale(d.b);
+  if (Math.abs(ry - yb) > 2) {
+    svg.appendChild(mkEl("line", { x1: xR + 4, y1: yb, x2: xR + 10, y2: ry, stroke: "#C2C0B5", "stroke-width": "0.5" }));
+  }
+  const label = mkEl("text", { x: xR + 14, y: ry + 3.5, "text-anchor": "start", fill: "#2B2A27", "font-size": "9.5", "font-weight": "500" });
+  label.textContent = `${d.b}  ${d.n}`;
+  svg.appendChild(label);
+});
+
+// Legend
+const legendData = [
+  { col: "#3D7A5A", label: "+5 or more" },
+  { col: "#5B9E78", label: "+2 to +5" },
+  { col: "#8BAD72", label: "0 to +2" },
+  { col: "#C4715A", label: "Declined" }
+];
+let lx = xL;
+legendData.forEach(({ col, label }) => {
+  svg.appendChild(mkEl("rect", { x: lx, y: pad.top - 30, width: 10, height: 10, fill: col, rx: "1" }));
+  const lt = mkEl("text", { x: lx + 14, y: pad.top - 22, fill: "#7A786F", "font-size": "9", "font-family": "JetBrains Mono, monospace" });
+  lt.textContent = label;
+  svg.appendChild(lt);
+  lx += label.length * 6.5 + 20;
+});
+</script>
+</body></html>
