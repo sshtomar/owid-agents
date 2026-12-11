@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Low-Birthweight Babies: 2000 vs. 2020</h1>
+<p class="subtitle">Share of newborns under 2.5 kg. India and Bangladesh carry the heaviest burden — driven by maternal nutrition and short birth intervals. Surprising reversals emerged in Jordan, South Korea, and Greece, where rates rose despite economic development.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — Low-birthweight babies, % of births (SH.STA.BRTW.ZS)</p>
+<script>
+// Data extracted from catalog: wb--SH-STA-BRTW-ZS
+// {n: country, a: 2000 rate (%), b: 2020 rate (%)}
+const data = [
+  {"n":"India","a":32.5,"b":27.4},
+  {"n":"Bangladesh","a":25.7,"b":23.0},
+  {"n":"Comoros","a":25.5,"b":23.0},
+  {"n":"Guinea-Bissau","a":24.4,"b":19.5},
+  {"n":"Burkina Faso","a":20.3,"b":18.5},
+  {"n":"Cote d'Ivoire","a":19.4,"b":18.3},
+  {"n":"Benin","a":18.8,"b":16.4},
+  {"n":"Botswana","a":18.1,"b":16.8},
+  {"n":"Angola","a":17.4,"b":15.5},
+  {"n":"Guyana","a":16.3,"b":17.2},
+  {"n":"Eritrea","a":16.0,"b":15.2},
+  {"n":"Ghana","a":15.8,"b":14.4},
+  {"n":"Burundi","a":15.6,"b":14.8},
+  {"n":"Cent. African Rep.","a":15.2,"b":16.4},
+  {"n":"Gabon","a":15.0,"b":14.6},
+  {"n":"Jordan","a":14.6,"b":18.9},
+  {"n":"Bahrain","a":10.1,"b":12.4},
+  {"n":"Dominican Republic","a":10.2,"b":13.4},
+  {"n":"Honduras","a":11.5,"b":13.1},
+  {"n":"Greece","a":9.8,"b":11.4},
+  {"n":"South Korea","a":5.0,"b":7.5}
+];
+
+const W = 680, H = 600;
+const pad = { left: 160, right: 155, top: 50, bottom: 36 };
+const minV = 0, maxV = 35;
+
+const scale = v => pad.top + (maxV - v) / (maxV - minV) * (H - pad.top - pad.bottom);
+const xL = pad.left, xR = W - pad.right;
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs = {}) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 40; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i - 1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i - 1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  const top = pad.top + 4, bot = H - pad.bottom - 4;
+  for (const item of sorted) item.y = Math.max(top, Math.min(bot, item.y));
+  return sorted;
+}
+
+function colorForChange(d) {
+  const change = d.b - d.a;
+  if (change > 3)   return "#B34B3B";   // significant worsening
+  if (change > 1)   return "#C4715A";   // slight worsening
+  if (change > -1)  return "#C49A45";   // roughly stable
+  if (change > -3)  return "#8BAD72";   // moderate improvement
+  if (change > -6)  return "#5B9E78";   // good
+  return "#3D7A5A";                      // strong improvement
+}
+
+// Axis lines
+svg.appendChild(mkEl("line", { x1: xL, y1: pad.top, x2: xL, y2: H - pad.bottom, stroke: "#C2C0B5", "stroke-width": "1" }));
+svg.appendChild(mkEl("line", { x1: xR, y1: pad.top, x2: xR, y2: H - pad.bottom, stroke: "#C2C0B5", "stroke-width": "1" }));
+
+// Year headers
+[{x: xL, label: "2000"}, {x: xR, label: "2020"}].forEach(({x, label}) => {
+  const t = mkEl("text", { x, y: pad.top - 14, "text-anchor": "middle", "font-family": "'JetBrains Mono', monospace", "font-size": "10", fill: "#7A786F" });
+  t.textContent = label;
+  svg.appendChild(t);
+});
+
+// 10% reference line
+svg.appendChild(mkEl("line", { x1: xL, y1: scale(10), x2: xR, y2: scale(10), stroke: "#C2C0B5", "stroke-dasharray": "4,3", "stroke-width": "1" }));
+const refLbl = mkEl("text", { x: xL + 4, y: scale(10) - 4, "font-family": "'JetBrains Mono', monospace", "font-size": "8", fill: "#9A9890" });
+refLbl.textContent = "10% — WHO alert threshold";
+svg.appendChild(refLbl);
+
+// Grid lines
+[5, 10, 15, 20, 25, 30, 35].forEach(v => {
+  svg.appendChild(mkEl("line", { x1: xL, y1: scale(v), x2: xR, y2: scale(v), stroke: "#E2E0D5", "stroke-width": "0.5" }));
+  const t = mkEl("text", { x: xL - 4, y: scale(v) + 3.5, "text-anchor": "end", "font-family": "'JetBrains Mono', monospace", "font-size": "8", fill: "#9A9890" });
+  t.textContent = v + "%";
+  svg.appendChild(t);
+});
+
+const tip = document.getElementById("tip");
+function showTip(text, e) { tip.textContent = text; tip.style.opacity = "1"; tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY - 24) + "px"; }
+function hideTip() { tip.style.opacity = "0"; }
+
+const rows = [];
+
+data.forEach(d => {
+  const color = colorForChange(d);
+  const yA = scale(d.a), yB = scale(d.b);
+  const g = mkEl("g");
+  svg.appendChild(g);
+
+  g.appendChild(mkEl("line", { x1: xL, y1: yA, x2: xR, y2: yB, stroke: color, "stroke-width": "1.5", opacity: "0.85" }));
+  g.appendChild(mkEl("circle", { cx: xL, cy: yA, r: "3", fill: color }));
+  g.appendChild(mkEl("circle", { cx: xR, cy: yB, r: "3", fill: color }));
+
+  const hit = mkEl("line", { x1: xL - 10, y1: yA, x2: xR + 10, y2: yB, stroke: "transparent", "stroke-width": "14", cursor: "pointer" });
+  g.appendChild(hit);
+  rows.push({ g, d });
+
+  const change = d.b - d.a;
+  const sign = change >= 0 ? "+" : "";
+  hit.addEventListener("mouseenter", e => {
+    showTip(`${d.n}: ${d.a}% → ${d.b}%  (${sign}${change.toFixed(1)} pp)`, e);
+    rows.forEach(r => r.g.style.opacity = r.d === d ? "1" : "0.1");
+  });
+  hit.addEventListener("mousemove", e => { tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY - 24) + "px"; });
+  hit.addEventListener("mouseleave", () => { hideTip(); rows.forEach(r => r.g.style.opacity = "1"); });
+});
+
+// Left labels (2000 values)
+resolveCollisions(data.map(d => ({ name: d.n, val: d.a, y: scale(d.a), color: colorForChange(d) })), 13).forEach(item => {
+  const origY = scale(item.val);
+  if (Math.abs(item.y - origY) > 2) {
+    svg.appendChild(mkEl("line", { x1: xL - 5, y1: origY, x2: xL - 5, y2: item.y, stroke: item.color, "stroke-width": "0.5", opacity: "0.4" }));
+  }
+  const t = mkEl("text", { x: xL - 9, y: item.y + 3.5, "text-anchor": "end", "font-size": "9", fill: "#2B2A27" });
+  t.textContent = `${item.name}  ${item.val}`;
+  svg.appendChild(t);
+});
+
+// Right labels (2020 values)
+resolveCollisions(data.map(d => ({ name: d.n, val: d.b, y: scale(d.b), color: colorForChange(d) })), 13).forEach(item => {
+  const origY = scale(item.val);
+  if (Math.abs(item.y - origY) > 2) {
+    svg.appendChild(mkEl("line", { x1: xR + 5, y1: origY, x2: xR + 5, y2: item.y, stroke: item.color, "stroke-width": "0.5", opacity: "0.4" }));
+  }
+  const t = mkEl("text", { x: xR + 9, y: item.y + 3.5, "text-anchor": "start", "font-size": "9", fill: "#2B2A27" });
+  t.textContent = `${item.val}  ${item.name}`;
+  svg.appendChild(t);
+});
+
+// Legend
+const legendY = H - 10;
+const legendItems = [
+  { color: "#3D7A5A", label: ">6pp drop" },
+  { color: "#5B9E78", label: "3-6pp drop" },
+  { color: "#8BAD72", label: "1-3pp drop" },
+  { color: "#C49A45", label: "stable (±1pp)" },
+  { color: "#C4715A", label: "1-3pp rise" },
+  { color: "#B34B3B", label: ">3pp rise" }
+];
+let lx = pad.left;
+legendItems.forEach(item => {
+  svg.appendChild(mkEl("rect", { x: lx, y: legendY - 7, width: 8, height: 8, fill: item.color }));
+  const t = mkEl("text", { x: lx + 11, y: legendY, "font-size": "8", fill: "#7A786F", "font-family": "'JetBrains Mono', monospace" });
+  t.textContent = item.label;
+  svg.appendChild(t);
+  lx += 70;
+});
+</script>
+</body></html>
