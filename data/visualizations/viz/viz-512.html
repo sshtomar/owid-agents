@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Women in Cabinet: Ministers by Gender, 2005–2024</h1>
+<p class="subtitle">Share of ministerial-level government positions held by women. Progress has been uneven — Nordic countries and several Latin American nations lead, while Japan, China, India, and Hungary remain near the bottom.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — Proportion of women in ministerial level positions (SG.GEN.MNST.ZS)</p>
+<script>
+// Data extracted from catalog: wb--SG-GEN-MNST-ZS
+// {n: country, pts: [{y: year, v: value%}]}
+const data = [
+  {"n":"Finland","pts":[{"y":2005,"v":47.1},{"y":2008,"v":57.9},{"y":2010,"v":63.2},{"y":2012,"v":50.0},{"y":2014,"v":50.0},{"y":2015,"v":62.5},{"y":2016,"v":38.5},{"y":2018,"v":37.5},{"y":2019,"v":61.1},{"y":2020,"v":50.0},{"y":2022,"v":64.3},{"y":2023,"v":63.2},{"y":2024,"v":61.1}]},
+  {"n":"Iceland","pts":[{"y":2005,"v":27.3},{"y":2008,"v":36.4},{"y":2010,"v":45.5},{"y":2012,"v":50.0},{"y":2014,"v":37.5},{"y":2015,"v":44.4},{"y":2016,"v":40.0},{"y":2018,"v":40.0},{"y":2019,"v":40.0},{"y":2020,"v":40.0},{"y":2022,"v":41.7},{"y":2023,"v":50.0},{"y":2024,"v":60.0}]},
+  {"n":"Estonia","pts":[{"y":2005,"v":15.4},{"y":2008,"v":23.1},{"y":2010,"v":8.3},{"y":2012,"v":8.3},{"y":2014,"v":16.7},{"y":2015,"v":46.2},{"y":2016,"v":28.6},{"y":2018,"v":35.7},{"y":2019,"v":14.3},{"y":2020,"v":14.3},{"y":2022,"v":42.9},{"y":2023,"v":33.3},{"y":2024,"v":58.3}]},
+  {"n":"Chile","pts":[{"y":2005,"v":16.7},{"y":2008,"v":40.9},{"y":2010,"v":45.5},{"y":2012,"v":18.2},{"y":2014,"v":39.1},{"y":2015,"v":34.8},{"y":2016,"v":34.8},{"y":2018,"v":34.8},{"y":2019,"v":33.3},{"y":2020,"v":30.4},{"y":2022,"v":58.3},{"y":2023,"v":54.2},{"y":2024,"v":50.0}]},
+  {"n":"Colombia","pts":[{"y":2005,"v":35.7},{"y":2008,"v":23.1},{"y":2010,"v":21.4},{"y":2012,"v":33.3},{"y":2014,"v":31.3},{"y":2015,"v":29.4},{"y":2016,"v":35.3},{"y":2018,"v":52.9},{"y":2019,"v":57.9},{"y":2020,"v":36.8},{"y":2022,"v":50.0},{"y":2023,"v":42.1},{"y":2024,"v":47.4}]},
+  {"n":"Canada","pts":[{"y":2005,"v":23.1},{"y":2008,"v":16.0},{"y":2010,"v":29.7},{"y":2012,"v":26.9},{"y":2014,"v":32.0},{"y":2015,"v":30.8},{"y":2016,"v":51.7},{"y":2018,"v":50.0},{"y":2019,"v":50.0},{"y":2020,"v":51.4},{"y":2022,"v":48.6},{"y":2023,"v":44.1},{"y":2024,"v":45.7}]},
+  {"n":"Australia","pts":[{"y":2005,"v":20.0},{"y":2008,"v":24.1},{"y":2010,"v":23.3},{"y":2012,"v":20.7},{"y":2014,"v":17.2},{"y":2015,"v":17.2},{"y":2016,"v":24.1},{"y":2018,"v":21.4},{"y":2019,"v":26.7},{"y":2020,"v":26.7},{"y":2022,"v":43.5},{"y":2023,"v":45.5},{"y":2024,"v":48.3}]},
+  {"n":"Belgium","pts":[{"y":2005,"v":21.4},{"y":2008,"v":23.1},{"y":2010,"v":33.3},{"y":2012,"v":41.7},{"y":2014,"v":41.7},{"y":2015,"v":23.1},{"y":2016,"v":23.1},{"y":2018,"v":25.0},{"y":2019,"v":25.0},{"y":2020,"v":57.1},{"y":2022,"v":57.1},{"y":2023,"v":57.1},{"y":2024,"v":42.9}]},
+  {"n":"Ethiopia","pts":[{"y":2005,"v":5.9},{"y":2008,"v":9.5},{"y":2010,"v":7.4},{"y":2012,"v":9.7},{"y":2014,"v":13.0},{"y":2015,"v":12.5},{"y":2016,"v":10.0},{"y":2018,"v":47.6},{"y":2019,"v":47.6},{"y":2020,"v":40.0},{"y":2022,"v":40.9},{"y":2023,"v":36.4},{"y":2024,"v":45.5}]},
+  {"n":"France","pts":[{"y":2005,"v":17.6},{"y":2008,"v":46.7},{"y":2010,"v":26.3},{"y":2012,"v":20.8},{"y":2014,"v":48.6},{"y":2015,"v":50.0},{"y":2016,"v":52.9},{"y":2018,"v":50.0},{"y":2019,"v":52.9},{"y":2020,"v":50.0},{"y":2022,"v":35.3},{"y":2023,"v":47.1},{"y":2024,"v":40.0}]},
+  {"n":"Bulgaria","pts":[{"y":2005,"v":23.8},{"y":2008,"v":23.5},{"y":2010,"v":17.6},{"y":2012,"v":18.8},{"y":2014,"v":41.2},{"y":2015,"v":35.0},{"y":2016,"v":52.9},{"y":2018,"v":31.6},{"y":2019,"v":36.8},{"y":2020,"v":38.9},{"y":2022,"v":15.8},{"y":2023,"v":21.1},{"y":2024,"v":5.3}]},
+  {"n":"India","pts":[{"y":2005,"v":3.4},{"y":2008,"v":10.3},{"y":2010,"v":10.0},{"y":2012,"v":9.8},{"y":2014,"v":9.3},{"y":2015,"v":22.2},{"y":2016,"v":18.5},{"y":2018,"v":23.1},{"y":2019,"v":12.5},{"y":2020,"v":9.1},{"y":2022,"v":6.7},{"y":2023,"v":6.5},{"y":2024,"v":5.6}]},
+  {"n":"Japan","pts":[{"y":2005,"v":12.5},{"y":2008,"v":11.8},{"y":2010,"v":11.8},{"y":2012,"v":11.8},{"y":2014,"v":11.1},{"y":2015,"v":22.2},{"y":2016,"v":15.8},{"y":2018,"v":5.3},{"y":2019,"v":15.8},{"y":2020,"v":10.0},{"y":2022,"v":8.3},{"y":2023,"v":25.0},{"y":2024,"v":10.0}]},
+  {"n":"China","pts":[{"y":2005,"v":6.3},{"y":2008,"v":8.6},{"y":2010,"v":11.5},{"y":2012,"v":11.5},{"y":2014,"v":8.3},{"y":2015,"v":11.5},{"y":2016,"v":10.0},{"y":2018,"v":6.5},{"y":2019,"v":6.5},{"y":2020,"v":3.2},{"y":2022,"v":4.2},{"y":2023,"v":4.2},{"y":2024,"v":8.3}]},
+  {"n":"Hungary","pts":[{"y":2005,"v":11.8},{"y":2008,"v":21.4},{"y":2010,"v":0.0},{"y":2012,"v":10.0},{"y":2014,"v":11.1},{"y":2015,"v":0.0},{"y":2016,"v":0.0},{"y":2018,"v":7.7},{"y":2019,"v":15.4},{"y":2020,"v":21.4},{"y":2022,"v":9.1},{"y":2023,"v":0.0},{"y":2024,"v":0.0}]},
+  {"n":"Azerbaijan","pts":[{"y":2005,"v":15.0},{"y":2008,"v":6.7},{"y":2010,"v":2.9},{"y":2012,"v":2.9},{"y":2014,"v":2.8},{"y":2015,"v":2.5},{"y":2016,"v":0.0},{"y":2019,"v":3.0},{"y":2020,"v":0.0},{"y":2022,"v":0.0},{"y":2023,"v":0.0},{"y":2024,"v":0.0}]}
+];
+
+const W = 800, H = 480;
+const margin = { top: 36, right: 130, bottom: 30, left: 50 };
+const yearMin = 2005, yearMax = 2024;
+const valMin = 0, valMax = 70;
+
+const xScale = y => margin.left + (y - yearMin) / (yearMax - yearMin) * (W - margin.left - margin.right);
+const yScale = v => margin.top + (valMax - v) / (valMax - valMin) * (H - margin.top - margin.bottom);
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+svg.style.cursor = "crosshair";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs = {}) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 40; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i - 1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i - 1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  const top = margin.top + 2, bot = H - margin.bottom - 2;
+  for (const item of sorted) item.y = Math.max(top, Math.min(bot, item.y));
+  return sorted;
+}
+
+function colorFor(lastVal) {
+  if (lastVal >= 50) return "#3D7A5A";
+  if (lastVal >= 40) return "#5B9E78";
+  if (lastVal >= 30) return "#8BAD72";
+  if (lastVal >= 20) return "#C49A45";
+  if (lastVal >= 10) return "#C4715A";
+  return "#B34B3B";
+}
+
+// Grid lines
+[0, 10, 20, 30, 40, 50, 60].forEach(v => {
+  svg.appendChild(mkEl("line", { x1: margin.left, y1: yScale(v), x2: W - margin.right, y2: yScale(v), stroke: "#E2E0D5", "stroke-width": "0.5" }));
+  const t = mkEl("text", { x: margin.left - 6, y: yScale(v) + 3.5, "text-anchor": "end", "font-family": "'JetBrains Mono', monospace", "font-size": "9", fill: "#9A9890" });
+  t.textContent = v + "%";
+  svg.appendChild(t);
+});
+
+// 50% parity line
+svg.appendChild(mkEl("line", { x1: margin.left, y1: yScale(50), x2: W - margin.right, y2: yScale(50), stroke: "#C2C0B5", "stroke-dasharray": "4,3", "stroke-width": "1" }));
+const parityLbl = mkEl("text", { x: margin.left + 4, y: yScale(50) - 4, "font-family": "'JetBrains Mono', monospace", "font-size": "8", fill: "#9A9890" });
+parityLbl.textContent = "50% — gender parity";
+svg.appendChild(parityLbl);
+
+// X axis ticks
+[2005, 2010, 2015, 2020, 2024].forEach(y => {
+  svg.appendChild(mkEl("line", { x1: xScale(y), y1: H - margin.bottom, x2: xScale(y), y2: H - margin.bottom + 4, stroke: "#C2C0B5", "stroke-width": "1" }));
+  const t = mkEl("text", { x: xScale(y), y: H - margin.bottom + 14, "text-anchor": "middle", "font-family": "'JetBrains Mono', monospace", "font-size": "9", fill: "#7A786F" });
+  t.textContent = y;
+  svg.appendChild(t);
+});
+
+const tip = document.getElementById("tip");
+function showTip(text, e) { tip.textContent = text; tip.style.opacity = "1"; tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY - 24) + "px"; }
+function hideTip() { tip.style.opacity = "0"; }
+
+const lines = [];
+
+data.forEach(series => {
+  const pts = series.pts;
+  const lastVal = pts[pts.length - 1].v;
+  const color = colorFor(lastVal);
+  const g = mkEl("g");
+  svg.appendChild(g);
+
+  const pathD = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${xScale(p.y)} ${yScale(p.v)}`).join(" ");
+
+  g.appendChild(mkEl("path", { d: pathD, stroke: color, "stroke-width": "1.4", fill: "none", "stroke-linejoin": "round" }));
+
+  const hit = mkEl("path", { d: pathD, stroke: "transparent", "stroke-width": "12", fill: "none", cursor: "pointer" });
+  g.appendChild(hit);
+  lines.push({ g, series, color, lastVal });
+
+  hit.addEventListener("mouseenter", e => {
+    lines.forEach(l => l.g.style.opacity = l.series === series ? "1" : "0.08");
+    const nearest = pts.reduce((best, p) => {
+      const dx = Math.abs(xScale(p.y) - e.clientX + svg.getBoundingClientRect().left);
+      return dx < Math.abs(xScale(best.y) - e.clientX + svg.getBoundingClientRect().left) ? p : best;
+    }, pts[0]);
+    showTip(`${series.n} (${nearest.y}): ${nearest.v}%`, e);
+  });
+  hit.addEventListener("mousemove", e => {
+    const rect = svg.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const nearest = pts.reduce((best, p) => Math.abs(xScale(p.y) - mx) < Math.abs(xScale(best.y) - mx) ? p : best, pts[0]);
+    showTip(`${series.n} (${nearest.y}): ${nearest.v}%`, e);
+    tip.style.left = (e.clientX + 14) + "px";
+    tip.style.top = (e.clientY - 24) + "px";
+  });
+  hit.addEventListener("mouseleave", () => { hideTip(); lines.forEach(l => l.g.style.opacity = "1"); });
+});
+
+// Endpoint labels
+const endLabels = data.map(series => {
+  const last = series.pts[series.pts.length - 1];
+  return { name: series.n, val: last.v, y: yScale(last.v), color: colorFor(last.v) };
+});
+
+resolveCollisions(endLabels, 11).forEach(item => {
+  const origY = yScale(item.val);
+  const ex = W - margin.right + 6;
+  if (Math.abs(item.y - origY) > 2) {
+    svg.appendChild(mkEl("line", { x1: ex - 2, y1: origY, x2: ex - 2, y2: item.y, stroke: item.color, "stroke-width": "0.5", opacity: "0.4" }));
+  }
+  const t = mkEl("text", { x: ex + 4, y: item.y + 3.5, "text-anchor": "start", "font-size": "9", fill: "#2B2A27" });
+  t.textContent = `${item.val}  ${item.name}`;
+  svg.appendChild(t);
+});
+
+// Legend
+const legendItems = [
+  { color: "#3D7A5A", label: "≥50%" },
+  { color: "#5B9E78", label: "40-50%" },
+  { color: "#8BAD72", label: "30-40%" },
+  { color: "#C49A45", label: "20-30%" },
+  { color: "#C4715A", label: "10-20%" },
+  { color: "#B34B3B", label: "<10%" }
+];
+const legendY = H - 2;
+let lx = margin.left;
+legendItems.forEach(item => {
+  svg.appendChild(mkEl("rect", { x: lx, y: legendY - 7, width: 8, height: 8, fill: item.color }));
+  const t = mkEl("text", { x: lx + 11, y: legendY, "font-size": "8", fill: "#7A786F", "font-family": "'JetBrains Mono', monospace" });
+  t.textContent = item.label;
+  svg.appendChild(t);
+  lx += 54;
+});
+const lTitle = mkEl("text", { x: lx + 4, y: legendY, "font-size": "8", fill: "#9A9890", "font-family": "'JetBrains Mono', monospace" });
+lTitle.textContent = "— share in 2024";
+svg.appendChild(lTitle);
+</script>
+</body></html>

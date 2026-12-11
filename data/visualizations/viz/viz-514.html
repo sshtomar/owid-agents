@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Water for Fields: Agricultural Share of Freshwater Withdrawals, 2022</h1>
+<p class="subtitle">In countries that rely on irrigation, farming can consume 90%+ of all freshwater drawn from rivers, lakes, and aquifers. Industrial and rainy-climate nations use water very differently — agriculture's share can fall below 5%.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — Annual freshwater withdrawals, agriculture (ER.H2O.FWAG.ZS), 2022</p>
+<script>
+// Data extracted from catalog: wb--ER-H2O-FWAG-ZS
+// {n: country name, v: % of total freshwater used in agriculture}
+const data = [
+  {"n":"Afghanistan","v":98.2},
+  {"n":"Eritrea","v":94.5},
+  {"n":"Guyana","v":94.3},
+  {"n":"Eswatini","v":94.2},
+  {"n":"Bhutan","v":94.1},
+  {"n":"Cambodia","v":94.0},
+  {"n":"Azerbaijan","v":92.2},
+  {"n":"Iran","v":92.2},
+  {"n":"Ethiopia","v":91.8},
+  {"n":"Chile","v":90.9},
+  {"n":"India","v":90.4},
+  {"n":"Bangladesh","v":87.8},
+  {"n":"Bolivia","v":87.1},
+  {"n":"Indonesia","v":85.2},
+  {"n":"Haiti","v":83.4},
+  {"n":"Germany","v":4.2},
+  {"n":"Czechia","v":3.0},
+  {"n":"Ireland","v":2.4},
+  {"n":"Belgium","v":0.9},
+  {"n":"Cent. African Rep.","v":0.6},
+  {"n":"Estonia","v":0.4},
+  {"n":"Iceland","v":0.1}
+];
+
+const W = 680;
+const rowH = 22, padTop = 20, padLeft = 160, padRight = 60, padBottom = 30;
+const H = padTop + data.length * rowH + padBottom;
+const barMaxW = W - padLeft - padRight;
+
+function colorFor(v) {
+  if (v >= 85) return "#EA5E33";
+  if (v >= 70) return "#F29A44";
+  if (v >= 50) return "#F5D38A";
+  if (v >= 20) return "#A6C4A2";
+  return "#5B9E78";
+}
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+svg.style.cursor = "default";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs = {}) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+// X axis grid
+[0, 25, 50, 75, 100].forEach(v => {
+  const x = padLeft + v / 100 * barMaxW;
+  svg.appendChild(mkEl("line", { x1: x, y1: padTop - 4, x2: x, y2: H - padBottom + 4, stroke: "#E2E0D5", "stroke-width": "0.5" }));
+  const t = mkEl("text", { x, y: H - padBottom + 14, "text-anchor": "middle", "font-family": "'JetBrains Mono', monospace", "font-size": "9", fill: "#9A9890" });
+  t.textContent = v + "%";
+  svg.appendChild(t);
+});
+
+// Add gap indicator between top and bottom groups
+const gapY = padTop + 15.5 * rowH;
+svg.appendChild(mkEl("line", { x1: padLeft - 10, y1: gapY, x2: W - padRight + 10, y2: gapY, stroke: "#C2C0B5", "stroke-dasharray": "3,3", "stroke-width": "0.8" }));
+const gapLbl = mkEl("text", { x: padLeft + barMaxW / 2, y: gapY - 3, "text-anchor": "middle", "font-size": "8", fill: "#9A9890", "font-family": "'JetBrains Mono', monospace" });
+gapLbl.textContent = "— bottom of high-irrigation countries —";
+svg.appendChild(gapLbl);
+
+const tip = document.getElementById("tip");
+function showTip(text, e) { tip.textContent = text; tip.style.opacity = "1"; tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY - 24) + "px"; }
+function hideTip() { tip.style.opacity = "0"; }
+
+const bars = [];
+
+data.forEach((d, i) => {
+  const y = padTop + i * rowH;
+  const bw = d.v / 100 * barMaxW;
+  const color = colorFor(d.v);
+
+  const g = mkEl("g");
+  svg.appendChild(g);
+
+  // Country label
+  const lbl = mkEl("text", { x: padLeft - 6, y: y + rowH * 0.65, "text-anchor": "end", "font-size": "9.5", fill: "#2B2A27" });
+  lbl.textContent = d.n;
+  g.appendChild(lbl);
+
+  // Bar
+  const bar = mkEl("rect", { x: padLeft, y: y + 4, width: Math.max(bw, 1), height: rowH - 7, fill: color, rx: "1" });
+  g.appendChild(bar);
+
+  // Value label
+  const vt = mkEl("text", { x: padLeft + bw + 4, y: y + rowH * 0.65, "font-size": "9", fill: "#7A786F", "font-family": "'JetBrains Mono', monospace" });
+  vt.textContent = d.v + "%";
+  g.appendChild(vt);
+
+  bars.push({ g, d, bar });
+
+  g.style.cursor = "pointer";
+  g.addEventListener("mouseenter", e => {
+    showTip(`${d.n}: ${d.v}% of freshwater used in agriculture`, e);
+    bars.forEach(b => b.g.style.opacity = b.d === d ? "1" : "0.3");
+  });
+  g.addEventListener("mousemove", e => { tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY - 24) + "px"; });
+  g.addEventListener("mouseleave", () => { hideTip(); bars.forEach(b => b.g.style.opacity = "1"); });
+});
+
+// Legend
+const legendItems = [
+  { color: "#EA5E33", label: "≥85%  (irrigation-dominant)" },
+  { color: "#F29A44", label: "70-85%" },
+  { color: "#F5D38A", label: "50-70%" },
+  { color: "#A6C4A2", label: "20-50%" },
+  { color: "#5B9E78", label: "<20%  (industry/urban dominant)" }
+];
+const legendX = padLeft;
+const legendY = H - 8;
+let lx = legendX;
+legendItems.forEach(item => {
+  svg.appendChild(mkEl("rect", { x: lx, y: legendY - 7, width: 8, height: 8, fill: item.color }));
+  const t = mkEl("text", { x: lx + 11, y: legendY, "font-size": "8", fill: "#7A786F", "font-family": "'JetBrains Mono', monospace" });
+  t.textContent = item.label;
+  svg.appendChild(t);
+  lx += 130;
+});
+</script>
+</body></html>

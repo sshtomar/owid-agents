@@ -1,0 +1,6245 @@
+{
+  "meta": {
+    "id": "who--NCD_HYP_PREVALENCE_A",
+    "title": "Hypertension Prevalence Among Adults (Age-Standardized, %)",
+    "description": "Hypertension among adults aged 30-79 years, prevalence, age-standardized from who-gho",
+    "source": {
+      "provider": "who-gho",
+      "indicatorId": "NCD_HYP_PREVALENCE_A",
+      "indicatorName": "Hypertension among adults aged 30-79 years, prevalence, age-standardized",
+      "sourceUrl": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/NCD_HYP_PREVALENCE_A",
+      "lastFetched": "2026-12-11T02:23:28.221Z"
+    },
+    "topics": [
+      "health",
+      "hypertension",
+      "blood pressure",
+      "noncommunicable disease",
+      "cardiovascular",
+      "chronic disease"
+    ],
+    "countries": [
+      "LBN",
+      "PAK",
+      "TUN",
+      "MNE",
+      "VCT",
+      "TON",
+      "MYS",
+      "GUY",
+      "WB_LMI",
+      "LBR",
+      "WPR",
+      "SLE",
+      "TTO",
+      "TUV",
+      "PRY",
+      "DMA",
+      "YEM",
+      "FIN",
+      "KOR",
+      "NGA",
+      "KNA",
+      "IDN",
+      "UKR",
+      "GLOBAL",
+      "SRB",
+      "DNK",
+      "ESP",
+      "FJI",
+      "LTU",
+      "MDA",
+      "MAR",
+      "NER",
+      "UNSDG_EASTERNASIASOUTHEASTERNASIA",
+      "UZB",
+      "THA",
+      "EGY",
+      "CHN",
+      "BOL",
+      "ERI",
+      "IRQ",
+      "SVN",
+      "TUR",
+      "KHM",
+      "AUT",
+      "GEO",
+      "MLT",
+      "BLZ",
+      "PER",
+      "STP",
+      "SYR",
+      "BEL",
+      "UGA",
+      "EMR",
+      "SDN",
+      "SWZ",
+      "PRT",
+      "TKL",
+      "FSM",
+      "KWT",
+      "WB_LI",
+      "UNSDG_SUBSAHARANAFRICA",
+      "ISL",
+      "GTM",
+      "BWA",
+      "MEX",
+      "NIC",
+      "IND",
+      "CAF",
+      "BEN",
+      "ARE",
+      "JPN",
+      "IRN",
+      "TKM",
+      "BIH",
+      "ARG",
+      "UNSDG_WESTERNASIANORTHERNAFR",
+      "NLD",
+      "NIU",
+      "VNM",
+      "BRA",
+      "OMN",
+      "CIV",
+      "CZE",
+      "POL",
+      "BTN",
+      "SEAR",
+      "ECU",
+      "ETH",
+      "WSM",
+      "PNG",
+      "MDV",
+      "SOM",
+      "USA",
+      "BFA",
+      "DOM",
+      "GNB",
+      "BGR",
+      "LUX",
+      "MNG",
+      "MWI",
+      "ZMB",
+      "HND",
+      "KEN",
+      "MDG",
+      "GHA",
+      "SLV",
+      "GMB",
+      "SUR",
+      "COD",
+      "PSE",
+      "DJI",
+      "VUT",
+      "ROU",
+      "CHE",
+      "AFR",
+      "TZA",
+      "SWE",
+      "UNSDG_EUROPENORTHERNAMR",
+      "WB_UMI",
+      "UNSDG_OCEANIAexAUSNZL",
+      "NPL",
+      "LKA",
+      "KGZ",
+      "CMR",
+      "ALB",
+      "AFG",
+      "DEU",
+      "AZE",
+      "ZAF",
+      "ZWE",
+      "TJK",
+      "CRI",
+      "KAZ",
+      "CHL",
+      "BHS",
+      "EST",
+      "GIN",
+      "NRU",
+      "COG",
+      "BGD",
+      "HRV",
+      "SLB",
+      "MKD",
+      "UNSDG_CENTRALASIASOUTHERNASIA",
+      "KIR",
+      "PRI",
+      "QAT",
+      "WB_HI",
+      "RWA",
+      "ATG",
+      "AND",
+      "BHR",
+      "MLI",
+      "NZL",
+      "COM",
+      "LVA",
+      "HTI",
+      "JOR",
+      "GAB",
+      "MOZ",
+      "BLR",
+      "NOR",
+      "ITA",
+      "FRA",
+      "AGO",
+      "SSD",
+      "JAM",
+      "BDI",
+      "MUS",
+      "BRB",
+      "IRL",
+      "CUB",
+      "UNSDG_AUSTRALIANEWZEALAND",
+      "HUN",
+      "MRT",
+      "MMR",
+      "TCD",
+      "SYC",
+      "LSO",
+      "SEN",
+      "PAN",
+      "GBR",
+      "URY",
+      "COL",
+      "SGP",
+      "BRN",
+      "SAU",
+      "GNQ",
+      "ISR",
+      "DZA",
+      "RUS",
+      "GRD",
+      "PRK",
+      "TGO",
+      "AMR",
+      "COK",
+      "CYP",
+      "LBY",
+      "ARM",
+      "VEN",
+      "TLS",
+      "AUS",
+      "LCA",
+      "SVK",
+      "MHL",
+      "EUR",
+      "CPV",
+      "CAN",
+      "PHL",
+      "LAO",
+      "NAM",
+      "UNSDG_LAC",
+      "GRC"
+    ],
+    "dateRange": {
+      "start": "1990",
+      "end": "2019"
+    },
+    "dataPointCount": 1000,
+    "dataFilePath": "datasets/who--NCD_HYP_PREVALENCE_A.json"
+  },
+  "data": [
+    {
+      "country": "LBN",
+      "countryName": "LBN",
+      "year": 1990,
+      "value": 39.2
+    },
+    {
+      "country": "PAK",
+      "countryName": "PAK",
+      "year": 1990,
+      "value": 36.6
+    },
+    {
+      "country": "TUN",
+      "countryName": "TUN",
+      "year": 1990,
+      "value": 34.9
+    },
+    {
+      "country": "MNE",
+      "countryName": "MNE",
+      "year": 1990,
+      "value": 46.3
+    },
+    {
+      "country": "VCT",
+      "countryName": "VCT",
+      "year": 1990,
+      "value": 35.3
+    },
+    {
+      "country": "TON",
+      "countryName": "TON",
+      "year": 1990,
+      "value": 34.3
+    },
+    {
+      "country": "MYS",
+      "countryName": "MYS",
+      "year": 1990,
+      "value": 34.1
+    },
+    {
+      "country": "GUY",
+      "countryName": "GUY",
+      "year": 1990,
+      "value": 36.2
+    },
+    {
+      "country": "WB_LMI",
+      "countryName": "WB_LMI",
+      "year": 1990,
+      "value": 32.7
+    },
+    {
+      "country": "LBR",
+      "countryName": "LBR",
+      "year": 1990,
+      "value": 38.2
+    },
+    {
+      "country": "WPR",
+      "countryName": "WPR",
+      "year": 1990,
+      "value": 24.74736571
+    },
+    {
+      "country": "SLE",
+      "countryName": "SLE",
+      "year": 1990,
+      "value": 38.5
+    },
+    {
+      "country": "TTO",
+      "countryName": "TTO",
+      "year": 1990,
+      "value": 37.5
+    },
+    {
+      "country": "TUV",
+      "countryName": "TUV",
+      "year": 1990,
+      "value": 38.6
+    },
+    {
+      "country": "PRY",
+      "countryName": "PRY",
+      "year": 1990,
+      "value": 43.5
+    },
+    {
+      "country": "DMA",
+      "countryName": "DMA",
+      "year": 1990,
+      "value": 42.5
+    },
+    {
+      "country": "YEM",
+      "countryName": "YEM",
+      "year": 1990,
+      "value": 32.2
+    },
+    {
+      "country": "FIN",
+      "countryName": "FIN",
+      "year": 1990,
+      "value": 47.3
+    },
+    {
+      "country": "KOR",
+      "countryName": "KOR",
+      "year": 1990,
+      "value": 35.1
+    },
+    {
+      "country": "NGA",
+      "countryName": "NGA",
+      "year": 1990,
+      "value": 35.9
+    },
+    {
+      "country": "KNA",
+      "countryName": "KNA",
+      "year": 1990,
+      "value": 39.4
+    },
+    {
+      "country": "IDN",
+      "countryName": "IDN",
+      "year": 1990,
+      "value": 30.7
+    },
+    {
+      "country": "UKR",
+      "countryName": "UKR",
+      "year": 1990,
+      "value": 51.3
+    },
+    {
+      "country": "GLOBAL",
+      "countryName": "GLOBAL",
+      "year": 1990,
+      "value": 32.4
+    },
+    {
+      "country": "SRB",
+      "countryName": "SRB",
+      "year": 1990,
+      "value": 48.1
+    },
+    {
+      "country": "DNK",
+      "countryName": "DNK",
+      "year": 1990,
+      "value": 38
+    },
+    {
+      "country": "ESP",
+      "countryName": "ESP",
+      "year": 1990,
+      "value": 37.6
+    },
+    {
+      "country": "MYS",
+      "countryName": "MYS",
+      "year": 1990,
+      "value": 34.5
+    },
+    {
+      "country": "FJI",
+      "countryName": "FJI",
+      "year": 1990,
+      "value": 32.9
+    },
+    {
+      "country": "LTU",
+      "countryName": "LTU",
+      "year": 1990,
+      "value": 59.8
+    },
+    {
+      "country": "MDA",
+      "countryName": "MDA",
+      "year": 1990,
+      "value": 51.8
+    },
+    {
+      "country": "MAR",
+      "countryName": "MAR",
+      "year": 1990,
+      "value": 36.4
+    },
+    {
+      "country": "MDA",
+      "countryName": "MDA",
+      "year": 1990,
+      "value": 52.7
+    },
+    {
+      "country": "NER",
+      "countryName": "NER",
+      "year": 1990,
+      "value": 39.5
+    },
+    {
+      "country": "UNSDG_EASTERNASIASOUTHEASTERNASIA",
+      "countryName": "UNSDG_EASTERNASIASOUTHEASTERNASIA",
+      "year": 1990,
+      "value": 24.3
+    },
+    {
+      "country": "UZB",
+      "countryName": "UZB",
+      "year": 1990,
+      "value": 34.1
+    },
+    {
+      "country": "THA",
+      "countryName": "THA",
+      "year": 1991,
+      "value": 24.3
+    },
+    {
+      "country": "EGY",
+      "countryName": "EGY",
+      "year": 1991,
+      "value": 37.9
+    },
+    {
+      "country": "CHN",
+      "countryName": "CHN",
+      "year": 1991,
+      "value": 20.7
+    },
+    {
+      "country": "BOL",
+      "countryName": "BOL",
+      "year": 1991,
+      "value": 25.7
+    },
+    {
+      "country": "ERI",
+      "countryName": "ERI",
+      "year": 1991,
+      "value": 26.2
+    },
+    {
+      "country": "IRQ",
+      "countryName": "IRQ",
+      "year": 1991,
+      "value": 42.5
+    },
+    {
+      "country": "SVN",
+      "countryName": "SVN",
+      "year": 1991,
+      "value": 47.4
+    },
+    {
+      "country": "TUR",
+      "countryName": "TUR",
+      "year": 1991,
+      "value": 33.5
+    },
+    {
+      "country": "KHM",
+      "countryName": "KHM",
+      "year": 1991,
+      "value": 22.2
+    },
+    {
+      "country": "AUT",
+      "countryName": "AUT",
+      "year": 1991,
+      "value": 40.9
+    },
+    {
+      "country": "GEO",
+      "countryName": "GEO",
+      "year": 1991,
+      "value": 40.5
+    },
+    {
+      "country": "MLT",
+      "countryName": "MLT",
+      "year": 1991,
+      "value": 37.3
+    },
+    {
+      "country": "TUV",
+      "countryName": "TUV",
+      "year": 1991,
+      "value": 38.3
+    },
+    {
+      "country": "BLZ",
+      "countryName": "BLZ",
+      "year": 1991,
+      "value": 31.8
+    },
+    {
+      "country": "PER",
+      "countryName": "PER",
+      "year": 1991,
+      "value": 20.2
+    },
+    {
+      "country": "STP",
+      "countryName": "STP",
+      "year": 1991,
+      "value": 42.6
+    },
+    {
+      "country": "SYR",
+      "countryName": "SYR",
+      "year": 1991,
+      "value": 40.7
+    },
+    {
+      "country": "BEL",
+      "countryName": "BEL",
+      "year": 1991,
+      "value": 32.5
+    },
+    {
+      "country": "UGA",
+      "countryName": "UGA",
+      "year": 1991,
+      "value": 33.5
+    },
+    {
+      "country": "EMR",
+      "countryName": "EMR",
+      "year": 1991,
+      "value": 37.8
+    },
+    {
+      "country": "UZB",
+      "countryName": "UZB",
+      "year": 1991,
+      "value": 34
+    },
+    {
+      "country": "KOR",
+      "countryName": "KOR",
+      "year": 1991,
+      "value": 33.3
+    },
+    {
+      "country": "SDN",
+      "countryName": "SDN",
+      "year": 1991,
+      "value": 38.3
+    },
+    {
+      "country": "SWZ",
+      "countryName": "SWZ",
+      "year": 1991,
+      "value": 39.8
+    },
+    {
+      "country": "PRT",
+      "countryName": "PRT",
+      "year": 1991,
+      "value": 37.2
+    },
+    {
+      "country": "TKL",
+      "countryName": "TKL",
+      "year": 1991,
+      "value": 30.4
+    },
+    {
+      "country": "FSM",
+      "countryName": "FSM",
+      "year": 1991,
+      "value": 28.7
+    },
+    {
+      "country": "KWT",
+      "countryName": "KWT",
+      "year": 1991,
+      "value": 39.9
+    },
+    {
+      "country": "LBN",
+      "countryName": "LBN",
+      "year": 1991,
+      "value": 39.4
+    },
+    {
+      "country": "WB_LI",
+      "countryName": "WB_LI",
+      "year": 1991,
+      "value": 33.1
+    },
+    {
+      "country": "FIN",
+      "countryName": "FIN",
+      "year": 1991,
+      "value": 52.8
+    },
+    {
+      "country": "UNSDG_SUBSAHARANAFRICA",
+      "countryName": "UNSDG_SUBSAHARANAFRICA",
+      "year": 1991,
+      "value": 34
+    },
+    {
+      "country": "ISL",
+      "countryName": "ISL",
+      "year": 1991,
+      "value": 31
+    },
+    {
+      "country": "MNE",
+      "countryName": "MNE",
+      "year": 1991,
+      "value": 45.8
+    },
+    {
+      "country": "GTM",
+      "countryName": "GTM",
+      "year": 1991,
+      "value": 27.4
+    },
+    {
+      "country": "PER",
+      "countryName": "PER",
+      "year": 1991,
+      "value": 20.3
+    },
+    {
+      "country": "BWA",
+      "countryName": "BWA",
+      "year": 1991,
+      "value": 36.4
+    },
+    {
+      "country": "MEX",
+      "countryName": "MEX",
+      "year": 1991,
+      "value": 30.2
+    },
+    {
+      "country": "NIC",
+      "countryName": "NIC",
+      "year": 1991,
+      "value": 32.3
+    },
+    {
+      "country": "IND",
+      "countryName": "IND",
+      "year": 1991,
+      "value": 28.3
+    },
+    {
+      "country": "PRY",
+      "countryName": "PRY",
+      "year": 1991,
+      "value": 43.9
+    },
+    {
+      "country": "CAF",
+      "countryName": "CAF",
+      "year": 1991,
+      "value": 38.4
+    },
+    {
+      "country": "BEN",
+      "countryName": "BEN",
+      "year": 1991,
+      "value": 33.9
+    },
+    {
+      "country": "ARE",
+      "countryName": "ARE",
+      "year": 1992,
+      "value": 35.8
+    },
+    {
+      "country": "JPN",
+      "countryName": "JPN",
+      "year": 1992,
+      "value": 33.8
+    },
+    {
+      "country": "IRN",
+      "countryName": "IRN",
+      "year": 1992,
+      "value": 30.6
+    },
+    {
+      "country": "TKM",
+      "countryName": "TKM",
+      "year": 1992,
+      "value": 34.7
+    },
+    {
+      "country": "BIH",
+      "countryName": "BIH",
+      "year": 1992,
+      "value": 45.5
+    },
+    {
+      "country": "ARG",
+      "countryName": "ARG",
+      "year": 1992,
+      "value": 37.8
+    },
+    {
+      "country": "BEN",
+      "countryName": "BEN",
+      "year": 1992,
+      "value": 34
+    },
+    {
+      "country": "UNSDG_WESTERNASIANORTHERNAFR",
+      "countryName": "UNSDG_WESTERNASIANORTHERNAFR",
+      "year": 1992,
+      "value": 39.6
+    },
+    {
+      "country": "NLD",
+      "countryName": "NLD",
+      "year": 1992,
+      "value": 32.4
+    },
+    {
+      "country": "NIU",
+      "countryName": "NIU",
+      "year": 1992,
+      "value": 32.3
+    },
+    {
+      "country": "VNM",
+      "countryName": "VNM",
+      "year": 1992,
+      "value": 25.5
+    },
+    {
+      "country": "TON",
+      "countryName": "TON",
+      "year": 1992,
+      "value": 34.1
+    },
+    {
+      "country": "BRA",
+      "countryName": "BRA",
+      "year": 1992,
+      "value": 40.1
+    },
+    {
+      "country": "OMN",
+      "countryName": "OMN",
+      "year": 1992,
+      "value": 44.5
+    },
+    {
+      "country": "CIV",
+      "countryName": "CIV",
+      "year": 1992,
+      "value": 35.2
+    },
+    {
+      "country": "WB_LMI",
+      "countryName": "WB_LMI",
+      "year": 1992,
+      "value": 31.1
+    },
+    {
+      "country": "FIN",
+      "countryName": "FIN",
+      "year": 1992,
+      "value": 52.1
+    },
+    {
+      "country": "BWA",
+      "countryName": "BWA",
+      "year": 1992,
+      "value": 39.5
+    },
+    {
+      "country": "CZE",
+      "countryName": "CZE",
+      "year": 1992,
+      "value": 48.9
+    },
+    {
+      "country": "UZB",
+      "countryName": "UZB",
+      "year": 1992,
+      "value": 33.9
+    },
+    {
+      "country": "POL",
+      "countryName": "POL",
+      "year": 1992,
+      "value": 48
+    },
+    {
+      "country": "BTN",
+      "countryName": "BTN",
+      "year": 1992,
+      "value": 36.8
+    },
+    {
+      "country": "SEAR",
+      "countryName": "SEAR",
+      "year": 1992,
+      "value": 29.447305202
+    },
+    {
+      "country": "ECU",
+      "countryName": "ECU",
+      "year": 1992,
+      "value": 24.4
+    },
+    {
+      "country": "CZE",
+      "countryName": "CZE",
+      "year": 1993,
+      "value": 40.7
+    },
+    {
+      "country": "ETH",
+      "countryName": "ETH",
+      "year": 1993,
+      "value": 27.6
+    },
+    {
+      "country": "WSM",
+      "countryName": "WSM",
+      "year": 1993,
+      "value": 28.5
+    },
+    {
+      "country": "PRY",
+      "countryName": "PRY",
+      "year": 1993,
+      "value": 44.7
+    },
+    {
+      "country": "PNG",
+      "countryName": "PNG",
+      "year": 1993,
+      "value": 23.1
+    },
+    {
+      "country": "MDV",
+      "countryName": "MDV",
+      "year": 1993,
+      "value": 29.4
+    },
+    {
+      "country": "SOM",
+      "countryName": "SOM",
+      "year": 1993,
+      "value": 35.5
+    },
+    {
+      "country": "LTU",
+      "countryName": "LTU",
+      "year": 1993,
+      "value": 55.1
+    },
+    {
+      "country": "USA",
+      "countryName": "USA",
+      "year": 1993,
+      "value": 28.8
+    },
+    {
+      "country": "NIU",
+      "countryName": "NIU",
+      "year": 1993,
+      "value": 35.6
+    },
+    {
+      "country": "THA",
+      "countryName": "THA",
+      "year": 1993,
+      "value": 23.1
+    },
+    {
+      "country": "BFA",
+      "countryName": "BFA",
+      "year": 1993,
+      "value": 32
+    },
+    {
+      "country": "DOM",
+      "countryName": "DOM",
+      "year": 1993,
+      "value": 42
+    },
+    {
+      "country": "GNB",
+      "countryName": "GNB",
+      "year": 1993,
+      "value": 37.4
+    },
+    {
+      "country": "BGR",
+      "countryName": "BGR",
+      "year": 1993,
+      "value": 48
+    },
+    {
+      "country": "UNSDG_SUBSAHARANAFRICA",
+      "countryName": "UNSDG_SUBSAHARANAFRICA",
+      "year": 1993,
+      "value": 34.2
+    },
+    {
+      "country": "LUX",
+      "countryName": "LUX",
+      "year": 1993,
+      "value": 46.7
+    },
+    {
+      "country": "MNG",
+      "countryName": "MNG",
+      "year": 1993,
+      "value": 40.5
+    },
+    {
+      "country": "MWI",
+      "countryName": "MWI",
+      "year": 1993,
+      "value": 34.9
+    },
+    {
+      "country": "ZMB",
+      "countryName": "ZMB",
+      "year": 1993,
+      "value": 35.2
+    },
+    {
+      "country": "HND",
+      "countryName": "HND",
+      "year": 1993,
+      "value": 31.2
+    },
+    {
+      "country": "KEN",
+      "countryName": "KEN",
+      "year": 1993,
+      "value": 34.9
+    },
+    {
+      "country": "MDG",
+      "countryName": "MDG",
+      "year": 1993,
+      "value": 37.4
+    },
+    {
+      "country": "GHA",
+      "countryName": "GHA",
+      "year": 1994,
+      "value": 36.1
+    },
+    {
+      "country": "WSM",
+      "countryName": "WSM",
+      "year": 1994,
+      "value": 30.8
+    },
+    {
+      "country": "STP",
+      "countryName": "STP",
+      "year": 1994,
+      "value": 43
+    },
+    {
+      "country": "SLV",
+      "countryName": "SLV",
+      "year": 1994,
+      "value": 28.4
+    },
+    {
+      "country": "GMB",
+      "countryName": "GMB",
+      "year": 1994,
+      "value": 37.8
+    },
+    {
+      "country": "SUR",
+      "countryName": "SUR",
+      "year": 1994,
+      "value": 38.2
+    },
+    {
+      "country": "COD",
+      "countryName": "COD",
+      "year": 1994,
+      "value": 31.9
+    },
+    {
+      "country": "PSE",
+      "countryName": "PSE",
+      "year": 1994,
+      "value": 38.4
+    },
+    {
+      "country": "SDN",
+      "countryName": "SDN",
+      "year": 1994,
+      "value": 38.7
+    },
+    {
+      "country": "DJI",
+      "countryName": "DJI",
+      "year": 1994,
+      "value": 34.9
+    },
+    {
+      "country": "CHN",
+      "countryName": "CHN",
+      "year": 1994,
+      "value": 23.4
+    },
+    {
+      "country": "BRA",
+      "countryName": "BRA",
+      "year": 1994,
+      "value": 42.2
+    },
+    {
+      "country": "IRQ",
+      "countryName": "IRQ",
+      "year": 1994,
+      "value": 44.2
+    },
+    {
+      "country": "VUT",
+      "countryName": "VUT",
+      "year": 1994,
+      "value": 32.9
+    },
+    {
+      "country": "MNG",
+      "countryName": "MNG",
+      "year": 1994,
+      "value": 44.2
+    },
+    {
+      "country": "ROU",
+      "countryName": "ROU",
+      "year": 1994,
+      "value": 47.4
+    },
+    {
+      "country": "MYS",
+      "countryName": "MYS",
+      "year": 1994,
+      "value": 36.2
+    },
+    {
+      "country": "JPN",
+      "countryName": "JPN",
+      "year": 1994,
+      "value": 37.1
+    },
+    {
+      "country": "CHE",
+      "countryName": "CHE",
+      "year": 1994,
+      "value": 32.9
+    },
+    {
+      "country": "AFR",
+      "countryName": "AFR",
+      "year": 1994,
+      "value": 35.3
+    },
+    {
+      "country": "TZA",
+      "countryName": "TZA",
+      "year": 1994,
+      "value": 34.6
+    },
+    {
+      "country": "BWA",
+      "countryName": "BWA",
+      "year": 1994,
+      "value": 39.9
+    },
+    {
+      "country": "SWE",
+      "countryName": "SWE",
+      "year": 1994,
+      "value": 34.7
+    },
+    {
+      "country": "UNSDG_EUROPENORTHERNAMR",
+      "countryName": "UNSDG_EUROPENORTHERNAMR",
+      "year": 1994,
+      "value": 43
+    },
+    {
+      "country": "WB_UMI",
+      "countryName": "WB_UMI",
+      "year": 1995,
+      "value": 30.3
+    },
+    {
+      "country": "WPR",
+      "countryName": "WPR",
+      "year": 1995,
+      "value": 28.19589376
+    },
+    {
+      "country": "LBR",
+      "countryName": "LBR",
+      "year": 1995,
+      "value": 38.9
+    },
+    {
+      "country": "PSE",
+      "countryName": "PSE",
+      "year": 1995,
+      "value": 38.6
+    },
+    {
+      "country": "UNSDG_OCEANIAexAUSNZL",
+      "countryName": "UNSDG_OCEANIAexAUSNZL",
+      "year": 1995,
+      "value": 24.6
+    },
+    {
+      "country": "NPL",
+      "countryName": "NPL",
+      "year": 1995,
+      "value": 32.6
+    },
+    {
+      "country": "LKA",
+      "countryName": "LKA",
+      "year": 1995,
+      "value": 32
+    },
+    {
+      "country": "UNSDG_EUROPENORTHERNAMR",
+      "countryName": "UNSDG_EUROPENORTHERNAMR",
+      "year": 1995,
+      "value": 40.4
+    },
+    {
+      "country": "KGZ",
+      "countryName": "KGZ",
+      "year": 1995,
+      "value": 37.2
+    },
+    {
+      "country": "CMR",
+      "countryName": "CMR",
+      "year": 1995,
+      "value": 33.4
+    },
+    {
+      "country": "FSM",
+      "countryName": "FSM",
+      "year": 1995,
+      "value": 29.7
+    },
+    {
+      "country": "BGR",
+      "countryName": "BGR",
+      "year": 1995,
+      "value": 47.8
+    },
+    {
+      "country": "SWZ",
+      "countryName": "SWZ",
+      "year": 1995,
+      "value": 40.6
+    },
+    {
+      "country": "ALB",
+      "countryName": "ALB",
+      "year": 1995,
+      "value": 42.4
+    },
+    {
+      "country": "AFG",
+      "countryName": "AFG",
+      "year": 1995,
+      "value": 37.9
+    },
+    {
+      "country": "UGA",
+      "countryName": "UGA",
+      "year": 1995,
+      "value": 33.8
+    },
+    {
+      "country": "THA",
+      "countryName": "THA",
+      "year": 1995,
+      "value": 25.2
+    },
+    {
+      "country": "DEU",
+      "countryName": "DEU",
+      "year": 1995,
+      "value": 44
+    },
+    {
+      "country": "AZE",
+      "countryName": "AZE",
+      "year": 1995,
+      "value": 37.5
+    },
+    {
+      "country": "ZAF",
+      "countryName": "ZAF",
+      "year": 1995,
+      "value": 35.4
+    },
+    {
+      "country": "ARG",
+      "countryName": "ARG",
+      "year": 1995,
+      "value": 38.5
+    },
+    {
+      "country": "KHM",
+      "countryName": "KHM",
+      "year": 1995,
+      "value": 24.1
+    },
+    {
+      "country": "ZWE",
+      "countryName": "ZWE",
+      "year": 1995,
+      "value": 43.2
+    },
+    {
+      "country": "TJK",
+      "countryName": "TJK",
+      "year": 1995,
+      "value": 42.8
+    },
+    {
+      "country": "GHA",
+      "countryName": "GHA",
+      "year": 1995,
+      "value": 36.3
+    },
+    {
+      "country": "CRI",
+      "countryName": "CRI",
+      "year": 1995,
+      "value": 33.3
+    },
+    {
+      "country": "KAZ",
+      "countryName": "KAZ",
+      "year": 1995,
+      "value": 39.3
+    },
+    {
+      "country": "KAZ",
+      "countryName": "KAZ",
+      "year": 1996,
+      "value": 39.4
+    },
+    {
+      "country": "WB_UMI",
+      "countryName": "WB_UMI",
+      "year": 1996,
+      "value": 30.9
+    },
+    {
+      "country": "CHL",
+      "countryName": "CHL",
+      "year": 1996,
+      "value": 38.2
+    },
+    {
+      "country": "PAK",
+      "countryName": "PAK",
+      "year": 1996,
+      "value": 37.6
+    },
+    {
+      "country": "AFR",
+      "countryName": "AFR",
+      "year": 1996,
+      "value": 35.5
+    },
+    {
+      "country": "KEN",
+      "countryName": "KEN",
+      "year": 1996,
+      "value": 35.2
+    },
+    {
+      "country": "IDN",
+      "countryName": "IDN",
+      "year": 1996,
+      "value": 31.1
+    },
+    {
+      "country": "DEU",
+      "countryName": "DEU",
+      "year": 1996,
+      "value": 48.4
+    },
+    {
+      "country": "BHS",
+      "countryName": "BHS",
+      "year": 1996,
+      "value": 38.9
+    },
+    {
+      "country": "EST",
+      "countryName": "EST",
+      "year": 1996,
+      "value": 39.9
+    },
+    {
+      "country": "GIN",
+      "countryName": "GIN",
+      "year": 1996,
+      "value": 39.8
+    },
+    {
+      "country": "PER",
+      "countryName": "PER",
+      "year": 1996,
+      "value": 20.1
+    },
+    {
+      "country": "KGZ",
+      "countryName": "KGZ",
+      "year": 1996,
+      "value": 34
+    },
+    {
+      "country": "NPL",
+      "countryName": "NPL",
+      "year": 1996,
+      "value": 34.7
+    },
+    {
+      "country": "ZMB",
+      "countryName": "ZMB",
+      "year": 1996,
+      "value": 35.6
+    },
+    {
+      "country": "CHE",
+      "countryName": "CHE",
+      "year": 1996,
+      "value": 37.7
+    },
+    {
+      "country": "NRU",
+      "countryName": "NRU",
+      "year": 1996,
+      "value": 32.4
+    },
+    {
+      "country": "MWI",
+      "countryName": "MWI",
+      "year": 1996,
+      "value": 35.5
+    },
+    {
+      "country": "SWE",
+      "countryName": "SWE",
+      "year": 1996,
+      "value": 43
+    },
+    {
+      "country": "COG",
+      "countryName": "COG",
+      "year": 1996,
+      "value": 39.1
+    },
+    {
+      "country": "BGD",
+      "countryName": "BGD",
+      "year": 1996,
+      "value": 25.9
+    },
+    {
+      "country": "MNG",
+      "countryName": "MNG",
+      "year": 1996,
+      "value": 44.6
+    },
+    {
+      "country": "GNB",
+      "countryName": "GNB",
+      "year": 1996,
+      "value": 37.7
+    },
+    {
+      "country": "JPN",
+      "countryName": "JPN",
+      "year": 1996,
+      "value": 30.3
+    },
+    {
+      "country": "HRV",
+      "countryName": "HRV",
+      "year": 1996,
+      "value": 48.3
+    },
+    {
+      "country": "SLB",
+      "countryName": "SLB",
+      "year": 1996,
+      "value": 21.2
+    },
+    {
+      "country": "MKD",
+      "countryName": "MKD",
+      "year": 1996,
+      "value": 43.3
+    },
+    {
+      "country": "GEO",
+      "countryName": "GEO",
+      "year": 1997,
+      "value": 40.9
+    },
+    {
+      "country": "UNSDG_CENTRALASIASOUTHERNASIA",
+      "countryName": "UNSDG_CENTRALASIASOUTHERNASIA",
+      "year": 1997,
+      "value": 31.2
+    },
+    {
+      "country": "KIR",
+      "countryName": "KIR",
+      "year": 1997,
+      "value": 32
+    },
+    {
+      "country": "HRV",
+      "countryName": "HRV",
+      "year": 1997,
+      "value": 44.4
+    },
+    {
+      "country": "PRI",
+      "countryName": "PRI",
+      "year": 1997,
+      "value": 37.9
+    },
+    {
+      "country": "VUT",
+      "countryName": "VUT",
+      "year": 1997,
+      "value": 35.2
+    },
+    {
+      "country": "ZWE",
+      "countryName": "ZWE",
+      "year": 1997,
+      "value": 39.4
+    },
+    {
+      "country": "QAT",
+      "countryName": "QAT",
+      "year": 1997,
+      "value": 42.6
+    },
+    {
+      "country": "PRI",
+      "countryName": "PRI",
+      "year": 1997,
+      "value": 38.3
+    },
+    {
+      "country": "UNSDG_EASTERNASIASOUTHEASTERNASIA",
+      "countryName": "UNSDG_EASTERNASIASOUTHEASTERNASIA",
+      "year": 1997,
+      "value": 28.9
+    },
+    {
+      "country": "UZB",
+      "countryName": "UZB",
+      "year": 1997,
+      "value": 31.5
+    },
+    {
+      "country": "WB_HI",
+      "countryName": "WB_HI",
+      "year": 1997,
+      "value": 36.1
+    },
+    {
+      "country": "SUR",
+      "countryName": "SUR",
+      "year": 1997,
+      "value": 38.5
+    },
+    {
+      "country": "RWA",
+      "countryName": "RWA",
+      "year": 1997,
+      "value": 32.2
+    },
+    {
+      "country": "ATG",
+      "countryName": "ATG",
+      "year": 1997,
+      "value": 37.9
+    },
+    {
+      "country": "COG",
+      "countryName": "COG",
+      "year": 1997,
+      "value": 39.3
+    },
+    {
+      "country": "AND",
+      "countryName": "AND",
+      "year": 1997,
+      "value": 33.1
+    },
+    {
+      "country": "BGD",
+      "countryName": "BGD",
+      "year": 1997,
+      "value": 31.8
+    },
+    {
+      "country": "ECU",
+      "countryName": "ECU",
+      "year": 1997,
+      "value": 22.6
+    },
+    {
+      "country": "OMN",
+      "countryName": "OMN",
+      "year": 1997,
+      "value": 45.9
+    },
+    {
+      "country": "PRT",
+      "countryName": "PRT",
+      "year": 1997,
+      "value": 42.4
+    },
+    {
+      "country": "ERI",
+      "countryName": "ERI",
+      "year": 1997,
+      "value": 25.1
+    },
+    {
+      "country": "KIR",
+      "countryName": "KIR",
+      "year": 1997,
+      "value": 27.7
+    },
+    {
+      "country": "BHR",
+      "countryName": "BHR",
+      "year": 1997,
+      "value": 37.4
+    },
+    {
+      "country": "MLI",
+      "countryName": "MLI",
+      "year": 1997,
+      "value": 31.8
+    },
+    {
+      "country": "NZL",
+      "countryName": "NZL",
+      "year": 1997,
+      "value": 30.9
+    },
+    {
+      "country": "MEX",
+      "countryName": "MEX",
+      "year": 1997,
+      "value": 32.4
+    },
+    {
+      "country": "PSE",
+      "countryName": "PSE",
+      "year": 1997,
+      "value": 39
+    },
+    {
+      "country": "ZWE",
+      "countryName": "ZWE",
+      "year": 1997,
+      "value": 34.4
+    },
+    {
+      "country": "COM",
+      "countryName": "COM",
+      "year": 1997,
+      "value": 35.5
+    },
+    {
+      "country": "BGD",
+      "countryName": "BGD",
+      "year": 1997,
+      "value": 28.6
+    },
+    {
+      "country": "NLD",
+      "countryName": "NLD",
+      "year": 1997,
+      "value": 28.1
+    },
+    {
+      "country": "GLOBAL",
+      "countryName": "GLOBAL",
+      "year": 1997,
+      "value": 33.9
+    },
+    {
+      "country": "ESP",
+      "countryName": "ESP",
+      "year": 1997,
+      "value": 32.3
+    },
+    {
+      "country": "DOM",
+      "countryName": "DOM",
+      "year": 1997,
+      "value": 43.8
+    },
+    {
+      "country": "CHE",
+      "countryName": "CHE",
+      "year": 1997,
+      "value": 26.6
+    },
+    {
+      "country": "POL",
+      "countryName": "POL",
+      "year": 1997,
+      "value": 49.3
+    },
+    {
+      "country": "MDV",
+      "countryName": "MDV",
+      "year": 1997,
+      "value": 30.1
+    },
+    {
+      "country": "SRB",
+      "countryName": "SRB",
+      "year": 1997,
+      "value": 45.4
+    },
+    {
+      "country": "LVA",
+      "countryName": "LVA",
+      "year": 1997,
+      "value": 48
+    },
+    {
+      "country": "HTI",
+      "countryName": "HTI",
+      "year": 1997,
+      "value": 35.8
+    },
+    {
+      "country": "ROU",
+      "countryName": "ROU",
+      "year": 1998,
+      "value": 48.7
+    },
+    {
+      "country": "JOR",
+      "countryName": "JOR",
+      "year": 1998,
+      "value": 37.3
+    },
+    {
+      "country": "COG",
+      "countryName": "COG",
+      "year": 1998,
+      "value": 39.4
+    },
+    {
+      "country": "HTI",
+      "countryName": "HTI",
+      "year": 1998,
+      "value": 38.1
+    },
+    {
+      "country": "GAB",
+      "countryName": "GAB",
+      "year": 1998,
+      "value": 37.2
+    },
+    {
+      "country": "ARG",
+      "countryName": "ARG",
+      "year": 1998,
+      "value": 39.3
+    },
+    {
+      "country": "KAZ",
+      "countryName": "KAZ",
+      "year": 1998,
+      "value": 37.9
+    },
+    {
+      "country": "MOZ",
+      "countryName": "MOZ",
+      "year": 1998,
+      "value": 39.2
+    },
+    {
+      "country": "BLR",
+      "countryName": "BLR",
+      "year": 1998,
+      "value": 53.7
+    },
+    {
+      "country": "QAT",
+      "countryName": "QAT",
+      "year": 1998,
+      "value": 42.6
+    },
+    {
+      "country": "SVN",
+      "countryName": "SVN",
+      "year": 1998,
+      "value": 45.3
+    },
+    {
+      "country": "KEN",
+      "countryName": "KEN",
+      "year": 1998,
+      "value": 35.6
+    },
+    {
+      "country": "JOR",
+      "countryName": "JOR",
+      "year": 1998,
+      "value": 38.1
+    },
+    {
+      "country": "MDV",
+      "countryName": "MDV",
+      "year": 1998,
+      "value": 30.3
+    },
+    {
+      "country": "NER",
+      "countryName": "NER",
+      "year": 1998,
+      "value": 40.9
+    },
+    {
+      "country": "GHA",
+      "countryName": "GHA",
+      "year": 1998,
+      "value": 36.9
+    },
+    {
+      "country": "MWI",
+      "countryName": "MWI",
+      "year": 1998,
+      "value": 36.3
+    },
+    {
+      "country": "AFR",
+      "countryName": "AFR",
+      "year": 1998,
+      "value": 35.3
+    },
+    {
+      "country": "SLV",
+      "countryName": "SLV",
+      "year": 1998,
+      "value": 29.4
+    },
+    {
+      "country": "NOR",
+      "countryName": "NOR",
+      "year": 1998,
+      "value": 37.8
+    },
+    {
+      "country": "HRV",
+      "countryName": "HRV",
+      "year": 1998,
+      "value": 46.2
+    },
+    {
+      "country": "CHE",
+      "countryName": "CHE",
+      "year": 1998,
+      "value": 36.8
+    },
+    {
+      "country": "GEO",
+      "countryName": "GEO",
+      "year": 1998,
+      "value": 41
+    },
+    {
+      "country": "LTU",
+      "countryName": "LTU",
+      "year": 1998,
+      "value": 53.6
+    },
+    {
+      "country": "ITA",
+      "countryName": "ITA",
+      "year": 1998,
+      "value": 37.2
+    },
+    {
+      "country": "ZAF",
+      "countryName": "ZAF",
+      "year": 1998,
+      "value": 38
+    },
+    {
+      "country": "HND",
+      "countryName": "HND",
+      "year": 1998,
+      "value": 31.1
+    },
+    {
+      "country": "BFA",
+      "countryName": "BFA",
+      "year": 1998,
+      "value": 32.4
+    },
+    {
+      "country": "PER",
+      "countryName": "PER",
+      "year": 1998,
+      "value": 20
+    },
+    {
+      "country": "FRA",
+      "countryName": "FRA",
+      "year": 1998,
+      "value": 39.5
+    },
+    {
+      "country": "AGO",
+      "countryName": "AGO",
+      "year": 1998,
+      "value": 37.4
+    },
+    {
+      "country": "IRN",
+      "countryName": "IRN",
+      "year": 1998,
+      "value": 31.2
+    },
+    {
+      "country": "BHS",
+      "countryName": "BHS",
+      "year": 1998,
+      "value": 41.2
+    },
+    {
+      "country": "MNE",
+      "countryName": "MNE",
+      "year": 1998,
+      "value": 47.8
+    },
+    {
+      "country": "USA",
+      "countryName": "USA",
+      "year": 1998,
+      "value": 32.8
+    },
+    {
+      "country": "GIN",
+      "countryName": "GIN",
+      "year": 1998,
+      "value": 40.2
+    },
+    {
+      "country": "SSD",
+      "countryName": "SSD",
+      "year": 1999,
+      "value": 35.6
+    },
+    {
+      "country": "JAM",
+      "countryName": "JAM",
+      "year": 1999,
+      "value": 40.5
+    },
+    {
+      "country": "ECU",
+      "countryName": "ECU",
+      "year": 1999,
+      "value": 22.7
+    },
+    {
+      "country": "SLE",
+      "countryName": "SLE",
+      "year": 1999,
+      "value": 41.6
+    },
+    {
+      "country": "BFA",
+      "countryName": "BFA",
+      "year": 1999,
+      "value": 32.5
+    },
+    {
+      "country": "UGA",
+      "countryName": "UGA",
+      "year": 1999,
+      "value": 34.2
+    },
+    {
+      "country": "HND",
+      "countryName": "HND",
+      "year": 1999,
+      "value": 31.7
+    },
+    {
+      "country": "THA",
+      "countryName": "THA",
+      "year": 1999,
+      "value": 23.4
+    },
+    {
+      "country": "BDI",
+      "countryName": "BDI",
+      "year": 1999,
+      "value": 35.7
+    },
+    {
+      "country": "MUS",
+      "countryName": "MUS",
+      "year": 1999,
+      "value": 36.1
+    },
+    {
+      "country": "UNSDG_CENTRALASIASOUTHERNASIA",
+      "countryName": "UNSDG_CENTRALASIASOUTHERNASIA",
+      "year": 1999,
+      "value": 31.6
+    },
+    {
+      "country": "BGR",
+      "countryName": "BGR",
+      "year": 1999,
+      "value": 47.6
+    },
+    {
+      "country": "SVN",
+      "countryName": "SVN",
+      "year": 1999,
+      "value": 45.1
+    },
+    {
+      "country": "CIV",
+      "countryName": "CIV",
+      "year": 1999,
+      "value": 37.7
+    },
+    {
+      "country": "MKD",
+      "countryName": "MKD",
+      "year": 1999,
+      "value": 45.1
+    },
+    {
+      "country": "DOM",
+      "countryName": "DOM",
+      "year": 1999,
+      "value": 44.2
+    },
+    {
+      "country": "BRB",
+      "countryName": "BRB",
+      "year": 1999,
+      "value": 37.7
+    },
+    {
+      "country": "IRL",
+      "countryName": "IRL",
+      "year": 1999,
+      "value": 42.7
+    },
+    {
+      "country": "CAF",
+      "countryName": "CAF",
+      "year": 1999,
+      "value": 39.2
+    },
+    {
+      "country": "CUB",
+      "countryName": "CUB",
+      "year": 1999,
+      "value": 36
+    },
+    {
+      "country": "LBN",
+      "countryName": "LBN",
+      "year": 1999,
+      "value": 41.3
+    },
+    {
+      "country": "ESP",
+      "countryName": "ESP",
+      "year": 1999,
+      "value": 31.8
+    },
+    {
+      "country": "ATG",
+      "countryName": "ATG",
+      "year": 1999,
+      "value": 38.4
+    },
+    {
+      "country": "UNSDG_AUSTRALIANEWZEALAND",
+      "countryName": "UNSDG_AUSTRALIANEWZEALAND",
+      "year": 1999,
+      "value": 27.7
+    },
+    {
+      "country": "GIN",
+      "countryName": "GIN",
+      "year": 1999,
+      "value": 40.4
+    },
+    {
+      "country": "UNSDG_AUSTRALIANEWZEALAND",
+      "countryName": "UNSDG_AUSTRALIANEWZEALAND",
+      "year": 1999,
+      "value": 35.1
+    },
+    {
+      "country": "HUN",
+      "countryName": "HUN",
+      "year": 1999,
+      "value": 48.7
+    },
+    {
+      "country": "TUN",
+      "countryName": "TUN",
+      "year": 1999,
+      "value": 38.2
+    },
+    {
+      "country": "SDN",
+      "countryName": "SDN",
+      "year": 1999,
+      "value": 39.6
+    },
+    {
+      "country": "UNSDG_EUROPENORTHERNAMR",
+      "countryName": "UNSDG_EUROPENORTHERNAMR",
+      "year": 1999,
+      "value": 42.3
+    },
+    {
+      "country": "COM",
+      "countryName": "COM",
+      "year": 1999,
+      "value": 34.8
+    },
+    {
+      "country": "LKA",
+      "countryName": "LKA",
+      "year": 2000,
+      "value": 31.8
+    },
+    {
+      "country": "SOM",
+      "countryName": "SOM",
+      "year": 2000,
+      "value": 36.5
+    },
+    {
+      "country": "VNM",
+      "countryName": "VNM",
+      "year": 2000,
+      "value": 30.1
+    },
+    {
+      "country": "ETH",
+      "countryName": "ETH",
+      "year": 2000,
+      "value": 27.7
+    },
+    {
+      "country": "MRT",
+      "countryName": "MRT",
+      "year": 2000,
+      "value": 38.1
+    },
+    {
+      "country": "JAM",
+      "countryName": "JAM",
+      "year": 2000,
+      "value": 38.9
+    },
+    {
+      "country": "MMR",
+      "countryName": "MMR",
+      "year": 2000,
+      "value": 32.6
+    },
+    {
+      "country": "TTO",
+      "countryName": "TTO",
+      "year": 2000,
+      "value": 40
+    },
+    {
+      "country": "IRL",
+      "countryName": "IRL",
+      "year": 2000,
+      "value": 36.7
+    },
+    {
+      "country": "HND",
+      "countryName": "HND",
+      "year": 2000,
+      "value": 32.3
+    },
+    {
+      "country": "TJK",
+      "countryName": "TJK",
+      "year": 2000,
+      "value": 42.7
+    },
+    {
+      "country": "UKR",
+      "countryName": "UKR",
+      "year": 2000,
+      "value": 50.3
+    },
+    {
+      "country": "COD",
+      "countryName": "COD",
+      "year": 2000,
+      "value": 32.4
+    },
+    {
+      "country": "MNG",
+      "countryName": "MNG",
+      "year": 2000,
+      "value": 43.9
+    },
+    {
+      "country": "UGA",
+      "countryName": "UGA",
+      "year": 2000,
+      "value": 33.6
+    },
+    {
+      "country": "AGO",
+      "countryName": "AGO",
+      "year": 2000,
+      "value": 37.8
+    },
+    {
+      "country": "TON",
+      "countryName": "TON",
+      "year": 2000,
+      "value": 33.2
+    },
+    {
+      "country": "WB_UMI",
+      "countryName": "WB_UMI",
+      "year": 2000,
+      "value": 32
+    },
+    {
+      "country": "JPN",
+      "countryName": "JPN",
+      "year": 2000,
+      "value": 33.8
+    },
+    {
+      "country": "MWI",
+      "countryName": "MWI",
+      "year": 2000,
+      "value": 36.8
+    },
+    {
+      "country": "ARG",
+      "countryName": "ARG",
+      "year": 2000,
+      "value": 40
+    },
+    {
+      "country": "BTN",
+      "countryName": "BTN",
+      "year": 2000,
+      "value": 37.7
+    },
+    {
+      "country": "GHA",
+      "countryName": "GHA",
+      "year": 2000,
+      "value": 36.2
+    },
+    {
+      "country": "USA",
+      "countryName": "USA",
+      "year": 2000,
+      "value": 29.4
+    },
+    {
+      "country": "LKA",
+      "countryName": "LKA",
+      "year": 2000,
+      "value": 31.8
+    },
+    {
+      "country": "WPR",
+      "countryName": "WPR",
+      "year": 2000,
+      "value": 30.16304076
+    },
+    {
+      "country": "FSM",
+      "countryName": "FSM",
+      "year": 2000,
+      "value": 27.1
+    },
+    {
+      "country": "IND",
+      "countryName": "IND",
+      "year": 2000,
+      "value": 30.3
+    },
+    {
+      "country": "TCD",
+      "countryName": "TCD",
+      "year": 2000,
+      "value": 37.1
+    },
+    {
+      "country": "UNSDG_EUROPENORTHERNAMR",
+      "countryName": "UNSDG_EUROPENORTHERNAMR",
+      "year": 2000,
+      "value": 36.1
+    },
+    {
+      "country": "SSD",
+      "countryName": "SSD",
+      "year": 2000,
+      "value": 35.8
+    },
+    {
+      "country": "HTI",
+      "countryName": "HTI",
+      "year": 2000,
+      "value": 38.6
+    },
+    {
+      "country": "SYC",
+      "countryName": "SYC",
+      "year": 2001,
+      "value": 47.7
+    },
+    {
+      "country": "SOM",
+      "countryName": "SOM",
+      "year": 2001,
+      "value": 37.6
+    },
+    {
+      "country": "AUT",
+      "countryName": "AUT",
+      "year": 2001,
+      "value": 44.5
+    },
+    {
+      "country": "LSO",
+      "countryName": "LSO",
+      "year": 2001,
+      "value": 32.2
+    },
+    {
+      "country": "ISL",
+      "countryName": "ISL",
+      "year": 2001,
+      "value": 30.3
+    },
+    {
+      "country": "CIV",
+      "countryName": "CIV",
+      "year": 2001,
+      "value": 38
+    },
+    {
+      "country": "KAZ",
+      "countryName": "KAZ",
+      "year": 2001,
+      "value": 41.1
+    },
+    {
+      "country": "MDA",
+      "countryName": "MDA",
+      "year": 2001,
+      "value": 52.5
+    },
+    {
+      "country": "ETH",
+      "countryName": "ETH",
+      "year": 2001,
+      "value": 27.7
+    },
+    {
+      "country": "GHA",
+      "countryName": "GHA",
+      "year": 2001,
+      "value": 37.7
+    },
+    {
+      "country": "UKR",
+      "countryName": "UKR",
+      "year": 2001,
+      "value": 51.9
+    },
+    {
+      "country": "CHL",
+      "countryName": "CHL",
+      "year": 2001,
+      "value": 42.2
+    },
+    {
+      "country": "CIV",
+      "countryName": "CIV",
+      "year": 2001,
+      "value": 39.7
+    },
+    {
+      "country": "SEN",
+      "countryName": "SEN",
+      "year": 2001,
+      "value": 40.7
+    },
+    {
+      "country": "PAN",
+      "countryName": "PAN",
+      "year": 2001,
+      "value": 35.5
+    },
+    {
+      "country": "GBR",
+      "countryName": "GBR",
+      "year": 2001,
+      "value": 29.5
+    },
+    {
+      "country": "GEO",
+      "countryName": "GEO",
+      "year": 2001,
+      "value": 43.1
+    },
+    {
+      "country": "DEU",
+      "countryName": "DEU",
+      "year": 2001,
+      "value": 39.6
+    },
+    {
+      "country": "URY",
+      "countryName": "URY",
+      "year": 2001,
+      "value": 40
+    },
+    {
+      "country": "KHM",
+      "countryName": "KHM",
+      "year": 2001,
+      "value": 21.6
+    },
+    {
+      "country": "COL",
+      "countryName": "COL",
+      "year": 2001,
+      "value": 31.7
+    },
+    {
+      "country": "VUT",
+      "countryName": "VUT",
+      "year": 2001,
+      "value": 34.5
+    },
+    {
+      "country": "LKA",
+      "countryName": "LKA",
+      "year": 2001,
+      "value": 31.8
+    },
+    {
+      "country": "VNM",
+      "countryName": "VNM",
+      "year": 2001,
+      "value": 30.4
+    },
+    {
+      "country": "UGA",
+      "countryName": "UGA",
+      "year": 2001,
+      "value": 34.2
+    },
+    {
+      "country": "UZB",
+      "countryName": "UZB",
+      "year": 2001,
+      "value": 32.2
+    },
+    {
+      "country": "KNA",
+      "countryName": "KNA",
+      "year": 2001,
+      "value": 41
+    },
+    {
+      "country": "AND",
+      "countryName": "AND",
+      "year": 2001,
+      "value": 40.9
+    },
+    {
+      "country": "GNB",
+      "countryName": "GNB",
+      "year": 2001,
+      "value": 38.3
+    },
+    {
+      "country": "TCD",
+      "countryName": "TCD",
+      "year": 2001,
+      "value": 37.3
+    },
+    {
+      "country": "MDG",
+      "countryName": "MDG",
+      "year": 2001,
+      "value": 39.3
+    },
+    {
+      "country": "FRA",
+      "countryName": "FRA",
+      "year": 2001,
+      "value": 34
+    },
+    {
+      "country": "SGP",
+      "countryName": "SGP",
+      "year": 2001,
+      "value": 34.6
+    },
+    {
+      "country": "MYS",
+      "countryName": "MYS",
+      "year": 2001,
+      "value": 39.5
+    },
+    {
+      "country": "SEAR",
+      "countryName": "SEAR",
+      "year": 2001,
+      "value": 30.031439662
+    },
+    {
+      "country": "VCT",
+      "countryName": "VCT",
+      "year": 2001,
+      "value": 37.1
+    },
+    {
+      "country": "CUB",
+      "countryName": "CUB",
+      "year": 2001,
+      "value": 35.3
+    },
+    {
+      "country": "NER",
+      "countryName": "NER",
+      "year": 2002,
+      "value": 43.6
+    },
+    {
+      "country": "IRL",
+      "countryName": "IRL",
+      "year": 2002,
+      "value": 36.4
+    },
+    {
+      "country": "MWI",
+      "countryName": "MWI",
+      "year": 2002,
+      "value": 37.2
+    },
+    {
+      "country": "UZB",
+      "countryName": "UZB",
+      "year": 2002,
+      "value": 32.6
+    },
+    {
+      "country": "NLD",
+      "countryName": "NLD",
+      "year": 2002,
+      "value": 39
+    },
+    {
+      "country": "ARG",
+      "countryName": "ARG",
+      "year": 2002,
+      "value": 40.8
+    },
+    {
+      "country": "DOM",
+      "countryName": "DOM",
+      "year": 2002,
+      "value": 45.5
+    },
+    {
+      "country": "CAF",
+      "countryName": "CAF",
+      "year": 2002,
+      "value": 40
+    },
+    {
+      "country": "KGZ",
+      "countryName": "KGZ",
+      "year": 2002,
+      "value": 40.5
+    },
+    {
+      "country": "BRN",
+      "countryName": "BRN",
+      "year": 2002,
+      "value": 42.4
+    },
+    {
+      "country": "SAU",
+      "countryName": "SAU",
+      "year": 2002,
+      "value": 34.4
+    },
+    {
+      "country": "BTN",
+      "countryName": "BTN",
+      "year": 2002,
+      "value": 39.2
+    },
+    {
+      "country": "JPN",
+      "countryName": "JPN",
+      "year": 2002,
+      "value": 33.4
+    },
+    {
+      "country": "CUB",
+      "countryName": "CUB",
+      "year": 2002,
+      "value": 37.9
+    },
+    {
+      "country": "COG",
+      "countryName": "COG",
+      "year": 2002,
+      "value": 40
+    },
+    {
+      "country": "BGR",
+      "countryName": "BGR",
+      "year": 2002,
+      "value": 41.3
+    },
+    {
+      "country": "IRQ",
+      "countryName": "IRQ",
+      "year": 2002,
+      "value": 45
+    },
+    {
+      "country": "TUR",
+      "countryName": "TUR",
+      "year": 2002,
+      "value": 38
+    },
+    {
+      "country": "AFG",
+      "countryName": "AFG",
+      "year": 2002,
+      "value": 34.5
+    },
+    {
+      "country": "HRV",
+      "countryName": "HRV",
+      "year": 2002,
+      "value": 48.4
+    },
+    {
+      "country": "GNQ",
+      "countryName": "GNQ",
+      "year": 2002,
+      "value": 38
+    },
+    {
+      "country": "BEN",
+      "countryName": "BEN",
+      "year": 2002,
+      "value": 35.3
+    },
+    {
+      "country": "UNSDG_EUROPENORTHERNAMR",
+      "countryName": "UNSDG_EUROPENORTHERNAMR",
+      "year": 2002,
+      "value": 38.9
+    },
+    {
+      "country": "TUV",
+      "countryName": "TUV",
+      "year": 2002,
+      "value": 40.1
+    },
+    {
+      "country": "GIN",
+      "countryName": "GIN",
+      "year": 2002,
+      "value": 41
+    },
+    {
+      "country": "UKR",
+      "countryName": "UKR",
+      "year": 2003,
+      "value": 50
+    },
+    {
+      "country": "SGP",
+      "countryName": "SGP",
+      "year": 2003,
+      "value": 37.6
+    },
+    {
+      "country": "GNQ",
+      "countryName": "GNQ",
+      "year": 2003,
+      "value": 38.2
+    },
+    {
+      "country": "PNG",
+      "countryName": "PNG",
+      "year": 2003,
+      "value": 21
+    },
+    {
+      "country": "TUN",
+      "countryName": "TUN",
+      "year": 2003,
+      "value": 32.3
+    },
+    {
+      "country": "UNSDG_EASTERNASIASOUTHEASTERNASIA",
+      "countryName": "UNSDG_EASTERNASIASOUTHEASTERNASIA",
+      "year": 2003,
+      "value": 27.1
+    },
+    {
+      "country": "BGR",
+      "countryName": "BGR",
+      "year": 2003,
+      "value": 48
+    },
+    {
+      "country": "ISR",
+      "countryName": "ISR",
+      "year": 2003,
+      "value": 28.6
+    },
+    {
+      "country": "ESP",
+      "countryName": "ESP",
+      "year": 2003,
+      "value": 30.6
+    },
+    {
+      "country": "DZA",
+      "countryName": "DZA",
+      "year": 2003,
+      "value": 35
+    },
+    {
+      "country": "PRT",
+      "countryName": "PRT",
+      "year": 2003,
+      "value": 42.2
+    },
+    {
+      "country": "RUS",
+      "countryName": "RUS",
+      "year": 2003,
+      "value": 52.4
+    },
+    {
+      "country": "JOR",
+      "countryName": "JOR",
+      "year": 2003,
+      "value": 39.5
+    },
+    {
+      "country": "ISL",
+      "countryName": "ISL",
+      "year": 2003,
+      "value": 36.8
+    },
+    {
+      "country": "DJI",
+      "countryName": "DJI",
+      "year": 2003,
+      "value": 36.5
+    },
+    {
+      "country": "GTM",
+      "countryName": "GTM",
+      "year": 2003,
+      "value": 29.4
+    },
+    {
+      "country": "GRD",
+      "countryName": "GRD",
+      "year": 2003,
+      "value": 44.8
+    },
+    {
+      "country": "PRK",
+      "countryName": "PRK",
+      "year": 2003,
+      "value": 26.2
+    },
+    {
+      "country": "GLOBAL",
+      "countryName": "GLOBAL",
+      "year": 2003,
+      "value": 34.9
+    },
+    {
+      "country": "MAR",
+      "countryName": "MAR",
+      "year": 2003,
+      "value": 39.1
+    },
+    {
+      "country": "LUX",
+      "countryName": "LUX",
+      "year": 2003,
+      "value": 46.5
+    },
+    {
+      "country": "ZMB",
+      "countryName": "ZMB",
+      "year": 2003,
+      "value": 36
+    },
+    {
+      "country": "GMB",
+      "countryName": "GMB",
+      "year": 2003,
+      "value": 37.4
+    },
+    {
+      "country": "SDN",
+      "countryName": "SDN",
+      "year": 2003,
+      "value": 41.1
+    },
+    {
+      "country": "FIN",
+      "countryName": "FIN",
+      "year": 2003,
+      "value": 46
+    },
+    {
+      "country": "ITA",
+      "countryName": "ITA",
+      "year": 2003,
+      "value": 41.5
+    },
+    {
+      "country": "EMR",
+      "countryName": "EMR",
+      "year": 2003,
+      "value": 39.7
+    },
+    {
+      "country": "TJK",
+      "countryName": "TJK",
+      "year": 2003,
+      "value": 43.5
+    },
+    {
+      "country": "GIN",
+      "countryName": "GIN",
+      "year": 2003,
+      "value": 42.1
+    },
+    {
+      "country": "BLZ",
+      "countryName": "BLZ",
+      "year": 2003,
+      "value": 33.6
+    },
+    {
+      "country": "ZMB",
+      "countryName": "ZMB",
+      "year": 2003,
+      "value": 36.9
+    },
+    {
+      "country": "BEL",
+      "countryName": "BEL",
+      "year": 2003,
+      "value": 30.7
+    },
+    {
+      "country": "HUN",
+      "countryName": "HUN",
+      "year": 2003,
+      "value": 48.5
+    },
+    {
+      "country": "DMA",
+      "countryName": "DMA",
+      "year": 2003,
+      "value": 43.8
+    },
+    {
+      "country": "TGO",
+      "countryName": "TGO",
+      "year": 2003,
+      "value": 36.8
+    },
+    {
+      "country": "WB_LI",
+      "countryName": "WB_LI",
+      "year": 2004,
+      "value": 34.8
+    },
+    {
+      "country": "FSM",
+      "countryName": "FSM",
+      "year": 2004,
+      "value": 27.8
+    },
+    {
+      "country": "MNG",
+      "countryName": "MNG",
+      "year": 2004,
+      "value": 43.7
+    },
+    {
+      "country": "UZB",
+      "countryName": "UZB",
+      "year": 2004,
+      "value": 33.7
+    },
+    {
+      "country": "NZL",
+      "countryName": "NZL",
+      "year": 2004,
+      "value": 35.9
+    },
+    {
+      "country": "IRN",
+      "countryName": "IRN",
+      "year": 2004,
+      "value": 36.8
+    },
+    {
+      "country": "TTO",
+      "countryName": "TTO",
+      "year": 2004,
+      "value": 41.2
+    },
+    {
+      "country": "ECU",
+      "countryName": "ECU",
+      "year": 2004,
+      "value": 23.4
+    },
+    {
+      "country": "SLV",
+      "countryName": "SLV",
+      "year": 2004,
+      "value": 30.4
+    },
+    {
+      "country": "VUT",
+      "countryName": "VUT",
+      "year": 2004,
+      "value": 34
+    },
+    {
+      "country": "NER",
+      "countryName": "NER",
+      "year": 2004,
+      "value": 42.8
+    },
+    {
+      "country": "SLV",
+      "countryName": "SLV",
+      "year": 2004,
+      "value": 30.6
+    },
+    {
+      "country": "KGZ",
+      "countryName": "KGZ",
+      "year": 2004,
+      "value": 34.4
+    },
+    {
+      "country": "CUB",
+      "countryName": "CUB",
+      "year": 2004,
+      "value": 38.4
+    },
+    {
+      "country": "SEAR",
+      "countryName": "SEAR",
+      "year": 2004,
+      "value": 31.258451939
+    },
+    {
+      "country": "MEX",
+      "countryName": "MEX",
+      "year": 2004,
+      "value": 35.6
+    },
+    {
+      "country": "NGA",
+      "countryName": "NGA",
+      "year": 2004,
+      "value": 36
+    },
+    {
+      "country": "CMR",
+      "countryName": "CMR",
+      "year": 2004,
+      "value": 34.8
+    },
+    {
+      "country": "POL",
+      "countryName": "POL",
+      "year": 2004,
+      "value": 40.6
+    },
+    {
+      "country": "TJK",
+      "countryName": "TJK",
+      "year": 2004,
+      "value": 44.8
+    },
+    {
+      "country": "LBR",
+      "countryName": "LBR",
+      "year": 2004,
+      "value": 41.1
+    },
+    {
+      "country": "MDV",
+      "countryName": "MDV",
+      "year": 2004,
+      "value": 31.6
+    },
+    {
+      "country": "COG",
+      "countryName": "COG",
+      "year": 2004,
+      "value": 40.4
+    },
+    {
+      "country": "SDN",
+      "countryName": "SDN",
+      "year": 2004,
+      "value": 41
+    },
+    {
+      "country": "HTI",
+      "countryName": "HTI",
+      "year": 2004,
+      "value": 37.4
+    },
+    {
+      "country": "EGY",
+      "countryName": "EGY",
+      "year": 2004,
+      "value": 37.9
+    },
+    {
+      "country": "KNA",
+      "countryName": "KNA",
+      "year": 2004,
+      "value": 42.1
+    },
+    {
+      "country": "NRU",
+      "countryName": "NRU",
+      "year": 2004,
+      "value": 39.4
+    },
+    {
+      "country": "EMR",
+      "countryName": "EMR",
+      "year": 2004,
+      "value": 36.8
+    },
+    {
+      "country": "PRT",
+      "countryName": "PRT",
+      "year": 2004,
+      "value": 37.7
+    },
+    {
+      "country": "UNSDG_EUROPENORTHERNAMR",
+      "countryName": "UNSDG_EUROPENORTHERNAMR",
+      "year": 2004,
+      "value": 41.9
+    },
+    {
+      "country": "AMR",
+      "countryName": "AMR",
+      "year": 2004,
+      "value": 35.3
+    },
+    {
+      "country": "COK",
+      "countryName": "COK",
+      "year": 2004,
+      "value": 39.9
+    },
+    {
+      "country": "AZE",
+      "countryName": "AZE",
+      "year": 2004,
+      "value": 35.7
+    },
+    {
+      "country": "AZE",
+      "countryName": "AZE",
+      "year": 2004,
+      "value": 38.4
+    },
+    {
+      "country": "ATG",
+      "countryName": "ATG",
+      "year": 2004,
+      "value": 39.8
+    },
+    {
+      "country": "DEU",
+      "countryName": "DEU",
+      "year": 2004,
+      "value": 37.9
+    },
+    {
+      "country": "STP",
+      "countryName": "STP",
+      "year": 2005,
+      "value": 46.5
+    },
+    {
+      "country": "WB_LI",
+      "countryName": "WB_LI",
+      "year": 2005,
+      "value": 34.7
+    },
+    {
+      "country": "KAZ",
+      "countryName": "KAZ",
+      "year": 2005,
+      "value": 41.9
+    },
+    {
+      "country": "CYP",
+      "countryName": "CYP",
+      "year": 2005,
+      "value": 40.4
+    },
+    {
+      "country": "SAU",
+      "countryName": "SAU",
+      "year": 2005,
+      "value": 35.1
+    },
+    {
+      "country": "HTI",
+      "countryName": "HTI",
+      "year": 2005,
+      "value": 40.2
+    },
+    {
+      "country": "NIU",
+      "countryName": "NIU",
+      "year": 2005,
+      "value": 32.7
+    },
+    {
+      "country": "CMR",
+      "countryName": "CMR",
+      "year": 2005,
+      "value": 35.1
+    },
+    {
+      "country": "FSM",
+      "countryName": "FSM",
+      "year": 2005,
+      "value": 29.7
+    },
+    {
+      "country": "MRT",
+      "countryName": "MRT",
+      "year": 2005,
+      "value": 39.5
+    },
+    {
+      "country": "WSM",
+      "countryName": "WSM",
+      "year": 2005,
+      "value": 34.3
+    },
+    {
+      "country": "ALB",
+      "countryName": "ALB",
+      "year": 2005,
+      "value": 41
+    },
+    {
+      "country": "CIV",
+      "countryName": "CIV",
+      "year": 2005,
+      "value": 40.4
+    },
+    {
+      "country": "WB_UMI",
+      "countryName": "WB_UMI",
+      "year": 2005,
+      "value": 33.4
+    },
+    {
+      "country": "SDN",
+      "countryName": "SDN",
+      "year": 2005,
+      "value": 41.3
+    },
+    {
+      "country": "VCT",
+      "countryName": "VCT",
+      "year": 2005,
+      "value": 39.1
+    },
+    {
+      "country": "SLE",
+      "countryName": "SLE",
+      "year": 2005,
+      "value": 43.6
+    },
+    {
+      "country": "UKR",
+      "countryName": "UKR",
+      "year": 2005,
+      "value": 47.5
+    },
+    {
+      "country": "CIV",
+      "countryName": "CIV",
+      "year": 2005,
+      "value": 36.9
+    },
+    {
+      "country": "PAN",
+      "countryName": "PAN",
+      "year": 2005,
+      "value": 34.3
+    },
+    {
+      "country": "MYS",
+      "countryName": "MYS",
+      "year": 2005,
+      "value": 41.2
+    },
+    {
+      "country": "SRB",
+      "countryName": "SRB",
+      "year": 2005,
+      "value": 48.4
+    },
+    {
+      "country": "LBY",
+      "countryName": "LBY",
+      "year": 2005,
+      "value": 46.1
+    },
+    {
+      "country": "MKD",
+      "countryName": "MKD",
+      "year": 2005,
+      "value": 44.9
+    },
+    {
+      "country": "WPR",
+      "countryName": "WPR",
+      "year": 2005,
+      "value": 31.86478615
+    },
+    {
+      "country": "TON",
+      "countryName": "TON",
+      "year": 2005,
+      "value": 34
+    },
+    {
+      "country": "CIV",
+      "countryName": "CIV",
+      "year": 2005,
+      "value": 38.8
+    },
+    {
+      "country": "QAT",
+      "countryName": "QAT",
+      "year": 2005,
+      "value": 43.7
+    },
+    {
+      "country": "SRB",
+      "countryName": "SRB",
+      "year": 2005,
+      "value": 46
+    },
+    {
+      "country": "ISR",
+      "countryName": "ISR",
+      "year": 2005,
+      "value": 32.3
+    },
+    {
+      "country": "ISL",
+      "countryName": "ISL",
+      "year": 2005,
+      "value": 33.2
+    },
+    {
+      "country": "DJI",
+      "countryName": "DJI",
+      "year": 2005,
+      "value": 36.7
+    },
+    {
+      "country": "FRA",
+      "countryName": "FRA",
+      "year": 2005,
+      "value": 38.9
+    },
+    {
+      "country": "UNSDG_OCEANIAexAUSNZL",
+      "countryName": "UNSDG_OCEANIAexAUSNZL",
+      "year": 2005,
+      "value": 24.5
+    },
+    {
+      "country": "CRI",
+      "countryName": "CRI",
+      "year": 2005,
+      "value": 36
+    },
+    {
+      "country": "FJI",
+      "countryName": "FJI",
+      "year": 2005,
+      "value": 33.1
+    },
+    {
+      "country": "PNG",
+      "countryName": "PNG",
+      "year": 2005,
+      "value": 21.3
+    },
+    {
+      "country": "AMR",
+      "countryName": "AMR",
+      "year": 2005,
+      "value": 34
+    },
+    {
+      "country": "WB_LI",
+      "countryName": "WB_LI",
+      "year": 2005,
+      "value": 35
+    },
+    {
+      "country": "SRB",
+      "countryName": "SRB",
+      "year": 2006,
+      "value": 46
+    },
+    {
+      "country": "THA",
+      "countryName": "THA",
+      "year": 2006,
+      "value": 25.5
+    },
+    {
+      "country": "PAN",
+      "countryName": "PAN",
+      "year": 2006,
+      "value": 35.6
+    },
+    {
+      "country": "FJI",
+      "countryName": "FJI",
+      "year": 2006,
+      "value": 31.8
+    },
+    {
+      "country": "TUN",
+      "countryName": "TUN",
+      "year": 2006,
+      "value": 36.7
+    },
+    {
+      "country": "GNB",
+      "countryName": "GNB",
+      "year": 2006,
+      "value": 39
+    },
+    {
+      "country": "POL",
+      "countryName": "POL",
+      "year": 2006,
+      "value": 46
+    },
+    {
+      "country": "DOM",
+      "countryName": "DOM",
+      "year": 2006,
+      "value": 47.2
+    },
+    {
+      "country": "TCD",
+      "countryName": "TCD",
+      "year": 2006,
+      "value": 39.6
+    },
+    {
+      "country": "GIN",
+      "countryName": "GIN",
+      "year": 2006,
+      "value": 41.7
+    },
+    {
+      "country": "KEN",
+      "countryName": "KEN",
+      "year": 2006,
+      "value": 36.7
+    },
+    {
+      "country": "LBN",
+      "countryName": "LBN",
+      "year": 2006,
+      "value": 36.2
+    },
+    {
+      "country": "WSM",
+      "countryName": "WSM",
+      "year": 2006,
+      "value": 34.7
+    },
+    {
+      "country": "CHE",
+      "countryName": "CHE",
+      "year": 2006,
+      "value": 24.1
+    },
+    {
+      "country": "WPR",
+      "countryName": "WPR",
+      "year": 2006,
+      "value": 30.14132083
+    },
+    {
+      "country": "TUV",
+      "countryName": "TUV",
+      "year": 2006,
+      "value": 43.3
+    },
+    {
+      "country": "WPR",
+      "countryName": "WPR",
+      "year": 2006,
+      "value": 32.14904368
+    },
+    {
+      "country": "UKR",
+      "countryName": "UKR",
+      "year": 2006,
+      "value": 49.4
+    },
+    {
+      "country": "SWE",
+      "countryName": "SWE",
+      "year": 2006,
+      "value": 37.6
+    },
+    {
+      "country": "HRV",
+      "countryName": "HRV",
+      "year": 2006,
+      "value": 46.5
+    },
+    {
+      "country": "AGO",
+      "countryName": "AGO",
+      "year": 2006,
+      "value": 39
+    },
+    {
+      "country": "SWZ",
+      "countryName": "SWZ",
+      "year": 2006,
+      "value": 44.3
+    },
+    {
+      "country": "BTN",
+      "countryName": "BTN",
+      "year": 2006,
+      "value": 39.3
+    },
+    {
+      "country": "DJI",
+      "countryName": "DJI",
+      "year": 2006,
+      "value": 37.1
+    },
+    {
+      "country": "JAM",
+      "countryName": "JAM",
+      "year": 2006,
+      "value": 42.6
+    },
+    {
+      "country": "BRN",
+      "countryName": "BRN",
+      "year": 2006,
+      "value": 42.7
+    },
+    {
+      "country": "UNSDG_AUSTRALIANEWZEALAND",
+      "countryName": "UNSDG_AUSTRALIANEWZEALAND",
+      "year": 2006,
+      "value": 30.2
+    },
+    {
+      "country": "KIR",
+      "countryName": "KIR",
+      "year": 2006,
+      "value": 31.5
+    },
+    {
+      "country": "EGY",
+      "countryName": "EGY",
+      "year": 2006,
+      "value": 41.6
+    },
+    {
+      "country": "NOR",
+      "countryName": "NOR",
+      "year": 2006,
+      "value": 30.8
+    },
+    {
+      "country": "RWA",
+      "countryName": "RWA",
+      "year": 2006,
+      "value": 32.9
+    },
+    {
+      "country": "CYP",
+      "countryName": "CYP",
+      "year": 2006,
+      "value": 30.4
+    },
+    {
+      "country": "EMR",
+      "countryName": "EMR",
+      "year": 2006,
+      "value": 39.9
+    },
+    {
+      "country": "SLE",
+      "countryName": "SLE",
+      "year": 2006,
+      "value": 43.9
+    },
+    {
+      "country": "DNK",
+      "countryName": "DNK",
+      "year": 2006,
+      "value": 34.8
+    },
+    {
+      "country": "CRI",
+      "countryName": "CRI",
+      "year": 2006,
+      "value": 36.2
+    },
+    {
+      "country": "JPN",
+      "countryName": "JPN",
+      "year": 2006,
+      "value": 26.2
+    },
+    {
+      "country": "KAZ",
+      "countryName": "KAZ",
+      "year": 2006,
+      "value": 41
+    },
+    {
+      "country": "MDV",
+      "countryName": "MDV",
+      "year": 2006,
+      "value": 32
+    },
+    {
+      "country": "NPL",
+      "countryName": "NPL",
+      "year": 2006,
+      "value": 33.6
+    },
+    {
+      "country": "BTN",
+      "countryName": "BTN",
+      "year": 2006,
+      "value": 39.8
+    },
+    {
+      "country": "FSM",
+      "countryName": "FSM",
+      "year": 2006,
+      "value": 31.6
+    },
+    {
+      "country": "KEN",
+      "countryName": "KEN",
+      "year": 2006,
+      "value": 37.3
+    },
+    {
+      "country": "ARM",
+      "countryName": "ARM",
+      "year": 2006,
+      "value": 44.7
+    },
+    {
+      "country": "GRD",
+      "countryName": "GRD",
+      "year": 2006,
+      "value": 44.6
+    },
+    {
+      "country": "UNSDG_WESTERNASIANORTHERNAFR",
+      "countryName": "UNSDG_WESTERNASIANORTHERNAFR",
+      "year": 2007,
+      "value": 36.3
+    },
+    {
+      "country": "CHE",
+      "countryName": "CHE",
+      "year": 2007,
+      "value": 33.1
+    },
+    {
+      "country": "THA",
+      "countryName": "THA",
+      "year": 2007,
+      "value": 27.9
+    },
+    {
+      "country": "MRT",
+      "countryName": "MRT",
+      "year": 2007,
+      "value": 40.2
+    },
+    {
+      "country": "CIV",
+      "countryName": "CIV",
+      "year": 2007,
+      "value": 39.1
+    },
+    {
+      "country": "MLT",
+      "countryName": "MLT",
+      "year": 2007,
+      "value": 29.2
+    },
+    {
+      "country": "VEN",
+      "countryName": "VEN",
+      "year": 2007,
+      "value": 37.9
+    },
+    {
+      "country": "WB_HI",
+      "countryName": "WB_HI",
+      "year": 2007,
+      "value": 38.5
+    },
+    {
+      "country": "TLS",
+      "countryName": "TLS",
+      "year": 2007,
+      "value": 33.2
+    },
+    {
+      "country": "ATG",
+      "countryName": "ATG",
+      "year": 2007,
+      "value": 41.1
+    },
+    {
+      "country": "YEM",
+      "countryName": "YEM",
+      "year": 2007,
+      "value": 29
+    },
+    {
+      "country": "LBY",
+      "countryName": "LBY",
+      "year": 2007,
+      "value": 44.6
+    },
+    {
+      "country": "SWE",
+      "countryName": "SWE",
+      "year": 2007,
+      "value": 37.3
+    },
+    {
+      "country": "DZA",
+      "countryName": "DZA",
+      "year": 2007,
+      "value": 37.6
+    },
+    {
+      "country": "AUS",
+      "countryName": "AUS",
+      "year": 2007,
+      "value": 26
+    },
+    {
+      "country": "UNSDG_EUROPENORTHERNAMR",
+      "countryName": "UNSDG_EUROPENORTHERNAMR",
+      "year": 2007,
+      "value": 38
+    },
+    {
+      "country": "CIV",
+      "countryName": "CIV",
+      "year": 2007,
+      "value": 37.4
+    },
+    {
+      "country": "COG",
+      "countryName": "COG",
+      "year": 2007,
+      "value": 41
+    },
+    {
+      "country": "LBR",
+      "countryName": "LBR",
+      "year": 2007,
+      "value": 41.8
+    },
+    {
+      "country": "TUN",
+      "countryName": "TUN",
+      "year": 2007,
+      "value": 36.4
+    },
+    {
+      "country": "MDG",
+      "countryName": "MDG",
+      "year": 2007,
+      "value": 41.4
+    },
+    {
+      "country": "COL",
+      "countryName": "COL",
+      "year": 2007,
+      "value": 31.9
+    },
+    {
+      "country": "KOR",
+      "countryName": "KOR",
+      "year": 2007,
+      "value": 28.7
+    },
+    {
+      "country": "PNG",
+      "countryName": "PNG",
+      "year": 2007,
+      "value": 22.5
+    },
+    {
+      "country": "HRV",
+      "countryName": "HRV",
+      "year": 2007,
+      "value": 46.7
+    },
+    {
+      "country": "LCA",
+      "countryName": "LCA",
+      "year": 2007,
+      "value": 38.6
+    },
+    {
+      "country": "SVK",
+      "countryName": "SVK",
+      "year": 2007,
+      "value": 47.1
+    },
+    {
+      "country": "GEO",
+      "countryName": "GEO",
+      "year": 2007,
+      "value": 43.8
+    },
+    {
+      "country": "PRK",
+      "countryName": "PRK",
+      "year": 2007,
+      "value": 28.5
+    },
+    {
+      "country": "GUY",
+      "countryName": "GUY",
+      "year": 2007,
+      "value": 38.4
+    },
+    {
+      "country": "MHL",
+      "countryName": "MHL",
+      "year": 2007,
+      "value": 30
+    },
+    {
+      "country": "BWA",
+      "countryName": "BWA",
+      "year": 2007,
+      "value": 40.2
+    },
+    {
+      "country": "ITA",
+      "countryName": "ITA",
+      "year": 2007,
+      "value": 40
+    },
+    {
+      "country": "GRD",
+      "countryName": "GRD",
+      "year": 2007,
+      "value": 43.4
+    },
+    {
+      "country": "EUR",
+      "countryName": "EUR",
+      "year": 2007,
+      "value": 40.6
+    },
+    {
+      "country": "ISR",
+      "countryName": "ISR",
+      "year": 2007,
+      "value": 31.9
+    },
+    {
+      "country": "MEX",
+      "countryName": "MEX",
+      "year": 2007,
+      "value": 36
+    },
+    {
+      "country": "GTM",
+      "countryName": "GTM",
+      "year": 2007,
+      "value": 30.3
+    },
+    {
+      "country": "ETH",
+      "countryName": "ETH",
+      "year": 2007,
+      "value": 28.2
+    },
+    {
+      "country": "TJK",
+      "countryName": "TJK",
+      "year": 2007,
+      "value": 46
+    },
+    {
+      "country": "HTI",
+      "countryName": "HTI",
+      "year": 2007,
+      "value": 37.9
+    },
+    {
+      "country": "GNQ",
+      "countryName": "GNQ",
+      "year": 2007,
+      "value": 39
+    },
+    {
+      "country": "VCT",
+      "countryName": "VCT",
+      "year": 2008,
+      "value": 38.7
+    },
+    {
+      "country": "TCD",
+      "countryName": "TCD",
+      "year": 2008,
+      "value": 39.7
+    },
+    {
+      "country": "URY",
+      "countryName": "URY",
+      "year": 2008,
+      "value": 44.7
+    },
+    {
+      "country": "BHS",
+      "countryName": "BHS",
+      "year": 2008,
+      "value": 41.3
+    },
+    {
+      "country": "CPV",
+      "countryName": "CPV",
+      "year": 2008,
+      "value": 44.8
+    },
+    {
+      "country": "COL",
+      "countryName": "COL",
+      "year": 2008,
+      "value": 32
+    },
+    {
+      "country": "HRV",
+      "countryName": "HRV",
+      "year": 2008,
+      "value": 46.9
+    },
+    {
+      "country": "EST",
+      "countryName": "EST",
+      "year": 2008,
+      "value": 35.3
+    },
+    {
+      "country": "UNSDG_CENTRALASIASOUTHERNASIA",
+      "countryName": "UNSDG_CENTRALASIASOUTHERNASIA",
+      "year": 2008,
+      "value": 32.7
+    },
+    {
+      "country": "WPR",
+      "countryName": "WPR",
+      "year": 2008,
+      "value": 28.46996188
+    },
+    {
+      "country": "CUB",
+      "countryName": "CUB",
+      "year": 2008,
+      "value": 38.4
+    },
+    {
+      "country": "COL",
+      "countryName": "COL",
+      "year": 2008,
+      "value": 31.4
+    },
+    {
+      "country": "CHN",
+      "countryName": "CHN",
+      "year": 2008,
+      "value": 31.4
+    },
+    {
+      "country": "COL",
+      "countryName": "COL",
+      "year": 2008,
+      "value": 32.5
+    },
+    {
+      "country": "BEN",
+      "countryName": "BEN",
+      "year": 2008,
+      "value": 35.1
+    },
+    {
+      "country": "BWA",
+      "countryName": "BWA",
+      "year": 2008,
+      "value": 48
+    },
+    {
+      "country": "TZA",
+      "countryName": "TZA",
+      "year": 2008,
+      "value": 38
+    },
+    {
+      "country": "AZE",
+      "countryName": "AZE",
+      "year": 2008,
+      "value": 36.7
+    },
+    {
+      "country": "ISR",
+      "countryName": "ISR",
+      "year": 2008,
+      "value": 27.3
+    },
+    {
+      "country": "TJK",
+      "countryName": "TJK",
+      "year": 2008,
+      "value": 43.5
+    },
+    {
+      "country": "NPL",
+      "countryName": "NPL",
+      "year": 2008,
+      "value": 36.4
+    },
+    {
+      "country": "USA",
+      "countryName": "USA",
+      "year": 2008,
+      "value": 33.6
+    },
+    {
+      "country": "NIU",
+      "countryName": "NIU",
+      "year": 2008,
+      "value": 34.1
+    },
+    {
+      "country": "AUT",
+      "countryName": "AUT",
+      "year": 2008,
+      "value": 36.8
+    },
+    {
+      "country": "AMR",
+      "countryName": "AMR",
+      "year": 2008,
+      "value": 37.3
+    },
+    {
+      "country": "BHS",
+      "countryName": "BHS",
+      "year": 2008,
+      "value": 44.5
+    },
+    {
+      "country": "ITA",
+      "countryName": "ITA",
+      "year": 2008,
+      "value": 33.4
+    },
+    {
+      "country": "UNSDG_OCEANIAexAUSNZL",
+      "countryName": "UNSDG_OCEANIAexAUSNZL",
+      "year": 2008,
+      "value": 26.6
+    },
+    {
+      "country": "NLD",
+      "countryName": "NLD",
+      "year": 2008,
+      "value": 31.4
+    },
+    {
+      "country": "MNE",
+      "countryName": "MNE",
+      "year": 2008,
+      "value": 45
+    },
+    {
+      "country": "DEU",
+      "countryName": "DEU",
+      "year": 2008,
+      "value": 30.3
+    },
+    {
+      "country": "BFA",
+      "countryName": "BFA",
+      "year": 2008,
+      "value": 33.1
+    },
+    {
+      "country": "ISR",
+      "countryName": "ISR",
+      "year": 2008,
+      "value": 36.2
+    },
+    {
+      "country": "TKM",
+      "countryName": "TKM",
+      "year": 2008,
+      "value": 40.2
+    },
+    {
+      "country": "SYC",
+      "countryName": "SYC",
+      "year": 2009,
+      "value": 50.9
+    },
+    {
+      "country": "CYP",
+      "countryName": "CYP",
+      "year": 2009,
+      "value": 34.3
+    },
+    {
+      "country": "PAK",
+      "countryName": "PAK",
+      "year": 2009,
+      "value": 42.1
+    },
+    {
+      "country": "TLS",
+      "countryName": "TLS",
+      "year": 2009,
+      "value": 33.9
+    },
+    {
+      "country": "KIR",
+      "countryName": "KIR",
+      "year": 2009,
+      "value": 32.3
+    },
+    {
+      "country": "NER",
+      "countryName": "NER",
+      "year": 2009,
+      "value": 43.7
+    },
+    {
+      "country": "CAN",
+      "countryName": "CAN",
+      "year": 2009,
+      "value": 24.9
+    },
+    {
+      "country": "MNE",
+      "countryName": "MNE",
+      "year": 2009,
+      "value": 49.2
+    },
+    {
+      "country": "BHS",
+      "countryName": "BHS",
+      "year": 2009,
+      "value": 44.7
+    },
+    {
+      "country": "ECU",
+      "countryName": "ECU",
+      "year": 2009,
+      "value": 25.8
+    },
+    {
+      "country": "PHL",
+      "countryName": "PHL",
+      "year": 2009,
+      "value": 34.5
+    },
+    {
+      "country": "PER",
+      "countryName": "PER",
+      "year": 2009,
+      "value": 20.4
+    },
+    {
+      "country": "LAO",
+      "countryName": "LAO",
+      "year": 2009,
+      "value": 26.7
+    },
+    {
+      "country": "MMR",
+      "countryName": "MMR",
+      "year": 2009,
+      "value": 34.8
+    },
+    {
+      "country": "OMN",
+      "countryName": "OMN",
+      "year": 2009,
+      "value": 49.5
+    },
+    {
+      "country": "KHM",
+      "countryName": "KHM",
+      "year": 2009,
+      "value": 22.7
+    },
+    {
+      "country": "TKL",
+      "countryName": "TKL",
+      "year": 2009,
+      "value": 31.9
+    },
+    {
+      "country": "ZAF",
+      "countryName": "ZAF",
+      "year": 2009,
+      "value": 45.2
+    },
+    {
+      "country": "AFR",
+      "countryName": "AFR",
+      "year": 2009,
+      "value": 38.4
+    },
+    {
+      "country": "PRK",
+      "countryName": "PRK",
+      "year": 2009,
+      "value": 26.9
+    },
+    {
+      "country": "YEM",
+      "countryName": "YEM",
+      "year": 2009,
+      "value": 30
+    },
+    {
+      "country": "GRD",
+      "countryName": "GRD",
+      "year": 2009,
+      "value": 46.8
+    },
+    {
+      "country": "LUX",
+      "countryName": "LUX",
+      "year": 2009,
+      "value": 37.9
+    },
+    {
+      "country": "FRA",
+      "countryName": "FRA",
+      "year": 2009,
+      "value": 32.1
+    },
+    {
+      "country": "ARM",
+      "countryName": "ARM",
+      "year": 2009,
+      "value": 46
+    },
+    {
+      "country": "MKD",
+      "countryName": "MKD",
+      "year": 2009,
+      "value": 49.2
+    },
+    {
+      "country": "MYS",
+      "countryName": "MYS",
+      "year": 2009,
+      "value": 41.8
+    },
+    {
+      "country": "BLR",
+      "countryName": "BLR",
+      "year": 2009,
+      "value": 46.9
+    },
+    {
+      "country": "DNK",
+      "countryName": "DNK",
+      "year": 2009,
+      "value": 48.3
+    },
+    {
+      "country": "TKL",
+      "countryName": "TKL",
+      "year": 2009,
+      "value": 35.3
+    },
+    {
+      "country": "SSD",
+      "countryName": "SSD",
+      "year": 2009,
+      "value": 37.1
+    },
+    {
+      "country": "PSE",
+      "countryName": "PSE",
+      "year": 2009,
+      "value": 40.2
+    },
+    {
+      "country": "KEN",
+      "countryName": "KEN",
+      "year": 2009,
+      "value": 36.4
+    },
+    {
+      "country": "SDN",
+      "countryName": "SDN",
+      "year": 2009,
+      "value": 43.3
+    },
+    {
+      "country": "LTU",
+      "countryName": "LTU",
+      "year": 2009,
+      "value": 58.3
+    },
+    {
+      "country": "ALB",
+      "countryName": "ALB",
+      "year": 2009,
+      "value": 43.2
+    },
+    {
+      "country": "USA",
+      "countryName": "USA",
+      "year": 2010,
+      "value": 33.7
+    },
+    {
+      "country": "BGR",
+      "countryName": "BGR",
+      "year": 2010,
+      "value": 49.1
+    },
+    {
+      "country": "TZA",
+      "countryName": "TZA",
+      "year": 2010,
+      "value": 35.5
+    },
+    {
+      "country": "GUY",
+      "countryName": "GUY",
+      "year": 2010,
+      "value": 40.8
+    },
+    {
+      "country": "BOL",
+      "countryName": "BOL",
+      "year": 2010,
+      "value": 27.4
+    },
+    {
+      "country": "COL",
+      "countryName": "COL",
+      "year": 2010,
+      "value": 32.5
+    },
+    {
+      "country": "SAU",
+      "countryName": "SAU",
+      "year": 2010,
+      "value": 34.7
+    },
+    {
+      "country": "IRN",
+      "countryName": "IRN",
+      "year": 2010,
+      "value": 30.1
+    },
+    {
+      "country": "ALB",
+      "countryName": "ALB",
+      "year": 2010,
+      "value": 40
+    },
+    {
+      "country": "SEAR",
+      "countryName": "SEAR",
+      "year": 2010,
+      "value": 31.307077408
+    },
+    {
+      "country": "AUS",
+      "countryName": "AUS",
+      "year": 2010,
+      "value": 29.5
+    },
+    {
+      "country": "HRV",
+      "countryName": "HRV",
+      "year": 2010,
+      "value": 44.4
+    },
+    {
+      "country": "PRK",
+      "countryName": "PRK",
+      "year": 2010,
+      "value": 26.9
+    },
+    {
+      "country": "NOR",
+      "countryName": "NOR",
+      "year": 2010,
+      "value": 29.5
+    },
+    {
+      "country": "BRA",
+      "countryName": "BRA",
+      "year": 2010,
+      "value": 44.8
+    },
+    {
+      "country": "UNSDG_EUROPENORTHERNAMR",
+      "countryName": "UNSDG_EUROPENORTHERNAMR",
+      "year": 2010,
+      "value": 33.8
+    },
+    {
+      "country": "TUV",
+      "countryName": "TUV",
+      "year": 2010,
+      "value": 43.9
+    },
+    {
+      "country": "LTU",
+      "countryName": "LTU",
+      "year": 2010,
+      "value": 51
+    },
+    {
+      "country": "ZMB",
+      "countryName": "ZMB",
+      "year": 2010,
+      "value": 37.9
+    },
+    {
+      "country": "AND",
+      "countryName": "AND",
+      "year": 2010,
+      "value": 39.2
+    },
+    {
+      "country": "BDI",
+      "countryName": "BDI",
+      "year": 2010,
+      "value": 36.2
+    },
+    {
+      "country": "NPL",
+      "countryName": "NPL",
+      "year": 2010,
+      "value": 39.2
+    },
+    {
+      "country": "SLE",
+      "countryName": "SLE",
+      "year": 2010,
+      "value": 44.4
+    },
+    {
+      "country": "JPN",
+      "countryName": "JPN",
+      "year": 2010,
+      "value": 32.6
+    },
+    {
+      "country": "KNA",
+      "countryName": "KNA",
+      "year": 2010,
+      "value": 45.2
+    },
+    {
+      "country": "UZB",
+      "countryName": "UZB",
+      "year": 2010,
+      "value": 39.3
+    },
+    {
+      "country": "SLE",
+      "countryName": "SLE",
+      "year": 2010,
+      "value": 41
+    },
+    {
+      "country": "TUN",
+      "countryName": "TUN",
+      "year": 2010,
+      "value": 34.6
+    },
+    {
+      "country": "BRB",
+      "countryName": "BRB",
+      "year": 2010,
+      "value": 40
+    },
+    {
+      "country": "NLD",
+      "countryName": "NLD",
+      "year": 2010,
+      "value": 30.7
+    },
+    {
+      "country": "LUX",
+      "countryName": "LUX",
+      "year": 2010,
+      "value": 37.3
+    },
+    {
+      "country": "JOR",
+      "countryName": "JOR",
+      "year": 2010,
+      "value": 38.5
+    },
+    {
+      "country": "BGR",
+      "countryName": "BGR",
+      "year": 2010,
+      "value": 41
+    },
+    {
+      "country": "KAZ",
+      "countryName": "KAZ",
+      "year": 2011,
+      "value": 40.2
+    },
+    {
+      "country": "CRI",
+      "countryName": "CRI",
+      "year": 2011,
+      "value": 38.9
+    },
+    {
+      "country": "CPV",
+      "countryName": "CPV",
+      "year": 2011,
+      "value": 48
+    },
+    {
+      "country": "CIV",
+      "countryName": "CIV",
+      "year": 2011,
+      "value": 37.7
+    },
+    {
+      "country": "FIN",
+      "countryName": "FIN",
+      "year": 2011,
+      "value": 33.3
+    },
+    {
+      "country": "BRB",
+      "countryName": "BRB",
+      "year": 2011,
+      "value": 41.3
+    },
+    {
+      "country": "WSM",
+      "countryName": "WSM",
+      "year": 2011,
+      "value": 34
+    },
+    {
+      "country": "URY",
+      "countryName": "URY",
+      "year": 2011,
+      "value": 42.2
+    },
+    {
+      "country": "TUR",
+      "countryName": "TUR",
+      "year": 2011,
+      "value": 34.7
+    },
+    {
+      "country": "KGZ",
+      "countryName": "KGZ",
+      "year": 2011,
+      "value": 39.4
+    },
+    {
+      "country": "BDI",
+      "countryName": "BDI",
+      "year": 2011,
+      "value": 35.9
+    },
+    {
+      "country": "WPR",
+      "countryName": "WPR",
+      "year": 2011,
+      "value": 28.47467363
+    },
+    {
+      "country": "UKR",
+      "countryName": "UKR",
+      "year": 2011,
+      "value": 49.5
+    },
+    {
+      "country": "SLV",
+      "countryName": "SLV",
+      "year": 2011,
+      "value": 32.3
+    },
+    {
+      "country": "SYR",
+      "countryName": "SYR",
+      "year": 2011,
+      "value": 43
+    },
+    {
+      "country": "TUV",
+      "countryName": "TUV",
+      "year": 2011,
+      "value": 45.6
+    },
+    {
+      "country": "UNSDG_WESTERNASIANORTHERNAFR",
+      "countryName": "UNSDG_WESTERNASIANORTHERNAFR",
+      "year": 2011,
+      "value": 37.9
+    },
+    {
+      "country": "PER",
+      "countryName": "PER",
+      "year": 2011,
+      "value": 19.8
+    },
+    {
+      "country": "BFA",
+      "countryName": "BFA",
+      "year": 2011,
+      "value": 32.8
+    },
+    {
+      "country": "NAM",
+      "countryName": "NAM",
+      "year": 2011,
+      "value": 46.3
+    },
+    {
+      "country": "TJK",
+      "countryName": "TJK",
+      "year": 2011,
+      "value": 43.8
+    },
+    {
+      "country": "SEN",
+      "countryName": "SEN",
+      "year": 2011,
+      "value": 42.9
+    },
+    {
+      "country": "CMR",
+      "countryName": "CMR",
+      "year": 2011,
+      "value": 35.7
+    },
+    {
+      "country": "MKD",
+      "countryName": "MKD",
+      "year": 2011,
+      "value": 45.2
+    },
+    {
+      "country": "DNK",
+      "countryName": "DNK",
+      "year": 2011,
+      "value": 47.7
+    },
+    {
+      "country": "ARG",
+      "countryName": "ARG",
+      "year": 2011,
+      "value": 49.8
+    },
+    {
+      "country": "AFG",
+      "countryName": "AFG",
+      "year": 2011,
+      "value": 35.2
+    },
+    {
+      "country": "LKA",
+      "countryName": "LKA",
+      "year": 2011,
+      "value": 33.6
+    },
+    {
+      "country": "PSE",
+      "countryName": "PSE",
+      "year": 2011,
+      "value": 40.7
+    },
+    {
+      "country": "QAT",
+      "countryName": "QAT",
+      "year": 2011,
+      "value": 40.7
+    },
+    {
+      "country": "NZL",
+      "countryName": "NZL",
+      "year": 2011,
+      "value": 29.4
+    },
+    {
+      "country": "UNSDG_SUBSAHARANAFRICA",
+      "countryName": "UNSDG_SUBSAHARANAFRICA",
+      "year": 2011,
+      "value": 38.3
+    },
+    {
+      "country": "AUT",
+      "countryName": "AUT",
+      "year": 2011,
+      "value": 38.6
+    },
+    {
+      "country": "MLI",
+      "countryName": "MLI",
+      "year": 2011,
+      "value": 32.2
+    },
+    {
+      "country": "DOM",
+      "countryName": "DOM",
+      "year": 2011,
+      "value": 48.6
+    },
+    {
+      "country": "MYS",
+      "countryName": "MYS",
+      "year": 2011,
+      "value": 41.9
+    },
+    {
+      "country": "LBN",
+      "countryName": "LBN",
+      "year": 2012,
+      "value": 39.2
+    },
+    {
+      "country": "WB_HI",
+      "countryName": "WB_HI",
+      "year": 2012,
+      "value": 29
+    },
+    {
+      "country": "LTU",
+      "countryName": "LTU",
+      "year": 2012,
+      "value": 57.2
+    },
+    {
+      "country": "SWE",
+      "countryName": "SWE",
+      "year": 2012,
+      "value": 29.1
+    },
+    {
+      "country": "WPR",
+      "countryName": "WPR",
+      "year": 2012,
+      "value": 32.6308012
+    },
+    {
+      "country": "POL",
+      "countryName": "POL",
+      "year": 2012,
+      "value": 47.3
+    },
+    {
+      "country": "MMR",
+      "countryName": "MMR",
+      "year": 2012,
+      "value": 36.5
+    },
+    {
+      "country": "RUS",
+      "countryName": "RUS",
+      "year": 2012,
+      "value": 44.6
+    },
+    {
+      "country": "MRT",
+      "countryName": "MRT",
+      "year": 2012,
+      "value": 39.4
+    },
+    {
+      "country": "GNB",
+      "countryName": "GNB",
+      "year": 2012,
+      "value": 39.4
+    },
+    {
+      "country": "PNG",
+      "countryName": "PNG",
+      "year": 2012,
+      "value": 23.1
+    },
+    {
+      "country": "NGA",
+      "countryName": "NGA",
+      "year": 2012,
+      "value": 34.2
+    },
+    {
+      "country": "MLT",
+      "countryName": "MLT",
+      "year": 2012,
+      "value": 27.3
+    },
+    {
+      "country": "BHR",
+      "countryName": "BHR",
+      "year": 2012,
+      "value": 40
+    },
+    {
+      "country": "NER",
+      "countryName": "NER",
+      "year": 2012,
+      "value": 43.4
+    },
+    {
+      "country": "KWT",
+      "countryName": "KWT",
+      "year": 2012,
+      "value": 43
+    },
+    {
+      "country": "KGZ",
+      "countryName": "KGZ",
+      "year": 2012,
+      "value": 42.5
+    },
+    {
+      "country": "GAB",
+      "countryName": "GAB",
+      "year": 2012,
+      "value": 38.3
+    },
+    {
+      "country": "SLE",
+      "countryName": "SLE",
+      "year": 2012,
+      "value": 40.5
+    },
+    {
+      "country": "MHL",
+      "countryName": "MHL",
+      "year": 2012,
+      "value": 30
+    },
+    {
+      "country": "JAM",
+      "countryName": "JAM",
+      "year": 2012,
+      "value": 46.4
+    },
+    {
+      "country": "ISR",
+      "countryName": "ISR",
+      "year": 2012,
+      "value": 30.6
+    },
+    {
+      "country": "SLV",
+      "countryName": "SLV",
+      "year": 2012,
+      "value": 32.5
+    },
+    {
+      "country": "ATG",
+      "countryName": "ATG",
+      "year": 2012,
+      "value": 41.7
+    },
+    {
+      "country": "KNA",
+      "countryName": "KNA",
+      "year": 2012,
+      "value": 44.5
+    },
+    {
+      "country": "COL",
+      "countryName": "COL",
+      "year": 2012,
+      "value": 32.2
+    },
+    {
+      "country": "TJK",
+      "countryName": "TJK",
+      "year": 2012,
+      "value": 48.1
+    },
+    {
+      "country": "COD",
+      "countryName": "COD",
+      "year": 2012,
+      "value": 33.5
+    },
+    {
+      "country": "TCD",
+      "countryName": "TCD",
+      "year": 2012,
+      "value": 37.2
+    },
+    {
+      "country": "VEN",
+      "countryName": "VEN",
+      "year": 2012,
+      "value": 38.7
+    },
+    {
+      "country": "STP",
+      "countryName": "STP",
+      "year": 2012,
+      "value": 47.8
+    },
+    {
+      "country": "LVA",
+      "countryName": "LVA",
+      "year": 2012,
+      "value": 40.1
+    },
+    {
+      "country": "IRL",
+      "countryName": "IRL",
+      "year": 2012,
+      "value": 40.3
+    },
+    {
+      "country": "ETH",
+      "countryName": "ETH",
+      "year": 2012,
+      "value": 29.3
+    },
+    {
+      "country": "NLD",
+      "countryName": "NLD",
+      "year": 2012,
+      "value": 29.7
+    },
+    {
+      "country": "LKA",
+      "countryName": "LKA",
+      "year": 2012,
+      "value": 34.2
+    },
+    {
+      "country": "ZMB",
+      "countryName": "ZMB",
+      "year": 2012,
+      "value": 34.5
+    },
+    {
+      "country": "UNSDG_CENTRALASIASOUTHERNASIA",
+      "countryName": "UNSDG_CENTRALASIASOUTHERNASIA",
+      "year": 2012,
+      "value": 32.2
+    },
+    {
+      "country": "LSO",
+      "countryName": "LSO",
+      "year": 2012,
+      "value": 46.7
+    },
+    {
+      "country": "KAZ",
+      "countryName": "KAZ",
+      "year": 2012,
+      "value": 41.9
+    },
+    {
+      "country": "FJI",
+      "countryName": "FJI",
+      "year": 2012,
+      "value": 36.1
+    },
+    {
+      "country": "MDG",
+      "countryName": "MDG",
+      "year": 2012,
+      "value": 38.3
+    },
+    {
+      "country": "TGO",
+      "countryName": "TGO",
+      "year": 2013,
+      "value": 37
+    },
+    {
+      "country": "TON",
+      "countryName": "TON",
+      "year": 2013,
+      "value": 40.5
+    },
+    {
+      "country": "DNK",
+      "countryName": "DNK",
+      "year": 2013,
+      "value": 46.7
+    },
+    {
+      "country": "AND",
+      "countryName": "AND",
+      "year": 2013,
+      "value": 33.2
+    },
+    {
+      "country": "TKL",
+      "countryName": "TKL",
+      "year": 2013,
+      "value": 34.2
+    },
+    {
+      "country": "GIN",
+      "countryName": "GIN",
+      "year": 2013,
+      "value": 43.4
+    },
+    {
+      "country": "DJI",
+      "countryName": "DJI",
+      "year": 2013,
+      "value": 35.3
+    },
+    {
+      "country": "CIV",
+      "countryName": "CIV",
+      "year": 2013,
+      "value": 37.6
+    },
+    {
+      "country": "UZB",
+      "countryName": "UZB",
+      "year": 2013,
+      "value": 41.2
+    },
+    {
+      "country": "UNSDG_WESTERNASIANORTHERNAFR",
+      "countryName": "UNSDG_WESTERNASIANORTHERNAFR",
+      "year": 2013,
+      "value": 39
+    },
+    {
+      "country": "MEX",
+      "countryName": "MEX",
+      "year": 2013,
+      "value": 35
+    },
+    {
+      "country": "CUB",
+      "countryName": "CUB",
+      "year": 2013,
+      "value": 38.5
+    },
+    {
+      "country": "CRI",
+      "countryName": "CRI",
+      "year": 2013,
+      "value": 40.8
+    },
+    {
+      "country": "ROU",
+      "countryName": "ROU",
+      "year": 2013,
+      "value": 47.7
+    },
+    {
+      "country": "VCT",
+      "countryName": "VCT",
+      "year": 2013,
+      "value": 41
+    },
+    {
+      "country": "COG",
+      "countryName": "COG",
+      "year": 2013,
+      "value": 40.8
+    },
+    {
+      "country": "DEU",
+      "countryName": "DEU",
+      "year": 2013,
+      "value": 27.7
+    },
+    {
+      "country": "BRA",
+      "countryName": "BRA",
+      "year": 2013,
+      "value": 45.8
+    },
+    {
+      "country": "UNSDG_SUBSAHARANAFRICA",
+      "countryName": "UNSDG_SUBSAHARANAFRICA",
+      "year": 2013,
+      "value": 36.7
+    },
+    {
+      "country": "COK",
+      "countryName": "COK",
+      "year": 2013,
+      "value": 42
+    },
+    {
+      "country": "BHR",
+      "countryName": "BHR",
+      "year": 2013,
+      "value": 40
+    },
+    {
+      "country": "TKL",
+      "countryName": "TKL",
+      "year": 2013,
+      "value": 37.9
+    },
+    {
+      "country": "AZE",
+      "countryName": "AZE",
+      "year": 2013,
+      "value": 40.3
+    },
+    {
+      "country": "SWE",
+      "countryName": "SWE",
+      "year": 2013,
+      "value": 34.1
+    },
+    {
+      "country": "DOM",
+      "countryName": "DOM",
+      "year": 2013,
+      "value": 48.7
+    },
+    {
+      "country": "MUS",
+      "countryName": "MUS",
+      "year": 2013,
+      "value": 34.9
+    },
+    {
+      "country": "NRU",
+      "countryName": "NRU",
+      "year": 2013,
+      "value": 39.3
+    },
+    {
+      "country": "PAN",
+      "countryName": "PAN",
+      "year": 2013,
+      "value": 35.4
+    },
+    {
+      "country": "MHL",
+      "countryName": "MHL",
+      "year": 2013,
+      "value": 31
+    },
+    {
+      "country": "LAO",
+      "countryName": "LAO",
+      "year": 2013,
+      "value": 30.3
+    },
+    {
+      "country": "NOR",
+      "countryName": "NOR",
+      "year": 2013,
+      "value": 38.4
+    },
+    {
+      "country": "LUX",
+      "countryName": "LUX",
+      "year": 2013,
+      "value": 28.4
+    },
+    {
+      "country": "NER",
+      "countryName": "NER",
+      "year": 2013,
+      "value": 43.4
+    },
+    {
+      "country": "UNSDG_EASTERNASIASOUTHEASTERNASIA",
+      "countryName": "UNSDG_EASTERNASIASOUTHEASTERNASIA",
+      "year": 2013,
+      "value": 28.2
+    },
+    {
+      "country": "TKM",
+      "countryName": "TKM",
+      "year": 2014,
+      "value": 36.9
+    },
+    {
+      "country": "CMR",
+      "countryName": "CMR",
+      "year": 2014,
+      "value": 36.5
+    },
+    {
+      "country": "TTO",
+      "countryName": "TTO",
+      "year": 2014,
+      "value": 42.9
+    },
+    {
+      "country": "HTI",
+      "countryName": "HTI",
+      "year": 2014,
+      "value": 42.3
+    },
+    {
+      "country": "BHS",
+      "countryName": "BHS",
+      "year": 2014,
+      "value": 42.9
+    },
+    {
+      "country": "BHR",
+      "countryName": "BHR",
+      "year": 2014,
+      "value": 39
+    },
+    {
+      "country": "JPN",
+      "countryName": "JPN",
+      "year": 2014,
+      "value": 24
+    },
+    {
+      "country": "BTN",
+      "countryName": "BTN",
+      "year": 2014,
+      "value": 42.2
+    },
+    {
+      "country": "ALB",
+      "countryName": "ALB",
+      "year": 2014,
+      "value": 40.3
+    },
+    {
+      "country": "KIR",
+      "countryName": "KIR",
+      "year": 2014,
+      "value": 38
+    },
+    {
+      "country": "KAZ",
+      "countryName": "KAZ",
+      "year": 2014,
+      "value": 42.9
+    },
+    {
+      "country": "BRN",
+      "countryName": "BRN",
+      "year": 2014,
+      "value": 44.1
+    },
+    {
+      "country": "AFG",
+      "countryName": "AFG",
+      "year": 2014,
+      "value": 39
+    },
+    {
+      "country": "MOZ",
+      "countryName": "MOZ",
+      "year": 2014,
+      "value": 42.7
+    },
+    {
+      "country": "BIH",
+      "countryName": "BIH",
+      "year": 2014,
+      "value": 46.5
+    },
+    {
+      "country": "AND",
+      "countryName": "AND",
+      "year": 2014,
+      "value": 27.7
+    },
+    {
+      "country": "FSM",
+      "countryName": "FSM",
+      "year": 2014,
+      "value": 32.1
+    },
+    {
+      "country": "CAN",
+      "countryName": "CAN",
+      "year": 2014,
+      "value": 21.3
+    },
+    {
+      "country": "DMA",
+      "countryName": "DMA",
+      "year": 2014,
+      "value": 50.2
+    },
+    {
+      "country": "NRU",
+      "countryName": "NRU",
+      "year": 2014,
+      "value": 36.7
+    },
+    {
+      "country": "GTM",
+      "countryName": "GTM",
+      "year": 2014,
+      "value": 31.7
+    },
+    {
+      "country": "CAF",
+      "countryName": "CAF",
+      "year": 2014,
+      "value": 42.5
+    },
+    {
+      "country": "YEM",
+      "countryName": "YEM",
+      "year": 2014,
+      "value": 28.1
+    },
+    {
+      "country": "NPL",
+      "countryName": "NPL",
+      "year": 2015,
+      "value": 39.3
+    },
+    {
+      "country": "UNSDG_CENTRALASIASOUTHERNASIA",
+      "countryName": "UNSDG_CENTRALASIASOUTHERNASIA",
+      "year": 2015,
+      "value": 32.9
+    },
+    {
+      "country": "NZL",
+      "countryName": "NZL",
+      "year": 2015,
+      "value": 34.8
+    },
+    {
+      "country": "SGP",
+      "countryName": "SGP",
+      "year": 2015,
+      "value": 28.9
+    },
+    {
+      "country": "WB_UMI",
+      "countryName": "WB_UMI",
+      "year": 2015,
+      "value": 34.5
+    },
+    {
+      "country": "NIC",
+      "countryName": "NIC",
+      "year": 2015,
+      "value": 34.6
+    },
+    {
+      "country": "CMR",
+      "countryName": "CMR",
+      "year": 2015,
+      "value": 35.3
+    },
+    {
+      "country": "OMN",
+      "countryName": "OMN",
+      "year": 2015,
+      "value": 46.5
+    },
+    {
+      "country": "LTU",
+      "countryName": "LTU",
+      "year": 2015,
+      "value": 43
+    },
+    {
+      "country": "LBN",
+      "countryName": "LBN",
+      "year": 2015,
+      "value": 35.2
+    },
+    {
+      "country": "ISL",
+      "countryName": "ISL",
+      "year": 2015,
+      "value": 29.4
+    },
+    {
+      "country": "BIH",
+      "countryName": "BIH",
+      "year": 2015,
+      "value": 44.4
+    },
+    {
+      "country": "LUX",
+      "countryName": "LUX",
+      "year": 2015,
+      "value": 26.9
+    },
+    {
+      "country": "BRB",
+      "countryName": "BRB",
+      "year": 2015,
+      "value": 42.8
+    },
+    {
+      "country": "CRI",
+      "countryName": "CRI",
+      "year": 2015,
+      "value": 40.3
+    },
+    {
+      "country": "WB_LI",
+      "countryName": "WB_LI",
+      "year": 2015,
+      "value": 34.8
+    },
+    {
+      "country": "VUT",
+      "countryName": "VUT",
+      "year": 2015,
+      "value": 36.7
+    },
+    {
+      "country": "JOR",
+      "countryName": "JOR",
+      "year": 2015,
+      "value": 39.7
+    },
+    {
+      "country": "PNG",
+      "countryName": "PNG",
+      "year": 2015,
+      "value": 24
+    },
+    {
+      "country": "VCT",
+      "countryName": "VCT",
+      "year": 2015,
+      "value": 37.3
+    },
+    {
+      "country": "UNSDG_SUBSAHARANAFRICA",
+      "countryName": "UNSDG_SUBSAHARANAFRICA",
+      "year": 2015,
+      "value": 36.3
+    },
+    {
+      "country": "PER",
+      "countryName": "PER",
+      "year": 2015,
+      "value": 21.3
+    },
+    {
+      "country": "ERI",
+      "countryName": "ERI",
+      "year": 2015,
+      "value": 23.5
+    },
+    {
+      "country": "SEAR",
+      "countryName": "SEAR",
+      "year": 2015,
+      "value": 30.978500843
+    },
+    {
+      "country": "UZB",
+      "countryName": "UZB",
+      "year": 2016,
+      "value": 43.3
+    },
+    {
+      "country": "LBN",
+      "countryName": "LBN",
+      "year": 2016,
+      "value": 38.6
+    },
+    {
+      "country": "OMN",
+      "countryName": "OMN",
+      "year": 2016,
+      "value": 46.3
+    },
+    {
+      "country": "KAZ",
+      "countryName": "KAZ",
+      "year": 2016,
+      "value": 42
+    },
+    {
+      "country": "CMR",
+      "countryName": "CMR",
+      "year": 2016,
+      "value": 36.6
+    },
+    {
+      "country": "PER",
+      "countryName": "PER",
+      "year": 2016,
+      "value": 21.7
+    },
+    {
+      "country": "MDV",
+      "countryName": "MDV",
+      "year": 2016,
+      "value": 33.6
+    },
+    {
+      "country": "SRB",
+      "countryName": "SRB",
+      "year": 2016,
+      "value": 49.7
+    },
+    {
+      "country": "SYC",
+      "countryName": "SYC",
+      "year": 2016,
+      "value": 43.3
+    },
+    {
+      "country": "URY",
+      "countryName": "URY",
+      "year": 2016,
+      "value": 39.1
+    },
+    {
+      "country": "RUS",
+      "countryName": "RUS",
+      "year": 2016,
+      "value": 45.8
+    },
+    {
+      "country": "BRA",
+      "countryName": "BRA",
+      "year": 2016,
+      "value": 43.1
+    },
+    {
+      "country": "LBR",
+      "countryName": "LBR",
+      "year": 2016,
+      "value": 41.6
+    },
+    {
+      "country": "EGY",
+      "countryName": "EGY",
+      "year": 2016,
+      "value": 41.2
+    },
+    {
+      "country": "TLS",
+      "countryName": "TLS",
+      "year": 2016,
+      "value": 34.6
+    },
+    {
+      "country": "MLT",
+      "countryName": "MLT",
+      "year": 2016,
+      "value": 35.1
+    },
+    {
+      "country": "TKM",
+      "countryName": "TKM",
+      "year": 2016,
+      "value": 39
+    },
+    {
+      "country": "TZA",
+      "countryName": "TZA",
+      "year": 2016,
+      "value": 34.9
+    },
+    {
+      "country": "GTM",
+      "countryName": "GTM",
+      "year": 2016,
+      "value": 31.7
+    },
+    {
+      "country": "BFA",
+      "countryName": "BFA",
+      "year": 2016,
+      "value": 31.2
+    },
+    {
+      "country": "UNSDG_EASTERNASIASOUTHEASTERNASIA",
+      "countryName": "UNSDG_EASTERNASIASOUTHEASTERNASIA",
+      "year": 2016,
+      "value": 29.9
+    },
+    {
+      "country": "ITA",
+      "countryName": "ITA",
+      "year": 2016,
+      "value": 35.1
+    },
+    {
+      "country": "IRL",
+      "countryName": "IRL",
+      "year": 2016,
+      "value": 33.1
+    },
+    {
+      "country": "CUB",
+      "countryName": "CUB",
+      "year": 2016,
+      "value": 39.6
+    },
+    {
+      "country": "RWA",
+      "countryName": "RWA",
+      "year": 2016,
+      "value": 31.7
+    },
+    {
+      "country": "FIN",
+      "countryName": "FIN",
+      "year": 2016,
+      "value": 42
+    },
+    {
+      "country": "SWE",
+      "countryName": "SWE",
+      "year": 2016,
+      "value": 32.1
+    },
+    {
+      "country": "BHR",
+      "countryName": "BHR",
+      "year": 2016,
+      "value": 38.8
+    },
+    {
+      "country": "PRK",
+      "countryName": "PRK",
+      "year": 2016,
+      "value": 25.2
+    },
+    {
+      "country": "UKR",
+      "countryName": "UKR",
+      "year": 2016,
+      "value": 46.5
+    },
+    {
+      "country": "MUS",
+      "countryName": "MUS",
+      "year": 2016,
+      "value": 33.5
+    },
+    {
+      "country": "TZA",
+      "countryName": "TZA",
+      "year": 2017,
+      "value": 36.5
+    },
+    {
+      "country": "KGZ",
+      "countryName": "KGZ",
+      "year": 2017,
+      "value": 40.6
+    },
+    {
+      "country": "TTO",
+      "countryName": "TTO",
+      "year": 2017,
+      "value": 41
+    },
+    {
+      "country": "EUR",
+      "countryName": "EUR",
+      "year": 2017,
+      "value": 41
+    },
+    {
+      "country": "BEL",
+      "countryName": "BEL",
+      "year": 2017,
+      "value": 26.8
+    },
+    {
+      "country": "BRB",
+      "countryName": "BRB",
+      "year": 2017,
+      "value": 43.1
+    },
+    {
+      "country": "VCT",
+      "countryName": "VCT",
+      "year": 2017,
+      "value": 37.2
+    },
+    {
+      "country": "SDN",
+      "countryName": "SDN",
+      "year": 2017,
+      "value": 43.6
+    },
+    {
+      "country": "CUB",
+      "countryName": "CUB",
+      "year": 2017,
+      "value": 39.1
+    },
+    {
+      "country": "COD",
+      "countryName": "COD",
+      "year": 2017,
+      "value": 32.9
+    },
+    {
+      "country": "LSO",
+      "countryName": "LSO",
+      "year": 2017,
+      "value": 32.4
+    },
+    {
+      "country": "DMA",
+      "countryName": "DMA",
+      "year": 2017,
+      "value": 47.8
+    },
+    {
+      "country": "PNG",
+      "countryName": "PNG",
+      "year": 2017,
+      "value": 24.7
+    },
+    {
+      "country": "SDN",
+      "countryName": "SDN",
+      "year": 2017,
+      "value": 41.2
+    },
+    {
+      "country": "CIV",
+      "countryName": "CIV",
+      "year": 2017,
+      "value": 37.6
+    },
+    {
+      "country": "LVA",
+      "countryName": "LVA",
+      "year": 2017,
+      "value": 39.2
+    },
+    {
+      "country": "KOR",
+      "countryName": "KOR",
+      "year": 2017,
+      "value": 21.7
+    },
+    {
+      "country": "DOM",
+      "countryName": "DOM",
+      "year": 2017,
+      "value": 49.1
+    },
+    {
+      "country": "HRV",
+      "countryName": "HRV",
+      "year": 2017,
+      "value": 51.2
+    },
+    {
+      "country": "AGO",
+      "countryName": "AGO",
+      "year": 2017,
+      "value": 38.9
+    },
+    {
+      "country": "DNK",
+      "countryName": "DNK",
+      "year": 2017,
+      "value": 29.8
+    },
+    {
+      "country": "KEN",
+      "countryName": "KEN",
+      "year": 2017,
+      "value": 32.5
+    },
+    {
+      "country": "MEX",
+      "countryName": "MEX",
+      "year": 2017,
+      "value": 32.1
+    },
+    {
+      "country": "GBR",
+      "countryName": "GBR",
+      "year": 2017,
+      "value": 27
+    },
+    {
+      "country": "ISR",
+      "countryName": "ISR",
+      "year": 2017,
+      "value": 29.4
+    },
+    {
+      "country": "HUN",
+      "countryName": "HUN",
+      "year": 2017,
+      "value": 56.1
+    },
+    {
+      "country": "OMN",
+      "countryName": "OMN",
+      "year": 2017,
+      "value": 39.6
+    },
+    {
+      "country": "LAO",
+      "countryName": "LAO",
+      "year": 2017,
+      "value": 25.7
+    },
+    {
+      "country": "CAF",
+      "countryName": "CAF",
+      "year": 2017,
+      "value": 42.7
+    },
+    {
+      "country": "UNSDG_LAC",
+      "countryName": "UNSDG_LAC",
+      "year": 2017,
+      "value": 40.4
+    },
+    {
+      "country": "FRA",
+      "countryName": "FRA",
+      "year": 2017,
+      "value": 29.6
+    },
+    {
+      "country": "JAM",
+      "countryName": "JAM",
+      "year": 2017,
+      "value": 47.5
+    },
+    {
+      "country": "ARG",
+      "countryName": "ARG",
+      "year": 2017,
+      "value": 46.7
+    },
+    {
+      "country": "PRI",
+      "countryName": "PRI",
+      "year": 2017,
+      "value": 41.7
+    },
+    {
+      "country": "VUT",
+      "countryName": "VUT",
+      "year": 2017,
+      "value": 37.1
+    },
+    {
+      "country": "KNA",
+      "countryName": "KNA",
+      "year": 2017,
+      "value": 45.1
+    },
+    {
+      "country": "KIR",
+      "countryName": "KIR",
+      "year": 2017,
+      "value": 40.6
+    },
+    {
+      "country": "AFR",
+      "countryName": "AFR",
+      "year": 2017,
+      "value": 33.9
+    },
+    {
+      "country": "DEU",
+      "countryName": "DEU",
+      "year": 2017,
+      "value": 35.5
+    },
+    {
+      "country": "ARE",
+      "countryName": "ARE",
+      "year": 2017,
+      "value": 42.9
+    },
+    {
+      "country": "COM",
+      "countryName": "COM",
+      "year": 2017,
+      "value": 30.9
+    },
+    {
+      "country": "TGO",
+      "countryName": "TGO",
+      "year": 2017,
+      "value": 34.8
+    },
+    {
+      "country": "SWE",
+      "countryName": "SWE",
+      "year": 2017,
+      "value": 31.4
+    },
+    {
+      "country": "BGR",
+      "countryName": "BGR",
+      "year": 2017,
+      "value": 49.3
+    },
+    {
+      "country": "VNM",
+      "countryName": "VNM",
+      "year": 2018,
+      "value": 29.5
+    },
+    {
+      "country": "NIU",
+      "countryName": "NIU",
+      "year": 2018,
+      "value": 39.2
+    },
+    {
+      "country": "ITA",
+      "countryName": "ITA",
+      "year": 2018,
+      "value": 29
+    },
+    {
+      "country": "NER",
+      "countryName": "NER",
+      "year": 2018,
+      "value": 42.8
+    },
+    {
+      "country": "HRV",
+      "countryName": "HRV",
+      "year": 2018,
+      "value": 45.2
+    },
+    {
+      "country": "SEAR",
+      "countryName": "SEAR",
+      "year": 2018,
+      "value": 31.15786016
+    },
+    {
+      "country": "DNK",
+      "countryName": "DNK",
+      "year": 2018,
+      "value": 29.2
+    },
+    {
+      "country": "PRI",
+      "countryName": "PRI",
+      "year": 2018,
+      "value": 42.5
+    },
+    {
+      "country": "HUN",
+      "countryName": "HUN",
+      "year": 2018,
+      "value": 48.4
+    },
+    {
+      "country": "GRC",
+      "countryName": "GRC",
+      "year": 2018,
+      "value": 26.4
+    },
+    {
+      "country": "GBR",
+      "countryName": "GBR",
+      "year": 2018,
+      "value": 23.3
+    },
+    {
+      "country": "DOM",
+      "countryName": "DOM",
+      "year": 2018,
+      "value": 48.9
+    },
+    {
+      "country": "AMR",
+      "countryName": "AMR",
+      "year": 2018,
+      "value": 35.5
+    },
+    {
+      "country": "CMR",
+      "countryName": "CMR",
+      "year": 2018,
+      "value": 34.9
+    },
+    {
+      "country": "BRB",
+      "countryName": "BRB",
+      "year": 2018,
+      "value": 41.7
+    },
+    {
+      "country": "OMN",
+      "countryName": "OMN",
+      "year": 2018,
+      "value": 39.2
+    },
+    {
+      "country": "BEN",
+      "countryName": "BEN",
+      "year": 2018,
+      "value": 29.5
+    },
+    {
+      "country": "MAR",
+      "countryName": "MAR",
+      "year": 2018,
+      "value": 35.1
+    },
+    {
+      "country": "CRI",
+      "countryName": "CRI",
+      "year": 2018,
+      "value": 39.6
+    },
+    {
+      "country": "CPV",
+      "countryName": "CPV",
+      "year": 2018,
+      "value": 42
+    },
+    {
+      "country": "CIV",
+      "countryName": "CIV",
+      "year": 2018,
+      "value": 37.3
+    },
+    {
+      "country": "PRT",
+      "countryName": "PRT",
+      "year": 2018,
+      "value": 37.3
+    },
+    {
+      "country": "GIN",
+      "countryName": "GIN",
+      "year": 2018,
+      "value": 41.1
+    },
+    {
+      "country": "HTI",
+      "countryName": "HTI",
+      "year": 2018,
+      "value": 37.6
+    },
+    {
+      "country": "ECU",
+      "countryName": "ECU",
+      "year": 2018,
+      "value": 28.6
+    },
+    {
+      "country": "GRD",
+      "countryName": "GRD",
+      "year": 2018,
+      "value": 46.6
+    },
+    {
+      "country": "ZAF",
+      "countryName": "ZAF",
+      "year": 2018,
+      "value": 44.4
+    },
+    {
+      "country": "SOM",
+      "countryName": "SOM",
+      "year": 2018,
+      "value": 38.8
+    },
+    {
+      "country": "MWI",
+      "countryName": "MWI",
+      "year": 2018,
+      "value": 30.3
+    },
+    {
+      "country": "BLZ",
+      "countryName": "BLZ",
+      "year": 2018,
+      "value": 37.7
+    },
+    {
+      "country": "CYP",
+      "countryName": "CYP",
+      "year": 2019,
+      "value": 35.7
+    },
+    {
+      "country": "SWE",
+      "countryName": "SWE",
+      "year": 2019,
+      "value": 30.2
+    },
+    {
+      "country": "PRT",
+      "countryName": "PRT",
+      "year": 2019,
+      "value": 37
+    },
+    {
+      "country": "BRB",
+      "countryName": "BRB",
+      "year": 2019,
+      "value": 41.8
+    },
+    {
+      "country": "KEN",
+      "countryName": "KEN",
+      "year": 2019,
+      "value": 31.4
+    },
+    {
+      "country": "AMR",
+      "countryName": "AMR",
+      "year": 2019,
+      "value": 33.3
+    },
+    {
+      "country": "TTO",
+      "countryName": "TTO",
+      "year": 2019,
+      "value": 42.4
+    },
+    {
+      "country": "AFR",
+      "countryName": "AFR",
+      "year": 2019,
+      "value": 33.3
+    },
+    {
+      "country": "TGO",
+      "countryName": "TGO",
+      "year": 2019,
+      "value": 37.5
+    },
+    {
+      "country": "COL",
+      "countryName": "COL",
+      "year": 2019,
+      "value": 30.8
+    },
+    {
+      "country": "BEN",
+      "countryName": "BEN",
+      "year": 2019,
+      "value": 31.2
+    },
+    {
+      "country": "MYS",
+      "countryName": "MYS",
+      "year": 2019,
+      "value": 40.5
+    },
+    {
+      "country": "VCT",
+      "countryName": "VCT",
+      "year": 2019,
+      "value": 41.5
+    },
+    {
+      "country": "LTU",
+      "countryName": "LTU",
+      "year": 2019,
+      "value": 54
+    },
+    {
+      "country": "BGD",
+      "countryName": "BGD",
+      "year": 2019,
+      "value": 28.8
+    },
+    {
+      "country": "OMN",
+      "countryName": "OMN",
+      "year": 2019,
+      "value": 48.3
+    },
+    {
+      "country": "UKR",
+      "countryName": "UKR",
+      "year": 2019,
+      "value": 41.6
+    },
+    {
+      "country": "BWA",
+      "countryName": "BWA",
+      "year": 2019,
+      "value": 40.3
+    },
+    {
+      "country": "LAO",
+      "countryName": "LAO",
+      "year": 2019,
+      "value": 31.4
+    },
+    {
+      "country": "MOZ",
+      "countryName": "MOZ",
+      "year": 2019,
+      "value": 41.9
+    },
+    {
+      "country": "SSD",
+      "countryName": "SSD",
+      "year": 2019,
+      "value": 36
+    },
+    {
+      "country": "SUR",
+      "countryName": "SUR",
+      "year": 2019,
+      "value": 42.4
+    },
+    {
+      "country": "FIN",
+      "countryName": "FIN",
+      "year": 2019,
+      "value": 41
+    },
+    {
+      "country": "SYR",
+      "countryName": "SYR",
+      "year": 2019,
+      "value": 41.1
+    },
+    {
+      "country": "LVA",
+      "countryName": "LVA",
+      "year": 2019,
+      "value": 43.9
+    },
+    {
+      "country": "UNSDG_AUSTRALIANEWZEALAND",
+      "countryName": "UNSDG_AUSTRALIANEWZEALAND",
+      "year": 2019,
+      "value": 26.5
+    },
+    {
+      "country": "SLE",
+      "countryName": "SLE",
+      "year": 2019,
+      "value": 38
+    },
+    {
+      "country": "UNSDG_CENTRALASIASOUTHERNASIA",
+      "countryName": "UNSDG_CENTRALASIASOUTHERNASIA",
+      "year": 2019,
+      "value": 32.7
+    },
+    {
+      "country": "MAR",
+      "countryName": "MAR",
+      "year": 2019,
+      "value": 35
+    }
+  ]
+}
