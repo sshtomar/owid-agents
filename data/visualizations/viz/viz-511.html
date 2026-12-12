@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Total Greenhouse Gas Emissions, 1990–2023</h1>
+<p class="subtitle">Annual GHG emissions (Mt CO2-equivalent, excluding land-use change) for the ten largest emitters in this dataset. China's emissions have grown 315% since 1990; Germany's have fallen 45%.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — EN.GHG.ALL.MT.CE.AR5 (excludes US, Russia; not in this series)</p>
+<script>
+// Data exported from notebook -- do not modify
+const data = [{"n":"China","s":[3712.7,3845.5,3965.1,4171.7,4354.6,4762.3,4771.0,4794.6,4898.2,4850.4,5063.9,5255.1,5584.8,6292.9,7131.5,7974.4,8759.3,9356.3,9576.3,10196.9,11062.0,12056.8,12419.6,12948.6,13095.2,12931.0,12913.1,13160.6,13740.9,14052.9,14230.2,14866.5,14857.4,15411.8],"y0":1990},{"n":"India","s":[1353.7,1412.3,1445.6,1478.1,1532.7,1596.7,1644.4,1701.0,1731.4,1800.7,1835.6,1859.4,1888.2,1938.2,2040.8,2111.7,2216.2,2359.3,2486.4,2595.4,2722.6,2858.5,3037.5,3074.1,3254.3,3310.5,3353.9,3495.5,3634.4,3641.3,3461.1,3719.6,3961.5,4206.3],"y0":1990},{"n":"Brazil","s":[649.2,676.3,697.8,723.7,752.8,789.8,794.5,818.7,833.9,849.1,870.3,882.1,904.5,934.4,983.4,1000.6,1004.6,1024.2,1057.6,1032.2,1110.0,1146.6,1180.0,1215.9,1248.6,1233.2,1208.3,1219.2,1195.9,1200.3,1196.0,1277.2,1278.5,1297.2],"y0":1990},{"n":"Indonesia","s":[338.0,358.8,377.0,395.7,415.0,445.1,469.8,495.0,493.7,506.8,513.1,536.3,543.4,573.3,585.3,593.2,626.6,650.3,653.2,685.4,722.9,822.6,842.7,808.4,851.9,853.1,851.5,905.9,1002.8,1062.3,1007.1,1037.3,1181.3,1261.3],"y0":1990},{"n":"Japan","s":[1295.8,1310.3,1321.0,1317.0,1380.3,1399.3,1414.7,1396.8,1342.2,1373.3,1377.8,1356.4,1384.8,1389.2,1380.4,1389.6,1359.7,1393.9,1319.3,1250.6,1313.2,1363.2,1401.3,1417.7,1366.7,1324.4,1320.9,1305.7,1254.6,1215.1,1151.1,1172.1,1142.3,1094.0],"y0":1990},{"n":"Iran","s":[331.3,376.0,400.0,398.5,437.6,438.4,456.8,470.4,455.6,481.5,511.4,516.9,533.3,580.3,607.8,650.7,697.2,721.2,737.0,757.7,767.6,776.2,766.3,786.4,800.2,793.3,837.9,867.0,856.7,891.4,909.9,974.1,989.9,1030.1],"y0":1990},{"n":"Canada","s":[590.5,586.1,602.7,607.9,633.9,649.8,667.8,681.4,690.9,701.4,724.4,715.5,737.7,757.2,745.9,767.2,763.2,784.8,760.8,720.4,741.3,758.6,754.7,765.5,776.3,768.8,765.2,785.9,809.1,805.5,728.5,742.9,761.4,755.2],"y0":1990},{"n":"Germany","s":[1235.6,1210.2,1146.6,1132.9,1118.8,1110.5,1137.3,1099.2,1079.1,1037.3,1033.1,1041.7,1021.9,1024.4,1007.2,980.8,987.5,959.4,958.3,892.9,939.3,910.5,921.4,938.5,899.2,904.2,906.9,890.5,859.3,806.0,747.0,773.7,758.4,685.7],"y0":1990},{"n":"South Korea","s":[311.4,346.7,377.5,403.1,433.9,466.4,499.8,527.5,455.0,496.6,530.1,537.3,554.2,560.1,578.5,575.1,583.4,604.0,616.3,621.1,683.0,716.4,715.6,713.0,702.6,714.6,719.5,738.2,754.5,729.1,695.1,719.3,694.9,670.1],"y0":1990},{"n":"Australia","s":[460.7,463.5,465.5,470.1,474.1,482.2,495.3,508.1,529.2,535.8,545.7,555.2,565.0,553.8,575.6,577.2,584.4,592.2,590.4,597.6,598.8,610.7,614.9,604.9,597.2,600.8,596.0,612.9,608.1,605.2,579.5,576.2,571.8,587.5],"y0":1990}];
+
+const W = 800, H = 480;
+const margin = { top: 36, right: 110, bottom: 36, left: 60 };
+const startYear = 1990, endYear = 2023;
+const years = Array.from({length: endYear - startYear + 1}, (_, i) => startYear + i);
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+const allVals = data.flatMap(d => d.s.filter(v => v !== null));
+const valMin = 0, valMax = Math.ceil(Math.max(...allVals) / 1000) * 1000;
+
+const xScale = y => margin.left + (y - startYear) / (endYear - startYear) * (W - margin.left - margin.right);
+const yScale = v => margin.top + (valMax - v) / (valMax - valMin) * (H - margin.top - margin.bottom);
+
+// Grid lines
+[0, 2000, 4000, 6000, 8000, 10000, 12000, 14000, 16000].forEach(v => {
+  if (v > valMax) return;
+  svg.appendChild(mkEl("line", { x1: margin.left, y1: yScale(v), x2: W - margin.right, y2: yScale(v), stroke: "#E2E0D5", "stroke-width": "0.5" }));
+  svg.appendChild(mkEl("text", { x: margin.left - 6, y: yScale(v) + 3, "text-anchor": "end", fill: "#9A9890", "font-family": "JetBrains Mono, monospace", "font-size": "8" })).textContent = v === 0 ? "0" : (v/1000) + "k";
+});
+
+// X axis ticks
+[1990, 1995, 2000, 2005, 2010, 2015, 2020, 2023].forEach(yr => {
+  const x = xScale(yr);
+  svg.appendChild(mkEl("line", { x1: x, y1: H - margin.bottom, x2: x, y2: H - margin.bottom + 4, stroke: "#C2C0B5", "stroke-width": "0.5" }));
+  svg.appendChild(mkEl("text", { x, y: H - margin.bottom + 13, "text-anchor": "middle", fill: "#7A786F", "font-family": "JetBrains Mono, monospace", "font-size": "8" })).textContent = yr;
+});
+
+// Y-axis label
+const yLabel = mkEl("text", { x: margin.left - 42, y: margin.top + (H - margin.top - margin.bottom) / 2, "text-anchor": "middle", fill: "#7A786F", "font-family": "JetBrains Mono, monospace", "font-size": "8", transform: `rotate(-90, ${margin.left - 42}, ${margin.top + (H - margin.top - margin.bottom) / 2})` });
+yLabel.textContent = "Mt CO₂e";
+svg.appendChild(yLabel);
+
+const palette = ["#EA5E33","#F29A44","#8BAD72","#A6C4A2","#5B9E78","#C4715A","#B0924A","#3D7A5A","#C2C0B5","#7A786F"];
+
+const tip = document.getElementById("tip");
+function showTip(text, e) { tip.textContent = text; tip.style.opacity = "1"; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY - 20) + "px"; }
+function hideTip() { tip.style.opacity = "0"; }
+
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 30; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i-1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i-1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  return sorted;
+}
+
+const groups = [];
+
+data.forEach((d, idx) => {
+  const color = palette[idx % palette.length];
+  const pts = d.s.map((v, i) => v !== null ? { year: startYear + i, value: v } : null).filter(Boolean);
+  if (pts.length < 2) return;
+
+  const pathD = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${xScale(p.year).toFixed(1)} ${yScale(p.value).toFixed(1)}`).join(" ");
+
+  const g = mkEl("g", { opacity: "1" });
+
+  const line = mkEl("path", { d: pathD, stroke: color, "stroke-width": "1.5", fill: "none", "stroke-linejoin": "round" });
+  g.appendChild(line);
+
+  // Invisible hit area
+  const hit = mkEl("path", { d: pathD, stroke: "transparent", "stroke-width": "10", fill: "none", cursor: "crosshair" });
+  g.appendChild(hit);
+
+  hit.addEventListener("mousemove", e => {
+    const rect = svg.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const ratio = (mx - margin.left) / (W - margin.left - margin.right);
+    const idx2 = Math.max(0, Math.min(pts.length - 1, Math.round(ratio * (pts.length - 1))));
+    const p = pts[idx2];
+    showTip(`${d.n}: ${p.value.toFixed(0)} Mt CO₂e (${p.year})`, e);
+    groups.forEach((gg, i) => { gg.setAttribute("opacity", i === idx ? "1" : "0.1"); });
+    line.setAttribute("stroke-width", "3");
+  });
+  hit.addEventListener("mouseleave", () => {
+    hideTip();
+    groups.forEach(gg => { gg.setAttribute("opacity", "1"); });
+    line.setAttribute("stroke-width", "1.5");
+  });
+
+  svg.appendChild(g);
+  groups.push(g);
+});
+
+// Endpoint labels (right side, collision-resolved)
+const labelItems = data.map((d, idx) => {
+  const lastPt = d.s.reduceRight((acc, v, i) => acc !== null ? acc : (v !== null ? { year: startYear + i, value: v } : null), null);
+  if (!lastPt) return null;
+  return { y: yScale(lastPt.value), n: d.n, v: lastPt.value, color: palette[idx % palette.length], origY: yScale(lastPt.value) };
+}).filter(Boolean);
+
+resolveCollisions(labelItems, 11);
+labelItems.forEach(item => {
+  const x = xScale(endYear) + 6;
+  // leader line if shifted
+  if (Math.abs(item.y - item.origY) > 2) {
+    svg.appendChild(mkEl("line", { x1: xScale(endYear) + 2, y1: item.origY, x2: x + 2, y2: item.y, stroke: "#C2C0B5", "stroke-width": "0.5" }));
+  }
+  const t = mkEl("text", { x, y: item.y + 3.5, fill: item.color, "font-family": "Inter, sans-serif", "font-size": "9", "font-weight": "500" });
+  t.textContent = item.n;
+  svg.appendChild(t);
+});
+
+</script>
+</body></html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 540px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Lifetime Risk of Maternal Death: 1985 vs 2023</h1>
+<p class="subtitle">Probability (%) that a 15-year-old girl will eventually die from a maternal cause. In 1985, a girl in Afghanistan faced a 1-in-7 risk. By 2023 that fell to 1-in-40. Chad remains at 1-in-24. Japan's risk is below 0.003%.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — SH.MMR.RISK.ZS</p>
+<script>
+// Data exported from notebook -- do not modify
+const data = [{"n":"Afghanistan","a":14.282,"b":2.469},{"n":"Guinea-Bissau","a":11.603,"b":1.887},{"n":"Kenya","a":9.423,"b":0.479},{"n":"Burundi","a":9.238,"b":1.763},{"n":"Gambia","a":9.033,"b":1.389},{"n":"Eritrea","a":8.967,"b":1.063},{"n":"Ethiopia","a":8.566,"b":0.794},{"n":"Chad","a":7.652,"b":4.225},{"n":"Guinea","a":7.355,"b":2.119},{"n":"Benin","a":5.823,"b":2.27},{"n":"Burkina Faso","a":5.573,"b":0.984},{"n":"Angola","a":5.535,"b":0.945},{"n":"Bhutan","a":5.528,"b":0.069},{"n":"Comoros","a":5.458,"b":0.661},{"n":"DR Congo","a":5.413,"b":2.463},{"n":"Japan","a":0.026,"b":0.003},{"n":"Germany","a":0.018,"b":0.005},{"n":"Australia","a":0.017,"b":0.004},{"n":"France","a":0.036,"b":0.01},{"n":"Iceland","a":0.024,"b":0.004}];
+
+const W = 700, H = 580;
+const pad = { left: 128, right: 138, top: 48, bottom: 24 };
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+// Log scale for better separation across orders of magnitude
+const allVals = data.flatMap(d => [d.a, d.b]).filter(v => v > 0);
+const logMin = Math.log10(0.001);
+const logMax = Math.log10(20);
+
+const scale = v => {
+  if (v <= 0) v = 0.001;
+  return pad.top + (logMax - Math.log10(v)) / (logMax - logMin) * (H - pad.top - pad.bottom);
+};
+
+const xL = pad.left, xR = W - pad.right;
+
+// Grid lines at log ticks
+[0.001, 0.005, 0.01, 0.05, 0.1, 0.5, 1, 5, 10, 20].forEach(v => {
+  const y = scale(v);
+  if (y < pad.top || y > H - pad.bottom) return;
+  svg.appendChild(mkEl("line", { x1: xL, y1: y, x2: xR, y2: y, stroke: "#E2E0D5", "stroke-width": "0.5" }));
+  const label = v < 1 ? v.toString() + "%" : v + "%";
+  svg.appendChild(mkEl("text", { x: xL - 6, y: y + 3, "text-anchor": "end", fill: "#9A9890", "font-family": "JetBrains Mono, monospace", "font-size": "7.5" })).textContent = label;
+});
+
+// Column headers
+["1985", "2023"].forEach((yr, i) => {
+  const x = i === 0 ? xL : xR;
+  svg.appendChild(mkEl("text", { x, y: pad.top - 18, "text-anchor": "middle", fill: "#7A786F", "font-family": "JetBrains Mono, monospace", "font-size": "10", "font-weight": "500" })).textContent = yr;
+  svg.appendChild(mkEl("line", { x1: x, y1: pad.top - 10, x2: x, y2: H - pad.bottom, stroke: "#E2E0D5", "stroke-width": "0.8" }));
+});
+
+function pctDrop(d) {
+  return d.a > 0 ? (d.a - d.b) / d.a * 100 : 0;
+}
+
+function colorForDrop(d) {
+  const p = pctDrop(d);
+  if (p > 90) return "#3D7A5A";
+  if (p > 70) return "#5B9E78";
+  if (p > 50) return "#8BAD72";
+  if (p > 30) return "#C49A45";
+  if (p > 10) return "#C4715A";
+  return "#B34B3B";
+}
+
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 50; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i-1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i-1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  return sorted;
+}
+
+const tip = document.getElementById("tip");
+function showTip(text, e) { tip.textContent = text; tip.style.opacity = "1"; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY - 20) + "px"; }
+function hideTip() { tip.style.opacity = "0"; }
+
+const groups = [];
+
+data.forEach((d, idx) => {
+  const color = colorForDrop(d);
+  const ya = scale(d.a), yb = scale(d.b);
+  const g = mkEl("g", { opacity: "1" });
+
+  const line = mkEl("line", { x1: xL, y1: ya, x2: xR, y2: yb, stroke: color, "stroke-width": "1.4" });
+  g.appendChild(line);
+  g.appendChild(mkEl("circle", { cx: xL, cy: ya, r: "2.5", fill: color }));
+  g.appendChild(mkEl("circle", { cx: xR, cy: yb, r: "2.5", fill: color }));
+
+  const hit = mkEl("line", { x1: xL, y1: ya, x2: xR, y2: yb, stroke: "transparent", "stroke-width": "12", cursor: "crosshair" });
+  g.appendChild(hit);
+
+  const drop = Math.round(pctDrop(d));
+  hit.addEventListener("mouseenter", e => {
+    showTip(`${d.n}: ${d.a}% → ${d.b}% (${drop}% reduction)`, e);
+    groups.forEach((gg, i) => gg.setAttribute("opacity", i === idx ? "1" : "0.1"));
+    line.setAttribute("stroke-width", "3");
+  });
+  hit.addEventListener("mouseleave", () => {
+    hideTip();
+    groups.forEach(gg => gg.setAttribute("opacity", "1"));
+    line.setAttribute("stroke-width", "1.4");
+  });
+
+  svg.appendChild(g);
+  groups.push(g);
+});
+
+// Left labels
+const leftItems = data.map(d => ({
+  y: scale(d.a), n: d.n, v: d.a, origY: scale(d.a), color: colorForDrop(d)
+}));
+resolveCollisions(leftItems, 10);
+leftItems.forEach(item => {
+  const x = xL - 6;
+  if (Math.abs(item.y - item.origY) > 2) {
+    svg.appendChild(mkEl("line", { x1: xL - 2, y1: item.origY, x2: x - 2, y2: item.y, stroke: "#C2C0B5", "stroke-width": "0.5" }));
+  }
+  const t = mkEl("text", { x, y: item.y + 3.5, "text-anchor": "end", fill: item.color, "font-family": "Inter, sans-serif", "font-size": "8.5", "font-weight": "500" });
+  t.textContent = `${item.n}  ${item.v}%`;
+  svg.appendChild(t);
+});
+
+// Right labels
+const rightItems = data.map(d => ({
+  y: scale(d.b), n: d.n, v: d.b, origY: scale(d.b), color: colorForDrop(d)
+}));
+resolveCollisions(rightItems, 10);
+rightItems.forEach(item => {
+  const x = xR + 6;
+  if (Math.abs(item.y - item.origY) > 2) {
+    svg.appendChild(mkEl("line", { x1: xR + 2, y1: item.origY, x2: x + 2, y2: item.y, stroke: "#C2C0B5", "stroke-width": "0.5" }));
+  }
+  const t = mkEl("text", { x, y: item.y + 3.5, "text-anchor": "start", fill: item.color, "font-family": "Inter, sans-serif", "font-size": "8.5", "font-weight": "500" });
+  t.textContent = `${item.v}%  ${item.n}`;
+  svg.appendChild(t);
+});
+
+</script>
+</body></html>

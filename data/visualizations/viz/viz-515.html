@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 540px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Drowning Death Rates by Country, 2002</h1>
+<p class="subtitle">Age-standardized drowning deaths per 100,000 population. Drowning kills over 320,000 people annually — more than natural disasters. Sub-Saharan Africa dominates; Belarus, Latvia, Lithuania, and Russia are stark outliers among European nations.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: WHO Global Health Observatory — SA_0000001441</p>
+<script>
+// Data exported from notebook -- do not modify
+// 2002 data used: single row per country (both-sexes combined)
+const data = [{"n":"Nigeria","v":20.3},{"n":"Angola","v":19.2},{"n":"Malawi","v":19.1},{"n":"Nauru","v":18.1},{"n":"Seychelles","v":17.8},{"n":"Rwanda","v":17.7},{"n":"DR Congo","v":17.3},{"n":"Belarus","v":16.8},{"n":"Cote d'Ivoire","v":16.7},{"n":"Niger","v":16.1},{"n":"Sierra Leone","v":16.1},{"n":"C.A.R.","v":14.3},{"n":"Mali","v":14.3},{"n":"Latvia","v":13.6},{"n":"Lithuania","v":12.5},{"n":"Liberia","v":12.5},{"n":"Grenada","v":12.1},{"n":"Russia","v":11.9},{"n":"Burundi","v":11.8},{"n":"Tanzania","v":11.3},{"n":"Laos","v":10.9},{"n":"St. Vincent","v":10.6},{"n":"Congo Rep.","v":10.2},{"n":"Ukraine","v":10.1},{"n":"Suriname","v":10.1},{"n":"Dominica","v":9.9},{"n":"Eritrea","v":9.7},{"n":"Kazakhstan","v":9.7},{"n":"Estonia","v":9.4},{"n":"Mauritania","v":9.4}];
+
+const W = 680, H = 580;
+const margin = { top: 20, right: 60, bottom: 30, left: 112 };
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+const n = data.length;
+const barH = (H - margin.top - margin.bottom) / n - 2;
+const maxV = Math.max(...data.map(d => d.v));
+const xScale = v => margin.left + v / maxV * (W - margin.left - margin.right);
+
+// Vertical grid lines
+[5, 10, 15, 20, 25].forEach(v => {
+  if (v > maxV) return;
+  const x = xScale(v);
+  svg.appendChild(mkEl("line", { x1: x, y1: margin.top, x2: x, y2: H - margin.bottom, stroke: "#E2E0D5", "stroke-width": "0.5" }));
+  svg.appendChild(mkEl("text", { x, y: H - margin.bottom + 12, "text-anchor": "middle", fill: "#9A9890", "font-family": "JetBrains Mono, monospace", "font-size": "7.5" })).textContent = v;
+});
+// X-axis label
+svg.appendChild(mkEl("text", { x: W / 2, y: H - 2, "text-anchor": "middle", fill: "#7A786F", "font-family": "JetBrains Mono, monospace", "font-size": "7.5" })).textContent = "deaths per 100,000";
+
+const tip = document.getElementById("tip");
+function showTip(text, e) { tip.textContent = text; tip.style.opacity = "1"; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY - 20) + "px"; }
+function hideTip() { tip.style.opacity = "0"; }
+
+// Color by rank — warm ramp
+function colorForRank(i) {
+  const t = i / (n - 1);
+  if (t < 0.25) return "#EA5E33";
+  if (t < 0.5) return "#F29A44";
+  if (t < 0.75) return "#F5D38A";
+  return "#A6C4A2";
+}
+
+data.forEach((d, i) => {
+  const y = margin.top + i * (barH + 2);
+  const bw = xScale(d.v) - margin.left;
+  const color = colorForRank(i);
+
+  const bar = mkEl("rect", { x: margin.left, y, width: bw, height: barH, fill: color, rx: "1" });
+  svg.appendChild(bar);
+
+  // Country name
+  const label = mkEl("text", { x: margin.left - 5, y: y + barH / 2 + 3.5, "text-anchor": "end", fill: "#2B2A27", "font-family": "Inter, sans-serif", "font-size": "9", "font-weight": "500" });
+  label.textContent = d.n;
+  svg.appendChild(label);
+
+  // Value label
+  const valLabel = mkEl("text", { x: xScale(d.v) + 4, y: y + barH / 2 + 3.5, fill: "#7A786F", "font-family": "JetBrains Mono, monospace", "font-size": "8" });
+  valLabel.textContent = d.v.toFixed(1);
+  svg.appendChild(valLabel);
+
+  bar.addEventListener("mouseenter", e => {
+    showTip(`${d.n}: ${d.v} per 100,000 (2004)`, e);
+    bar.setAttribute("opacity", "0.75");
+  });
+  bar.addEventListener("mouseleave", () => {
+    hideTip();
+    bar.setAttribute("opacity", "1");
+  });
+});
+</script>
+</body></html>
