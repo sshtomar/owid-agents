@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 560px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Energy Import Dependence, 1990–2024</h1>
+<p class="subtitle">Net energy imports as a share of energy consumption (%). Positive = net importer; negative = net exporter. Hover a line to isolate it.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — Net energy imports, % of energy use (EG.IMP.CONS.ZS)</p>
+<script>
+// Values verified from dataset wb--EG-IMP-CONS-ZS
+// {n: name, s: values every 2 years, y0: 1990, step: 2}
+const data = [
+  {"n":"Belgium","s":[83.0,85.8,87.1,88.3,90.2,87.2,88.6,91.8,92.5,96.0,89.3,86.3,89.7,86.3,99.7,89.1,86.6,88.5],"y0":1990,"step":2},
+  {"n":"Japan","s":[86.1,85.0,84.8,82.6,80.3,82.8,83.0,83.8,82.4,84.2,81.7,96.1,95.6,93.8,91.4,89.6,89.9,87.3],"y0":1990,"step":2},
+  {"n":"Korea, Rep.","s":[76.6,86.0,92.4,92.7,89.4,88.9,86.5,87.7,86.8,85.6,88.4,86.8,87.1,87.2,89.4,84.5,85.2,83.2],"y0":1990,"step":2},
+  {"n":"Italy","s":[86.8,86.4,83.1,84.1,84.2,88.9,87.9,86.8,88.5,85.5,85.5,81.8,78.4,80.5,81.0,76.9,84.0,79.2],"y0":1990,"step":2},
+  {"n":"Germany","s":[47.6,55.7,58.1,60.0,62.5,61.1,61.8,62.9,62.8,62.8,62.1,63.4,64.0,66.3,66.2,65.4,71.8,70.3],"y0":1990,"step":2},
+  {"n":"France","s":[53.3,52.9,48.4,49.2,52.2,52.7,52.0,52.2,53.0,52.3,50.4,49.9,47.9,49.1,48.7,45.7,54.3,41.8],"y0":1990,"step":2},
+  {"n":"Czechia","s":[15.3,15.8,18.8,24.2,25.1,22.8,26.3,25.6,27.7,27.9,25.6,25.4,30.3,32.9,37.1,38.8,42.0,40.0],"y0":1990,"step":2},
+  {"n":"India","s":[11.3,13.9,14.0,17.0,19.3,21.9,22.2,23.1,26.1,28.3,30.6,33.1,36.8,37.4,37.7,37.4,36.7,36.0],"y0":1990,"step":2},
+  {"n":"China","s":[-4.0,-2.6,-1.5,-1.1,0.3,2.5,1.6,5.8,7.0,8.6,13.6,16.6,17.5,19.2,21.7,23.0,20.3,24.0],"y0":1990,"step":2},
+  {"n":"Denmark","s":[49.8,40.2,30.2,24.3,6.2,-40.1,-46.0,-51.1,-39.0,-23.3,-17.6,-3.5,13.5,15.0,25.2,48.3,47.6,44.5],"y0":1990,"step":2},
+  {"n":"Israel","s":[99.5,104.4,91.9,93.9,105.6,99.6,104.5,98.4,92.5,85.3,88.3,95.6,76.6,68.6,68.0,43.3,26.2,4.7],"y0":1990,"step":2},
+  {"n":"Algeria","s":[-71.4,-69.1,-71.3,-72.0,-64.4,-68.9,-68.6,-78.4,-82.0,-85.0,-85.5,-94.2,-87.3,-74.3,-63.9,-67.3,-81.4,-119.3],"y0":1990,"step":2}
+];
+
+const W = 820, H = 480;
+const margin = { top: 40, right: 130, bottom: 40, left: 55 };
+const yearMin = 1990, yearMax = 2024;
+
+const allVals = data.flatMap(d => d.s);
+const valMin = Math.min(...allVals) - 5;
+const valMax = Math.max(...allVals) + 5;
+
+const xScale = y => margin.left + (y - yearMin) / (yearMax - yearMin) * (W - margin.left - margin.right);
+const yScale = v => margin.top + (valMax - v) / (valMax - valMin) * (H - margin.top - margin.bottom);
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs = {}) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 40; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i - 1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i - 1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  const top = margin.top + 4, bot = H - margin.bottom - 4;
+  for (const item of sorted) item.y = Math.max(top, Math.min(bot, item.y));
+  return sorted;
+}
+
+const palette = ["#5B9E78","#C4715A","#4A7FB5","#C49A45","#8B6BB1","#B34B3B","#3D7A5A","#A67C52","#6B9AC4","#7A5C3D","#EA5E33","#9A6E4A"];
+
+// Zero line
+svg.appendChild(mkEl("line", { x1: margin.left, y1: yScale(0), x2: W - margin.right, y2: yScale(0), stroke: "#C2C0B5", "stroke-dasharray": "4,3", "stroke-width": "1" }));
+const zeroLbl = mkEl("text", { x: margin.left + 4, y: yScale(0) - 4, "font-family": "'JetBrains Mono', monospace", "font-size": "8", fill: "#9A9890" });
+zeroLbl.textContent = "0 — balanced";
+svg.appendChild(zeroLbl);
+
+// Y gridlines
+[-100, -50, 50, 100].forEach(v => {
+  if (v < valMin || v > valMax) return;
+  svg.appendChild(mkEl("line", { x1: margin.left, y1: yScale(v), x2: W - margin.right, y2: yScale(v), stroke: "#E2E0D5", "stroke-width": "0.5" }));
+  const t = mkEl("text", { x: margin.left - 6, y: yScale(v) + 3.5, "text-anchor": "end", "font-family": "'JetBrains Mono', monospace", "font-size": "8", fill: "#9A9890" });
+  t.textContent = v + "%";
+  svg.appendChild(t);
+});
+
+// X axis ticks
+[1990, 1995, 2000, 2005, 2010, 2015, 2020, 2024].forEach(yr => {
+  const x = xScale(yr);
+  svg.appendChild(mkEl("line", { x1: x, y1: H - margin.bottom, x2: x, y2: H - margin.bottom + 4, stroke: "#C2C0B5", "stroke-width": "0.75" }));
+  const t = mkEl("text", { x, y: H - margin.bottom + 13, "text-anchor": "middle", "font-family": "'JetBrains Mono', monospace", "font-size": "8", fill: "#9A9890" });
+  t.textContent = yr;
+  svg.appendChild(t);
+});
+
+const tip = document.getElementById("tip");
+function showTip(text, e) { tip.textContent = text; tip.style.opacity = "1"; tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY - 24) + "px"; }
+function hideTip() { tip.style.opacity = "0"; }
+
+const groups = [];
+
+data.forEach((d, di) => {
+  const color = palette[di % palette.length];
+  const g = mkEl("g");
+  svg.appendChild(g);
+
+  const pts = d.s.map((v, i) => {
+    const yr = d.y0 + i * d.step;
+    return { yr, v };
+  });
+
+  const pathD = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${xScale(p.yr).toFixed(1)} ${yScale(p.v).toFixed(1)}`).join(" ");
+
+  const line = mkEl("path", { d: pathD, stroke: color, "stroke-width": "1.5", fill: "none", "stroke-linejoin": "round" });
+  g.appendChild(line);
+
+  // invisible hit path
+  const hit = mkEl("path", { d: pathD, stroke: "transparent", "stroke-width": "12", fill: "none", cursor: "pointer" });
+  g.appendChild(hit);
+
+  groups.push({ g, d, color, line, pts });
+
+  hit.addEventListener("mouseenter", e => {
+    const rect = svg.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const ratio = Math.max(0, Math.min(1, (mx - margin.left) / (W - margin.left - margin.right)));
+    const idx = Math.min(Math.round(ratio * (pts.length - 1)), pts.length - 1);
+    const p = pts[idx];
+    showTip(`${d.n} (${p.yr}): ${p.v}%`, e);
+    line.setAttribute("stroke-width", "2.5");
+    groups.forEach(r => r.g.style.opacity = r.d === d ? "1" : "0.08");
+  });
+  hit.addEventListener("mousemove", e => {
+    const rect = svg.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const ratio = Math.max(0, Math.min(1, (mx - margin.left) / (W - margin.left - margin.right)));
+    const idx = Math.min(Math.round(ratio * (pts.length - 1)), pts.length - 1);
+    const p = pts[idx];
+    tip.textContent = `${d.n} (${p.yr}): ${p.v}%`;
+    tip.style.left = (e.clientX + 14) + "px";
+    tip.style.top = (e.clientY - 24) + "px";
+  });
+  hit.addEventListener("mouseleave", () => {
+    hideTip();
+    line.setAttribute("stroke-width", "1.5");
+    groups.forEach(r => r.g.style.opacity = "1");
+  });
+});
+
+// Endpoint labels (resolved)
+const endItems = data.map((d, di) => {
+  const lastVal = d.s[d.s.length - 1];
+  const lastYr = d.y0 + (d.s.length - 1) * d.step;
+  return { name: d.n, val: lastVal, y: yScale(lastVal), color: palette[di % palette.length] };
+});
+
+resolveCollisions(endItems, 11).forEach(item => {
+  const origY = yScale(item.val);
+  if (Math.abs(item.y - origY) > 1.5) {
+    svg.appendChild(mkEl("line", { x1: W - margin.right + 3, y1: origY, x2: W - margin.right + 3, y2: item.y, stroke: item.color, "stroke-width": "0.5", opacity: "0.6" }));
+  }
+  const t = mkEl("text", { x: W - margin.right + 8, y: item.y + 3.5, "text-anchor": "start", "font-size": "9", fill: "#2B2A27" });
+  t.textContent = `${item.val > 0 ? "+" : ""}${item.val}  ${item.name}`;
+  svg.appendChild(t);
+});
+
+// Axis labels
+svg.appendChild(mkEl("line", { x1: margin.left, y1: margin.top, x2: margin.left, y2: H - margin.bottom, stroke: "#C2C0B5", "stroke-width": "0.75" }));
+svg.appendChild(mkEl("line", { x1: margin.left, y1: H - margin.bottom, x2: W - margin.right, y2: H - margin.bottom, stroke: "#C2C0B5", "stroke-width": "0.75" }));
+</script>
+</body></html>
