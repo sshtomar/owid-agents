@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>The Gender Gap in Tobacco: Male vs. Female Smoking Rates</h1>
+<p class="subtitle">Percentage of adults who currently smoke, by sex. Points below the parity line have more male than female smokers — which is almost universal. Only a handful of European countries approach equality.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — Tobacco use prevalence, females (SH.PRV.SMOK.FE) and males (SH.PRV.SMOK.MA) · Most recent 2015–2024</p>
+<script>
+// Values from datasets wb--SH-PRV-SMOK-FE and wb--SH-PRV-SMOK-MA; most recent year per country
+const data = [
+  {"n":"Indonesia","f":3,"m":59.4},{"n":"Armenia","f":1.8,"m":51.4},
+  {"n":"Georgia","f":8.1,"m":57.6},{"n":"Egypt, Arab Rep.","f":0.4,"m":48.4},
+  {"n":"China","f":1.6,"m":44.7},{"n":"Algeria","f":0.6,"m":43.6},
+  {"n":"Jordan","f":12.9,"m":54.7},{"n":"Azerbaijan","f":0.1,"m":38.6},
+  {"n":"Iraq","f":2.4,"m":38},{"n":"Bangladesh","f":15.7,"m":51},
+  {"n":"Belarus","f":14.1,"m":46.4},{"n":"Afghanistan","f":6.8,"m":39},
+  {"n":"Albania","f":6.4,"m":38.3},{"n":"Kazakhstan","f":7,"m":37.2},
+  {"n":"Cyprus","f":19,"m":46.6},{"n":"Korea, Rep.","f":5.8,"m":33.4},
+  {"n":"Fiji","f":12.7,"m":40},{"n":"Cambodia","f":6.1,"m":33.3},
+  {"n":"India","f":10.9,"m":37.9},{"n":"Kiribati","f":26.8,"m":52.5},
+  {"n":"Brunei Darussalam","f":2.3,"m":27.2},{"n":"Botswana","f":7.4,"m":30.1},
+  {"n":"Iran, Islamic Rep.","f":1.6,"m":23.5},{"n":"Japan","f":9.2,"m":27.8},
+  {"n":"Israel","f":14.4,"m":29.2},{"n":"Bolivia","f":4.8,"m":21.3},
+  {"n":"Cuba","f":9.6,"m":25},{"n":"Kenya","f":2.6,"m":17.8},
+  {"n":"Bosnia and Herzegovina","f":31.2,"m":44},{"n":"Estonia","f":22,"m":33},
+  {"n":"Greece","f":27.3,"m":35.7},{"n":"Finland","f":18.2,"m":26.5},
+  {"n":"Czechia","f":24.8,"m":32.9},{"n":"Colombia","f":4.3,"m":12.3},
+  {"n":"Argentina","f":20.4,"m":28.1},{"n":"Brazil","f":8.9,"m":16.1},
+  {"n":"Italy","f":19.3,"m":26.2},{"n":"Belgium","f":20.9,"m":27.1},
+  {"n":"Bulgaria","f":36.4,"m":41.7},{"n":"France","f":31.1,"m":36.2},
+  {"n":"Canada","f":9.5,"m":14.6},{"n":"Chile","f":25.4,"m":30.4},
+  {"n":"Germany","f":20.4,"m":25.3},{"n":"Hungary","f":29,"m":33.6},
+  {"n":"Australia","f":10.6,"m":14.2},{"n":"Croatia","f":33,"m":36},
+  {"n":"Denmark","f":16.2,"m":17.9},{"n":"Austria","f":24.9,"m":25.7},
+  {"n":"Iceland","f":9.9,"m":10.4},{"n":"Andorra","f":35.7,"m":35},
+  {"n":"Ghana","f":0.7,"m":6.4},{"n":"Ethiopia","f":1.5,"m":9}
+];
+
+const W = 680, H = 540;
+const margin = { top: 30, right: 30, bottom: 60, left: 60 };
+const plotW = W - margin.left - margin.right;
+const plotH = H - margin.top - margin.bottom;
+
+const maxM = 65, maxF = 42;
+const xScale = v => margin.left + (v / maxM) * plotW;
+const yScale = v => margin.top + (1 - v / maxF) * plotH;
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs = {}) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+// Grid lines
+[0, 10, 20, 30, 40, 50, 60].forEach(v => {
+  svg.appendChild(mkEl("line", { x1: xScale(v), y1: margin.top, x2: xScale(v), y2: margin.top + plotH, stroke: "#E2E0D5", "stroke-width": "0.5" }));
+  const t = mkEl("text", { x: xScale(v), y: margin.top + plotH + 14, "text-anchor": "middle", "font-family": "'JetBrains Mono', monospace", "font-size": "9", fill: "#7A786F" });
+  t.textContent = v + "%";
+  svg.appendChild(t);
+});
+[0, 10, 20, 30, 40].forEach(v => {
+  svg.appendChild(mkEl("line", { x1: margin.left, y1: yScale(v), x2: margin.left + plotW, y2: yScale(v), stroke: "#E2E0D5", "stroke-width": "0.5" }));
+  const t = mkEl("text", { x: margin.left - 6, y: yScale(v) + 3.5, "text-anchor": "end", "font-family": "'JetBrains Mono', monospace", "font-size": "9", fill: "#7A786F" });
+  t.textContent = v + "%";
+  svg.appendChild(t);
+});
+
+// Parity line (female = male): y = x, up to min(maxM, maxF) = 42
+svg.appendChild(mkEl("line", {
+  x1: xScale(0), y1: yScale(0),
+  x2: xScale(42), y2: yScale(42),
+  stroke: "#C2C0B5", "stroke-dasharray": "6,4", "stroke-width": "1.2"
+}));
+const parityLbl = mkEl("text", { x: xScale(43), y: yScale(42) + 3, "font-family": "'JetBrains Mono', monospace", "font-size": "8.5", fill: "#9A9890" });
+parityLbl.textContent = "parity";
+svg.appendChild(parityLbl);
+
+// Axis labels
+const xAxisLbl = mkEl("text", { x: margin.left + plotW / 2, y: H - 8, "text-anchor": "middle", "font-size": "10", fill: "#7A786F" });
+xAxisLbl.textContent = "Male smoking rate (%)";
+svg.appendChild(xAxisLbl);
+
+const yAxisG = mkEl("g", { transform: `rotate(-90, ${margin.left - 42}, ${margin.top + plotH / 2})` });
+const yAxisLbl = mkEl("text", { x: margin.left - 42, y: margin.top + plotH / 2, "text-anchor": "middle", "font-size": "10", fill: "#7A786F" });
+yAxisLbl.textContent = "Female smoking rate (%)";
+svg.appendChild(yAxisG);
+yAxisG.appendChild(yAxisLbl);
+
+// Color by gap
+function colorForGap(gap) {
+  if (gap > 40) return "#EA5E33";
+  if (gap > 25) return "#F29A44";
+  if (gap > 15) return "#C49A45";
+  if (gap > 5)  return "#8BAD72";
+  return "#3D7A5A";
+}
+
+// Labels for notable countries
+const labelSet = new Set([
+  "Indonesia", "Azerbaijan", "Egypt, Arab Rep.", "Andorra", "Bulgaria",
+  "France", "Croatia", "Bangladesh", "Georgia", "Kiribati", "Iceland", "Denmark"
+]);
+
+const tip = document.getElementById("tip");
+function showTip(text, e) { tip.textContent = text; tip.style.opacity = "1"; tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY - 24) + "px"; }
+function hideTip() { tip.style.opacity = "0"; }
+
+const dots = [];
+
+data.forEach(d => {
+  const cx = xScale(d.m), cy = yScale(d.f);
+  const gap = d.m - d.f;
+  const color = colorForGap(gap);
+  const dot = mkEl("circle", { cx, cy, r: "5", fill: color, opacity: "0.75", cursor: "pointer", "stroke-width": "0" });
+  svg.appendChild(dot);
+  dots.push({ dot, d });
+
+  if (labelSet.has(d.n)) {
+    const offset = d.f > 30 ? -10 : 10;
+    const anchor = d.m > 55 ? "end" : "start";
+    const lx = d.m > 55 ? cx - 7 : cx + 7;
+    const lbl = mkEl("text", { x: lx, y: cy + offset * 0.5 + 3, "text-anchor": anchor, "font-size": "8.5", fill: "#2B2A27" });
+    lbl.textContent = d.n.replace(", Arab Rep.", "").replace(", Islamic Rep.", "").replace(", Dem. People's Rep.", " (N)");
+    svg.appendChild(lbl);
+  }
+
+  dot.addEventListener("mouseenter", e => {
+    showTip(`${d.n}: ♀ ${d.f}%  ♂ ${d.m}%  (gap ${(d.m - d.f).toFixed(1)} pp)`, e);
+    dots.forEach(item => item.dot.style.opacity = item.d === d ? "1" : "0.15");
+  });
+  dot.addEventListener("mousemove", e => { tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY - 24) + "px"; });
+  dot.addEventListener("mouseleave", () => { hideTip(); dots.forEach(item => item.dot.style.opacity = "0.75"); });
+});
+
+// Legend
+const legendData = [
+  { color: "#EA5E33", label: ">40 pp gap" },
+  { color: "#F29A44", label: "25–40 pp" },
+  { color: "#C49A45", label: "15–25 pp" },
+  { color: "#8BAD72", label: "5–15 pp" },
+  { color: "#3D7A5A", label: "<5 pp (near parity)" }
+];
+let lx = margin.left;
+const legendY = margin.top + plotH + 36;
+legendData.forEach(item => {
+  svg.appendChild(mkEl("circle", { cx: lx + 5, cy: legendY - 3, r: "5", fill: item.color, opacity: "0.75" }));
+  const t = mkEl("text", { x: lx + 14, y: legendY, "font-size": "8.5", fill: "#7A786F" });
+  t.textContent = item.label;
+  svg.appendChild(t);
+  lx += 108;
+});
+</script>
+</body></html>
