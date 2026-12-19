@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Primary School Net Enrollment: Progress Since 1990</h1>
+<p class="subtitle">Adjusted net enrollment rate (% of primary school age children), showing change from c.1990 to c.2015. Many countries that started far below universal enrollment have made dramatic gains.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — Adjusted Net Enrollment Rate, Primary (SE.PRM.TENR)</p>
+<script>
+// Data from catalog: wb--SE-PRM-TENR (y=year of "a" value; "b"=c.2015 value)
+const data = [{"n":"Guinea","y":1991,"a":25.8,"b":78.1},{"n":"Burkina Faso","y":1992,"a":27.7,"b":79.3},{"n":"Djibouti","y":1992,"a":28.5,"b":62.1},{"n":"Ethiopia","y":1989,"a":28.7,"b":85.2},{"n":"Eritrea","y":1992,"a":29.1,"b":51.8},{"n":"Chad","y":1988,"a":33.3,"b":73.5},{"n":"Gambia, The","y":1992,"a":47.8,"b":81.8},{"n":"Burundi","y":1988,"a":49.2,"b":93.4},{"n":"Benin","y":1992,"a":49.2,"b":97.2},{"n":"Cote d'Ivoire","y":1992,"a":49.4,"b":93.7},{"n":"Cameroon","y":1991,"a":71.2,"b":92.9},{"n":"Eswatini","y":1992,"a":74.3,"b":82.6},{"n":"India","y":1990,"a":77.1,"b":97.7},{"n":"Cyprus","y":1992,"a":77.4,"b":97.8},{"n":"Colombia","y":1992,"a":80.0,"b":97.8},{"n":"Honduras","y":1991,"a":86.3,"b":80.5},{"n":"Ireland","y":1992,"a":88.0,"b":99.9},{"n":"Bahamas, The","y":1992,"a":88.5,"b":74.4},{"n":"Algeria","y":1992,"a":88.7,"b":99.6},{"n":"Greece","y":1992,"a":88.9,"b":98.2},{"n":"Costa Rica","y":1992,"a":89.0,"b":97.4},{"n":"Guyana","y":1992,"a":89.6,"b":97.3},{"n":"Barbados","y":1992,"a":89.7,"b":98.4},{"n":"Brunei Darussalam","y":1992,"a":91.7,"b":96.1},{"n":"Botswana","y":1992,"a":93.1,"b":88.3},{"n":"Cuba","y":1992,"a":93.9,"b":97.8},{"n":"Austria","y":1989,"a":94.3,"b":88.6},{"n":"Indonesia","y":1992,"a":94.5,"b":94.4}];
+
+const W = 700, H = 580;
+const pad = { left: 130, right: 140, top: 50, bottom: 20 };
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+const minV = 20, maxV = 102;
+const scale = v => pad.top + (maxV - v) / (maxV - minV) * (H - pad.top - pad.bottom);
+
+const xL = pad.left, xR = W - pad.right;
+
+// Grid lines
+[20, 40, 60, 80, 100].forEach(v => {
+  svg.appendChild(mkEl("line", { x1: xL, y1: scale(v), x2: xR, y2: scale(v), stroke: "#E2E0D5", "stroke-width": "0.5" }));
+  svg.appendChild(mkEl("text", { x: xL - 6, y: scale(v) + 3.5, "text-anchor": "end", "font-family": "JetBrains Mono, monospace", "font-size": "9", fill: "#7A786F" })).textContent = v + "%";
+});
+
+// Axis columns
+svg.appendChild(mkEl("line", { x1: xL, y1: pad.top - 20, x2: xL, y2: H - pad.bottom, stroke: "#C2C0B5", "stroke-width": "0.75" }));
+svg.appendChild(mkEl("line", { x1: xR, y1: pad.top - 20, x2: xR, y2: H - pad.bottom, stroke: "#C2C0B5", "stroke-width": "0.75" }));
+
+// Column headers
+const hdr = { "font-family": "JetBrains Mono, monospace", "font-size": "10", fill: "#7A786F", "font-weight": "500" };
+Object.assign(mkEl("text", { x: xL, y: pad.top - 26, "text-anchor": "middle", ...hdr }), {}).textContent;
+const lhdr = svg.appendChild(mkEl("text", { x: xL, y: pad.top - 26, "text-anchor": "middle", ...hdr }));
+lhdr.textContent = "c. 1990";
+const rhdr = svg.appendChild(mkEl("text", { x: xR, y: pad.top - 26, "text-anchor": "middle", ...hdr }));
+rhdr.textContent = "c. 2015";
+
+function colorForChange(a, b) {
+  const d = b - a;
+  if (d > 40) return "#3D7A5A";
+  if (d > 20) return "#5B9E78";
+  if (d > 5) return "#C49A45";
+  if (d >= -2) return "#9A9890";
+  return "#C4715A";
+}
+
+// Collision resolution
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 30; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i - 1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i - 1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  return sorted;
+}
+
+// Clamp to bounds
+function clampY(y) { return Math.max(pad.top, Math.min(H - pad.bottom, y)); }
+
+// Build label positions
+const leftLabels = data.map(d => ({ d, y: scale(d.a) }));
+const rightLabels = data.map(d => ({ d, y: scale(d.b) }));
+
+const resolvedLeft = resolveCollisions(leftLabels, 11);
+const resolvedRight = resolveCollisions(rightLabels, 11);
+
+resolvedLeft.forEach(item => { item.y = clampY(item.y); });
+resolvedRight.forEach(item => { item.y = clampY(item.y); });
+
+const leftMap = new Map(resolvedLeft.map(item => [item.d.n, item.y]));
+const rightMap = new Map(resolvedRight.map(item => [item.d.n, item.y]));
+
+const tip = document.getElementById("tip");
+function showTip(text, e) {
+  tip.textContent = text;
+  tip.style.opacity = "1";
+  tip.style.left = (e.clientX + 12) + "px";
+  tip.style.top = (e.clientY - 20) + "px";
+}
+function hideTip() { tip.style.opacity = "0"; }
+
+const groups = [];
+data.forEach(d => {
+  const col = colorForChange(d.a, d.b);
+  const ya = scale(d.a), yb = scale(d.b);
+  const lyA = leftMap.get(d.n), lyB = rightMap.get(d.n);
+
+  const g = svg.appendChild(mkEl("g", {}));
+  g.style.cursor = "pointer";
+
+  // connecting line
+  g.appendChild(mkEl("line", { x1: xL, y1: ya, x2: xR, y2: yb, stroke: col, "stroke-width": "1.2", opacity: "0.85" }));
+
+  // dots
+  g.appendChild(mkEl("circle", { cx: xL, cy: ya, r: "2.5", fill: col }));
+  g.appendChild(mkEl("circle", { cx: xR, cy: yb, r: "2.5", fill: col }));
+
+  // leader lines from label to dot
+  if (Math.abs(lyA - ya) > 2) {
+    g.appendChild(mkEl("line", { x1: xL - 4, y1: lyA, x2: xL - 1, y2: ya, stroke: col, "stroke-width": "0.5", opacity: "0.4" }));
+  }
+  if (Math.abs(lyB - yb) > 2) {
+    g.appendChild(mkEl("line", { x1: xR + 4, y1: lyB, x2: xR + 1, y2: yb, stroke: col, "stroke-width": "0.5", opacity: "0.4" }));
+  }
+
+  // left label
+  const ltxt = g.appendChild(mkEl("text", { x: xL - 7, y: lyA + 3.5, "text-anchor": "end", "font-size": "9", "font-weight": "500", fill: "#2B2A27" }));
+  ltxt.textContent = `${d.a}  ${d.n}`;
+
+  // right label
+  const rtxt = g.appendChild(mkEl("text", { x: xR + 7, y: lyB + 3.5, "text-anchor": "start", "font-size": "9", "font-weight": "500", fill: "#2B2A27" }));
+  rtxt.textContent = `${d.b}  ${d.n}`;
+
+  // invisible hit area
+  const hit = g.appendChild(mkEl("line", { x1: xL, y1: ya, x2: xR, y2: yb, stroke: "transparent", "stroke-width": "12" }));
+
+  groups.push({ g, hit });
+
+  hit.addEventListener("mouseover", e => {
+    groups.forEach(({ g: gg }) => { gg.style.opacity = gg === g ? "1" : "0.1"; });
+    const diff = d.b - d.a;
+    const sign = diff >= 0 ? "+" : "";
+    showTip(`${d.n}: ${d.a}% → ${d.b}% (${sign}${diff.toFixed(1)} pp)`, e);
+  });
+  hit.addEventListener("mousemove", e => showTip(`${d.n}: ${d.a}% → ${d.b}% (${d.b - d.a >= 0 ? "+" : ""}${(d.b - d.a).toFixed(1)} pp)`, e));
+  hit.addEventListener("mouseout", () => {
+    groups.forEach(({ g: gg }) => { gg.style.opacity = "1"; });
+    hideTip();
+  });
+});
+
+// Legend
+const legendX = 10, legendY = 12;
+const legendItems = [
+  { col: "#3D7A5A", label: "> 40 pp gain" },
+  { col: "#5B9E78", label: "20–40 pp gain" },
+  { col: "#C49A45", label: "0–20 pp gain" },
+  { col: "#C4715A", label: "Declined" },
+];
+legendItems.forEach((item, i) => {
+  svg.appendChild(mkEl("rect", { x: legendX + i * 100, y: legendY, width: 10, height: 10, fill: item.col, rx: "1" }));
+  const lt = svg.appendChild(mkEl("text", { x: legendX + i * 100 + 14, y: legendY + 8, "font-size": "9", fill: "#7A786F" }));
+  lt.textContent = item.label;
+});
+</script>
+</body></html>
