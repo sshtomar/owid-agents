@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 560px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Coal Rents as a Share of GDP, 1990–2021</h1>
+<p class="subtitle">Revenue from coal extraction relative to GDP for major coal economies. The 2008 commodity price shock drove coal rents to multi-decade highs, followed by a sustained decline as energy transition policy and cheap renewables eroded coal's value.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — Coal rents (% of GDP) (NY.GDP.COAL.RT.ZS)</p>
+<script>
+// Data from catalog: wb--NY-GDP-COAL-RT-ZS
+const data = [
+  {"n":"China","pts":[{"y":1990,"v":1.71},{"y":1992,"v":0.7},{"y":1994,"v":0.06},{"y":1996,"v":0.13},{"y":1998,"v":0.15},{"y":2000,"v":0.15},{"y":2002,"v":0.26},{"y":2004,"v":2.48},{"y":2005,"v":1.84},{"y":2006,"v":1.84},{"y":2007,"v":2.1},{"y":2008,"v":4.95},{"y":2009,"v":1.71},{"y":2010,"v":2.74},{"y":2011,"v":3.53},{"y":2012,"v":1.78},{"y":2013,"v":1.08},{"y":2014,"v":0.8},{"y":2015,"v":0.4},{"y":2016,"v":0.41},{"y":2017,"v":0.54},{"y":2018,"v":0.58},{"y":2019,"v":0.45},{"y":2020,"v":0.36},{"y":2021,"v":0.61}]},
+  {"n":"Kazakhstan","pts":[{"y":1990,"v":2.93},{"y":1992,"v":2.01},{"y":1994,"v":0.77},{"y":1996,"v":0.88},{"y":1998,"v":0.55},{"y":2000,"v":0.76},{"y":2002,"v":0.84},{"y":2004,"v":2.87},{"y":2005,"v":1.89},{"y":2006,"v":1.57},{"y":2007,"v":1.51},{"y":2008,"v":4.77},{"y":2009,"v":1.77},{"y":2010,"v":2.45},{"y":2011,"v":2.47},{"y":2012,"v":1.16},{"y":2013,"v":0.54},{"y":2014,"v":0.52},{"y":2015,"v":0.43},{"y":2016,"v":0.69},{"y":2017,"v":0.84},{"y":2018,"v":0.93},{"y":2019,"v":0.66},{"y":2020,"v":0.57},{"y":2021,"v":0.85}]},
+  {"n":"Indonesia","pts":[{"y":1990,"v":0.06},{"y":1992,"v":0.06},{"y":1994,"v":0.02},{"y":1996,"v":0.05},{"y":1998,"v":0.15},{"y":2000,"v":0.15},{"y":2002,"v":0.21},{"y":2004,"v":1.44},{"y":2005,"v":1.05},{"y":2006,"v":1.21},{"y":2007,"v":1.75},{"y":2008,"v":3.72},{"y":2009,"v":1.38},{"y":2010,"v":2.02},{"y":2011,"v":3.04},{"y":2012,"v":1.76},{"y":2013,"v":1.31},{"y":2014,"v":1.07},{"y":2015,"v":0.62},{"y":2016,"v":0.66},{"y":2017,"v":0.85},{"y":2018,"v":1.07},{"y":2019,"v":0.8},{"y":2020,"v":0.67},{"y":2021,"v":1.22}]},
+  {"n":"India","pts":[{"y":1990,"v":0.77},{"y":1992,"v":0.84},{"y":1994,"v":0.57},{"y":1996,"v":0.77},{"y":1998,"v":0.53},{"y":2000,"v":0.49},{"y":2002,"v":0.57},{"y":2004,"v":1.36},{"y":2005,"v":1.1},{"y":2006,"v":1.1},{"y":2007,"v":1.19},{"y":2008,"v":2.84},{"y":2009,"v":1.39},{"y":2010,"v":1.63},{"y":2011,"v":2.01},{"y":2012,"v":1.48},{"y":2013,"v":1.21},{"y":2014,"v":0.98},{"y":2015,"v":0.77},{"y":2016,"v":0.81},{"y":2017,"v":0.94},{"y":2018,"v":1.16},{"y":2019,"v":0.83},{"y":2020,"v":0.7},{"y":2021,"v":1.28}]},
+  {"n":"Colombia","pts":[{"y":1990,"v":0.32},{"y":1992,"v":0.16},{"y":1994,"v":0.02},{"y":1996,"v":0.03},{"y":1998,"v":0.02},{"y":2000,"v":0.01},{"y":2002,"v":0.02},{"y":2004,"v":1.07},{"y":2005,"v":0.6},{"y":2006,"v":0.67},{"y":2007,"v":1.01},{"y":2008,"v":2.52},{"y":2009,"v":0.69},{"y":2010,"v":1.27},{"y":2011,"v":1.78},{"y":2012,"v":1.03},{"y":2013,"v":0.73},{"y":2014,"v":0.59},{"y":2015,"v":0.57},{"y":2016,"v":0.71},{"y":2017,"v":0.86},{"y":2018,"v":0.87},{"y":2019,"v":0.67},{"y":2020,"v":0.39},{"y":2021,"v":0.73}]},
+  {"n":"Australia","pts":[{"y":1990,"v":0.37},{"y":1992,"v":0.26},{"y":1994,"v":0.05},{"y":1996,"v":0.11},{"y":1998,"v":0.18},{"y":2000,"v":0.18},{"y":2002,"v":0.4},{"y":2004,"v":0.93},{"y":2005,"v":1.01},{"y":2006,"v":1.07},{"y":2007,"v":0.86},{"y":2008,"v":2.96},{"y":2009,"v":1.5},{"y":2010,"v":2.01},{"y":2011,"v":2.35},{"y":2012,"v":1.19},{"y":2013,"v":0.81},{"y":2014,"v":0.75},{"y":2015,"v":0.47},{"y":2016,"v":0.6},{"y":2017,"v":0.78},{"y":2018,"v":0.8},{"y":2019,"v":0.69},{"y":2020,"v":0.54},{"y":2021,"v":0.79}]}
+];
+
+const colors = {
+  "China":      "#EA5E33",
+  "Kazakhstan": "#F29A44",
+  "Indonesia":  "#C49A45",
+  "India":      "#8BAD72",
+  "Colombia":   "#5B9E78",
+  "Australia":  "#7B9ED9"
+};
+
+const W = 760, H = 420;
+const margin = { top: 30, right: 110, bottom: 36, left: 46 };
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+const yearMin = 1990, yearMax = 2021;
+const valMin = 0, valMax = 5.5;
+
+const xScale = y => margin.left + (y - yearMin) / (yearMax - yearMin) * (W - margin.left - margin.right);
+const yScale = v => margin.top + (valMax - v) / (valMax - valMin) * (H - margin.top - margin.bottom);
+
+// Grid lines
+[0, 1, 2, 3, 4, 5].forEach(v => {
+  svg.appendChild(mkEl("line", { x1: margin.left, y1: yScale(v), x2: W - margin.right, y2: yScale(v), stroke: "#E2E0D5", "stroke-width": "0.5" }));
+  svg.appendChild(mkEl("text", { x: margin.left - 6, y: yScale(v) + 3, "text-anchor": "end", "font-family": "'JetBrains Mono', monospace", "font-size": "9", fill: "#7A786F" })).textContent = v + "%";
+});
+
+// X axis labels
+[1990, 1995, 2000, 2005, 2008, 2010, 2015, 2021].forEach(y => {
+  svg.appendChild(mkEl("text", { x: xScale(y), y: H - margin.bottom + 14, "text-anchor": "middle", "font-family": "'JetBrains Mono', monospace", "font-size": "9", fill: "#7A786F" })).textContent = y;
+  svg.appendChild(mkEl("line", { x1: xScale(y), y1: H - margin.bottom, x2: xScale(y), y2: H - margin.bottom + 4, stroke: "#C2C0B5", "stroke-width": "0.5" }));
+});
+
+// 2008 annotation
+svg.appendChild(mkEl("line", { x1: xScale(2008), y1: margin.top, x2: xScale(2008), y2: H - margin.bottom, stroke: "#EA5E33", "stroke-width": "0.5", "stroke-dasharray": "4,3", opacity: "0.4" }));
+const annot = mkEl("text", { x: xScale(2008) + 3, y: margin.top + 10, "font-size": "8.5", "font-family": "'JetBrains Mono', monospace", fill: "#EA5E33", opacity: "0.7" });
+annot.textContent = "2008 price spike";
+svg.appendChild(annot);
+
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 30; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i - 1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i - 1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  sorted.forEach(item => { item.y = Math.max(margin.top + 6, Math.min(H - margin.bottom - 2, item.y)); });
+  return sorted;
+}
+
+const tip = document.getElementById("tip");
+const groups = [];
+
+data.forEach(series => {
+  const pts = series.pts;
+  if (pts.length < 2) return;
+  const color = colors[series.n] || "#9A9890";
+  const g = mkEl("g", {});
+
+  const pathD = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${xScale(p.y)} ${yScale(p.v)}`).join(" ");
+  const line = mkEl("path", { d: pathD, stroke: color, "stroke-width": "1.5", fill: "none", "stroke-linejoin": "round", "stroke-linecap": "round" });
+  g.appendChild(line);
+
+  const hit = mkEl("path", { d: pathD, stroke: "transparent", "stroke-width": "12", fill: "none", style: "cursor:pointer" });
+  g.appendChild(hit);
+
+  const lastPt = pts[pts.length - 1];
+  groups.push({ g, line, hit, series, lastPt, color });
+  svg.appendChild(g);
+});
+
+// Endpoint labels
+const labelItems = groups.map(({ series, lastPt, color }) => ({
+  n: series.n, color, y: yScale(lastPt.v), v: lastPt.v
+}));
+const resolved = resolveCollisions(labelItems, 11);
+const labelMap = Object.fromEntries(resolved.map(item => [item.n, item.y]));
+
+groups.forEach(({ g, series, lastPt }) => {
+  const lx = xScale(lastPt.y) + 6;
+  const ly = labelMap[series.n];
+  const rawY = yScale(lastPt.v);
+  if (Math.abs(ly - rawY) > 3) {
+    g.appendChild(mkEl("line", { x1: xScale(lastPt.y) + 1, y1: rawY, x2: lx - 1, y2: ly, stroke: colors[series.n] || "#9A9890", "stroke-width": "0.5", opacity: "0.4" }));
+  }
+  const label = mkEl("text", { x: lx, y: ly + 3, "font-size": "9.5", "font-weight": "500", fill: colors[series.n] || "#9A9890" });
+  label.textContent = `${lastPt.v}%  ${series.n}`;
+  g.appendChild(label);
+});
+
+groups.forEach(({ g, line, hit, series }) => {
+  hit.addEventListener("mousemove", e => {
+    const rect = svg.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const ratio = (mx - margin.left) / (W - margin.left - margin.right);
+    const year = yearMin + ratio * (yearMax - yearMin);
+    const pts = series.pts;
+    let nearest = pts[0];
+    pts.forEach(p => { if (Math.abs(p.y - year) < Math.abs(nearest.y - year)) nearest = p; });
+
+    groups.forEach(og => {
+      og.line.style.opacity = og.series.n === series.n ? "1" : "0.08";
+      og.line.style.strokeWidth = og.series.n === series.n ? "2.5" : "1.5";
+    });
+
+    tip.style.opacity = "1";
+    tip.style.left = (e.clientX + 12) + "px";
+    tip.style.top = (e.clientY - 20) + "px";
+    tip.textContent = `${series.n} ${nearest.y}: ${nearest.v}% of GDP`;
+  });
+
+  hit.addEventListener("mouseleave", () => {
+    groups.forEach(og => { og.line.style.opacity = "1"; og.line.style.strokeWidth = "1.5"; });
+    tip.style.opacity = "0";
+  });
+});
+
+svg.appendChild(mkEl("line", { x1: margin.left, y1: margin.top, x2: margin.left, y2: H - margin.bottom, stroke: "#C2C0B5", "stroke-width": "0.5" }));
+svg.appendChild(mkEl("line", { x1: margin.left, y1: H - margin.bottom, x2: W - margin.right, y2: H - margin.bottom, stroke: "#C2C0B5", "stroke-width": "0.5" }));
+</script>
+</body></html>

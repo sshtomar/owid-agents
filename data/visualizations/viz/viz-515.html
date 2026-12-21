@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 560px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Household Consumption as % of GDP, 1990–2024</h1>
+<p class="subtitle">China's household consumption share collapsed from 50% to 35% as investment-driven growth crowded out consumer spending — a structural divergence from all other major economies. India and Brazil followed different paths.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — Household final consumption expenditure (% of GDP) (NE.CON.PRVT.ZS)</p>
+<script>
+// Data from catalog: wb--NE-CON-PRVT-ZS
+const data = [
+  {"n":"Brazil","pts":[{"y":1990,"v":59.3},{"y":1992,"v":61.5},{"y":1994,"v":59.6},{"y":1996,"v":65.2},{"y":1998,"v":64.1},{"y":2000,"v":64.6},{"y":2002,"v":61.9},{"y":2004,"v":60.2},{"y":2006,"v":60.4},{"y":2008,"v":59.7},{"y":2010,"v":60.2},{"y":2012,"v":61.4},{"y":2014,"v":63},{"y":2016,"v":64.3},{"y":2018,"v":64.6},{"y":2020,"v":63.1},{"y":2022,"v":63.1},{"y":2024,"v":64}]},
+  {"n":"India","pts":[{"y":1990,"v":67.1},{"y":1992,"v":65.7},{"y":1994,"v":64.8},{"y":1996,"v":64.6},{"y":1998,"v":63.8},{"y":2000,"v":63.7},{"y":2002,"v":63},{"y":2004,"v":58.4},{"y":2006,"v":56.1},{"y":2008,"v":56.7},{"y":2010,"v":54.7},{"y":2012,"v":56.5},{"y":2014,"v":58.1},{"y":2016,"v":59.3},{"y":2018,"v":59.3},{"y":2020,"v":61.1},{"y":2022,"v":57.1},{"y":2024,"v":56.9}]},
+  {"n":"France","pts":[{"y":1990,"v":54.7},{"y":1992,"v":54.6},{"y":1994,"v":54.7},{"y":1996,"v":54.9},{"y":1998,"v":53.9},{"y":2000,"v":53.8},{"y":2002,"v":54},{"y":2004,"v":54.1},{"y":2006,"v":54.4},{"y":2008,"v":54.6},{"y":2010,"v":55.4},{"y":2012,"v":54.9},{"y":2014,"v":54.5},{"y":2016,"v":54.6},{"y":2018,"v":54.5},{"y":2020,"v":53.6},{"y":2022,"v":54.1},{"y":2024,"v":54.4}]},
+  {"n":"Germany","pts":[{"y":1990,"v":55.8},{"y":1992,"v":55.5},{"y":1994,"v":55.9},{"y":1996,"v":56},{"y":1998,"v":55.5},{"y":2000,"v":56.4},{"y":2002,"v":56.3},{"y":2004,"v":57},{"y":2006,"v":56.5},{"y":2008,"v":55},{"y":2010,"v":55.8},{"y":2012,"v":55.3},{"y":2014,"v":53.9},{"y":2016,"v":53.4},{"y":2018,"v":53.1},{"y":2020,"v":51.3},{"y":2022,"v":53.3},{"y":2024,"v":53.8}]},
+  {"n":"Japan","pts":[{"y":1990,"v":49.3},{"y":1992,"v":49.5},{"y":1994,"v":51.5},{"y":1996,"v":51.2},{"y":1998,"v":52.1},{"y":2000,"v":52.7},{"y":2002,"v":54},{"y":2004,"v":53.9},{"y":2006,"v":54.3},{"y":2008,"v":55},{"y":2010,"v":56.1},{"y":2012,"v":56.9},{"y":2014,"v":56.6},{"y":2016,"v":53.8},{"y":2018,"v":53.7},{"y":2020,"v":52.9},{"y":2022,"v":54.5},{"y":2024,"v":53.1}]},
+  {"n":"China","pts":[{"y":1990,"v":49.9},{"y":1992,"v":45.2},{"y":1994,"v":44.1},{"y":1996,"v":46.9},{"y":1998,"v":45.5},{"y":2000,"v":46.8},{"y":2002,"v":45},{"y":2004,"v":40.7},{"y":2006,"v":38},{"y":2008,"v":35.5},{"y":2010,"v":34.6},{"y":2012,"v":35.7},{"y":2014,"v":37},{"y":2016,"v":39.2},{"y":2018,"v":38.9},{"y":2020,"v":38.2},{"y":2022,"v":37.8},{"y":2024,"v":40}]}
+];
+
+const colors = {
+  "Brazil":  "#EA5E33",
+  "India":   "#F29A44",
+  "France":  "#C49A45",
+  "Germany": "#8BAD72",
+  "Japan":   "#5B9E78",
+  "China":   "#4A7EC7"
+};
+
+const W = 760, H = 420;
+const margin = { top: 30, right: 110, bottom: 36, left: 46 };
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+const yearMin = 1990, yearMax = 2024;
+const valMin = 30, valMax = 72;
+
+const xScale = y => margin.left + (y - yearMin) / (yearMax - yearMin) * (W - margin.left - margin.right);
+const yScale = v => margin.top + (valMax - v) / (valMax - valMin) * (H - margin.top - margin.bottom);
+
+[30, 35, 40, 45, 50, 55, 60, 65, 70].forEach(v => {
+  svg.appendChild(mkEl("line", { x1: margin.left, y1: yScale(v), x2: W - margin.right, y2: yScale(v), stroke: "#E2E0D5", "stroke-width": "0.5" }));
+  svg.appendChild(mkEl("text", { x: margin.left - 6, y: yScale(v) + 3, "text-anchor": "end", "font-family": "'JetBrains Mono', monospace", "font-size": "9", fill: "#7A786F" })).textContent = v + "%";
+});
+
+[1990, 1995, 2000, 2005, 2010, 2015, 2020, 2024].forEach(y => {
+  svg.appendChild(mkEl("text", { x: xScale(y), y: H - margin.bottom + 14, "text-anchor": "middle", "font-family": "'JetBrains Mono', monospace", "font-size": "9", fill: "#7A786F" })).textContent = y;
+  svg.appendChild(mkEl("line", { x1: xScale(y), y1: H - margin.bottom, x2: xScale(y), y2: H - margin.bottom + 4, stroke: "#C2C0B5", "stroke-width": "0.5" }));
+});
+
+// China annotation at 2010 trough
+const cx2010 = xScale(2010), cy2010 = yScale(34.6);
+svg.appendChild(mkEl("circle", { cx: cx2010, cy: cy2010, r: "4", fill: "none", stroke: "#4A7EC7", "stroke-width": "1.5" }));
+const ann = mkEl("text", { x: cx2010 - 6, y: cy2010 - 8, "text-anchor": "end", "font-size": "8.5", "font-family": "'JetBrains Mono', monospace", fill: "#4A7EC7", opacity: "0.85" });
+ann.textContent = "China min 34.6% (2010)";
+svg.appendChild(ann);
+
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 30; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i - 1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i - 1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  sorted.forEach(item => { item.y = Math.max(margin.top + 6, Math.min(H - margin.bottom - 2, item.y)); });
+  return sorted;
+}
+
+const tip = document.getElementById("tip");
+const groups = [];
+
+data.forEach(series => {
+  const pts = series.pts;
+  if (pts.length < 2) return;
+  const color = colors[series.n] || "#9A9890";
+  const g = mkEl("g", {});
+
+  const pathD = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${xScale(p.y)} ${yScale(p.v)}`).join(" ");
+  const line = mkEl("path", { d: pathD, stroke: color, "stroke-width": series.n === "China" ? "2" : "1.5", fill: "none", "stroke-linejoin": "round", "stroke-linecap": "round" });
+  g.appendChild(line);
+
+  const hit = mkEl("path", { d: pathD, stroke: "transparent", "stroke-width": "12", fill: "none", style: "cursor:pointer" });
+  g.appendChild(hit);
+
+  const lastPt = pts[pts.length - 1];
+  groups.push({ g, line, hit, series, lastPt, color });
+  svg.appendChild(g);
+});
+
+const labelItems = groups.map(({ series, lastPt, color }) => ({
+  n: series.n, color, y: yScale(lastPt.v), v: lastPt.v
+}));
+const resolved = resolveCollisions(labelItems, 11);
+const labelMap = Object.fromEntries(resolved.map(item => [item.n, item.y]));
+
+groups.forEach(({ g, series, lastPt }) => {
+  const lx = xScale(lastPt.y) + 6;
+  const ly = labelMap[series.n];
+  const rawY = yScale(lastPt.v);
+  if (Math.abs(ly - rawY) > 3) {
+    g.appendChild(mkEl("line", { x1: xScale(lastPt.y) + 1, y1: rawY, x2: lx - 1, y2: ly, stroke: colors[series.n] || "#9A9890", "stroke-width": "0.5", opacity: "0.4" }));
+  }
+  const label = mkEl("text", { x: lx, y: ly + 3, "font-size": "9.5", "font-weight": "500", fill: colors[series.n] || "#9A9890" });
+  label.textContent = `${lastPt.v}%  ${series.n}`;
+  g.appendChild(label);
+});
+
+groups.forEach(({ g, line, hit, series }) => {
+  hit.addEventListener("mousemove", e => {
+    const rect = svg.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const ratio = (mx - margin.left) / (W - margin.left - margin.right);
+    const year = yearMin + ratio * (yearMax - yearMin);
+    const pts = series.pts;
+    let nearest = pts[0];
+    pts.forEach(p => { if (Math.abs(p.y - year) < Math.abs(nearest.y - year)) nearest = p; });
+
+    groups.forEach(og => {
+      og.line.style.opacity = og.series.n === series.n ? "1" : "0.08";
+      og.line.style.strokeWidth = og.series.n === series.n ? "2.5" : "1.5";
+    });
+
+    tip.style.opacity = "1";
+    tip.style.left = (e.clientX + 12) + "px";
+    tip.style.top = (e.clientY - 20) + "px";
+    tip.textContent = `${series.n} ${nearest.y}: ${nearest.v}% of GDP`;
+  });
+  hit.addEventListener("mouseleave", () => {
+    groups.forEach(og => { og.line.style.opacity = "1"; og.line.style.strokeWidth = og.series.n === "China" ? "2" : "1.5"; });
+    tip.style.opacity = "0";
+  });
+});
+
+svg.appendChild(mkEl("line", { x1: margin.left, y1: margin.top, x2: margin.left, y2: H - margin.bottom, stroke: "#C2C0B5", "stroke-width": "0.5" }));
+svg.appendChild(mkEl("line", { x1: margin.left, y1: H - margin.bottom, x2: W - margin.right, y2: H - margin.bottom, stroke: "#C2C0B5", "stroke-width": "0.5" }));
+</script>
+</body></html>
