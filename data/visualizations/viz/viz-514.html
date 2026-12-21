@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 560px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Current Account Balance: 2000 vs. 2024</h1>
+<p class="subtitle">Germany swung from a deficit to the world's largest surplus. Japan's surplus narrowed as China's grew. The US, Australia, and Brazil remain persistent deficit economies — a structural imbalance in global trade.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — Current account balance (% of GDP) (BN.CAB.XOKA.GD.ZS)</p>
+<script>
+// Data from catalog: wb--BN-CAB-XOKA-GD-ZS
+// Slope: year 2000 (v) vs. 2024 (b)
+const data = [
+  {"n":"Germany",   "y":2000, "v":-1.8, "b":5.8},
+  {"n":"Japan",     "y":2000, "v":2.6,  "b":4.6},
+  {"n":"China",     "y":2000, "v":1.7,  "b":2.5},
+  {"n":"Argentina", "y":2000, "v":-3.2, "b":0.9},
+  {"n":"Italy",     "y":2000, "v":-0.3, "b":0.8},
+  {"n":"France",    "y":2000, "v":1.2,  "b":-0.3},
+  {"n":"Canada",    "y":2000, "v":2.5,  "b":-0.5},
+  {"n":"India",     "y":2000, "v":-1.0, "b":-0.9},
+  {"n":"Australia", "y":2000, "v":-3.9, "b":-2.3},
+  {"n":"Brazil",    "y":2000, "v":-4.0, "b":-3.0}
+];
+
+const W = 620, H = 500;
+const pad = { left: 130, right: 140, top: 50, bottom: 30 };
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+const vals = data.flatMap(d => [d.a, d.b]);
+const minV = Math.min(...vals) - 0.5;
+const maxV = Math.max(...vals) + 0.5;
+const scale = v => pad.top + (maxV - v) / (maxV - minV) * (H - pad.top - pad.bottom);
+
+const xL = pad.left;
+const xR = W - pad.right;
+
+function colorForChange(d) {
+  const ch = d.b - d.v;
+  if (ch > 5) return "#EA5E33";
+  if (ch > 2) return "#F29A44";
+  if (ch > 0) return "#C49A45";
+  if (ch > -2) return "#8BAD72";
+  return "#5B9E78";
+}
+
+// Zero line
+const y0 = scale(0);
+svg.appendChild(mkEl("line", { x1: xL, y1: y0, x2: xR, y2: y0, stroke: "#C2C0B5", "stroke-width": "0.8", "stroke-dasharray": "4,3" }));
+svg.appendChild(mkEl("text", { x: xL - 5, y: y0 + 3, "text-anchor": "end", "font-family": "'JetBrains Mono', monospace", "font-size": "9", fill: "#7A786F" })).textContent = "0%";
+
+// Grid
+[-4, -2, 0, 2, 4, 6].forEach(v => {
+  if (v === 0) return;
+  svg.appendChild(mkEl("line", { x1: xL, y1: scale(v), x2: xR, y2: scale(v), stroke: "#E2E0D5", "stroke-width": "0.5" }));
+  svg.appendChild(mkEl("text", { x: xL - 5, y: scale(v) + 3, "text-anchor": "end", "font-family": "'JetBrains Mono', monospace", "font-size": "9", fill: "#7A786F" })).textContent = v + "%";
+});
+
+// Column headers
+const hdr2000 = mkEl("text", { x: xL, y: pad.top - 10, "text-anchor": "middle", "font-family": "'JetBrains Mono', monospace", "font-size": "10", fill: "#7A786F", "font-weight": "500" });
+hdr2000.textContent = "2000";
+svg.appendChild(hdr2000);
+const hdr2024 = mkEl("text", { x: xR, y: pad.top - 10, "text-anchor": "middle", "font-family": "'JetBrains Mono', monospace", "font-size": "10", fill: "#7A786F", "font-weight": "500" });
+hdr2024.textContent = "2024";
+svg.appendChild(hdr2024);
+
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 40; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i - 1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i - 1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  sorted.forEach(item => { item.y = Math.max(pad.top + 4, Math.min(H - pad.bottom - 2, item.y)); });
+  return sorted;
+}
+
+const tip = document.getElementById("tip");
+const rows = [];
+
+data.forEach(d => {
+  const ya = scale(d.v), yb = scale(d.b);
+  const color = colorForChange(d);
+  const g = mkEl("g", {});
+
+  const line = mkEl("line", { x1: xL, y1: ya, x2: xR, y2: yb, stroke: color, "stroke-width": "1.5", "stroke-linecap": "round" });
+  g.appendChild(line);
+
+  // Dots
+  g.appendChild(mkEl("circle", { cx: xL, cy: ya, r: "3", fill: color }));
+  g.appendChild(mkEl("circle", { cx: xR, cy: yb, r: "3", fill: color }));
+
+  // Hit line
+  const hit = mkEl("line", { x1: xL, y1: ya, x2: xR, y2: yb, stroke: "transparent", "stroke-width": "12", style: "cursor:pointer" });
+  g.appendChild(hit);
+
+  rows.push({ g, line, hit, d, color, ya, yb });
+  svg.appendChild(g);
+
+  hit.addEventListener("mouseenter", e => {
+    rows.forEach(r => r.line.style.opacity = r.d.n === d.n ? "1" : "0.1");
+    tip.style.opacity = "1";
+    const ch = (d.b - d.v).toFixed(1);
+    const sign = d.b > d.v ? "+" : "";
+    tip.textContent = `${d.n}: ${d.v}% → ${d.b}% (${sign}${ch} pp)`;
+  });
+  hit.addEventListener("mousemove", e => {
+    tip.style.left = (e.clientX + 12) + "px";
+    tip.style.top = (e.clientY - 20) + "px";
+  });
+  hit.addEventListener("mouseleave", () => {
+    rows.forEach(r => r.line.style.opacity = "1");
+    tip.style.opacity = "0";
+  });
+});
+
+// Left labels (2000 values)
+const leftItems = rows.map(({ d, ya, color }) => ({ n: d.n, v: d.v, y: ya, color }));
+const leftR = resolveCollisions(leftItems, 13);
+const leftMap = Object.fromEntries(leftR.map(item => [item.n, item.y]));
+rows.forEach(({ d, ya, color }) => {
+  const ly = leftMap[d.n];
+  if (Math.abs(ly - ya) > 3) {
+    svg.appendChild(mkEl("line", { x1: xL - 2, y1: ya, x2: xL - 2, y2: ly, stroke: color, "stroke-width": "0.5", opacity: "0.4" }));
+  }
+  const t = mkEl("text", { x: xL - 10, y: ly + 3.5, "text-anchor": "end", "font-size": "9.5", fill: "#2B2A27" });
+  t.textContent = `${d.n}  ${d.v > 0 ? "+" : ""}${d.v}%`;
+  svg.appendChild(t);
+});
+
+// Right labels (2024 values)
+const rightItems = rows.map(({ d, yb, color }) => ({ n: d.n, v: d.b, y: yb, color }));
+const rightR = resolveCollisions(rightItems, 13);
+const rightMap = Object.fromEntries(rightR.map(item => [item.n, item.y]));
+rows.forEach(({ d, yb, color }) => {
+  const ly = rightMap[d.n];
+  if (Math.abs(ly - yb) > 3) {
+    svg.appendChild(mkEl("line", { x1: xR + 2, y1: yb, x2: xR + 2, y2: ly, stroke: color, "stroke-width": "0.5", opacity: "0.4" }));
+  }
+  const t = mkEl("text", { x: xR + 10, y: ly + 3.5, "font-size": "9.5", fill: "#2B2A27" });
+  t.textContent = `${d.b > 0 ? "+" : ""}${d.b}%  ${d.n}`;
+  svg.appendChild(t);
+});
+
+// Axis columns
+svg.appendChild(mkEl("line", { x1: xL, y1: pad.top - 4, x2: xL, y2: H - pad.bottom, stroke: "#C2C0B5", "stroke-width": "0.5" }));
+svg.appendChild(mkEl("line", { x1: xR, y1: pad.top - 4, x2: xR, y2: H - pad.bottom, stroke: "#C2C0B5", "stroke-width": "0.5" }));
+
+// Legend: color = change magnitude
+const legendData = [{c:"#EA5E33",l:">+5pp"},{c:"#F29A44",l:"+2 to +5pp"},{c:"#C49A45",l:"0 to +2pp"},{c:"#8BAD72",l:"-2 to 0pp"},{c:"#5B9E78",l:"< -2pp"}];
+let lx = pad.left;
+const legendY = H - 8;
+legendData.forEach(({c, l}) => {
+  svg.appendChild(mkEl("rect", { x: lx, y: legendY - 7, width: 8, height: 7, fill: c, rx:"1" }));
+  const lt = mkEl("text", { x: lx + 11, y: legendY, "font-size": "8.5", fill: "#7A786F" });
+  lt.textContent = l;
+  svg.appendChild(lt);
+  lx += 90;
+});
+const legTitle = mkEl("text", { x: pad.left - 2, y: legendY - 10, "font-size": "8.5", fill: "#9A9890" });
+legTitle.textContent = "Change 2000→2024:";
+svg.appendChild(legTitle);
+</script>
+</body></html>
