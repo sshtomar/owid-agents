@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Solar and Wind Share of Electricity, 2000–2024</h1>
+<p class="subtitle">Percentage of electricity generated from solar and wind sources. Denmark leads at 69%, while China and India — the world's two most populous nations — have both crossed 10% from near zero in 2000.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: Our World in Data / Ember / Energy Institute</p>
+<script>
+// Data from notebook viz-511
+const data = [{"n":"Denmark","pts":[{"y":2000,"v":11.83},{"y":2001,"v":11.48},{"y":2002,"v":12.48},{"y":2003,"v":12.09},{"y":2004,"v":16.38},{"y":2005,"v":18.32},{"y":2006,"v":13.42},{"y":2007,"v":18.32},{"y":2008,"v":19.0},{"y":2009,"v":18.57},{"y":2010,"v":20.18},{"y":2011,"v":27.86},{"y":2012,"v":33.92},{"y":2013,"v":33.63},{"y":2014,"v":42.7},{"y":2015,"v":51.18},{"y":2016,"v":44.47},{"y":2017,"v":50.26},{"y":2018,"v":49.16},{"y":2019,"v":58.26},{"y":2020,"v":61.27},{"y":2021,"v":52.73},{"y":2022,"v":60.88},{"y":2023,"v":68.13},{"y":2024,"v":69.1}]},{"n":"Portugal","pts":[{"y":2000,"v":0.39},{"y":2001,"v":0.56},{"y":2002,"v":0.79},{"y":2003,"v":1.08},{"y":2004,"v":1.84},{"y":2005,"v":3.85},{"y":2006,"v":6.05},{"y":2007,"v":8.69},{"y":2008,"v":12.79},{"y":2009,"v":15.67},{"y":2010,"v":17.56},{"y":2011,"v":18.23},{"y":2012,"v":23.44},{"y":2013,"v":24.81},{"y":2014,"v":24.59},{"y":2015,"v":24.25},{"y":2016,"v":22.59},{"y":2017,"v":22.99},{"y":2018,"v":23.36},{"y":2019,"v":29.09},{"y":2020,"v":27.28},{"y":2021,"v":31.39},{"y":2022,"v":36.2},{"y":2023,"v":39.75},{"y":2024,"v":45.39}]},{"n":"Netherlands","pts":[{"y":2000,"v":0.95},{"y":2001,"v":0.91},{"y":2002,"v":1.02},{"y":2003,"v":1.41},{"y":2004,"v":1.9},{"y":2005,"v":2.14},{"y":2006,"v":2.85},{"y":2007,"v":3.36},{"y":2008,"v":4.05},{"y":2009,"v":4.11},{"y":2010,"v":3.43},{"y":2011,"v":4.62},{"y":2012,"v":5.06},{"y":2013,"v":6.01},{"y":2014,"v":6.4},{"y":2015,"v":7.95},{"y":2016,"v":8.57},{"y":2017,"v":11.0},{"y":2018,"v":12.61},{"y":2019,"v":14.09},{"y":2020,"v":19.55},{"y":2021,"v":24.29},{"y":2022,"v":31.77},{"y":2023,"v":41.04},{"y":2024,"v":45.29}]},{"n":"Germany","pts":[{"y":2000,"v":1.64},{"y":2001,"v":1.82},{"y":2002,"v":2.75},{"y":2003,"v":3.22},{"y":2004,"v":4.36},{"y":2005,"v":4.74},{"y":2006,"v":5.33},{"y":2007,"v":6.92},{"y":2008,"v":7.26},{"y":2009,"v":7.85},{"y":2010,"v":8.09},{"y":2011,"v":11.55},{"y":2012,"v":12.65},{"y":2013,"v":13.24},{"y":2014,"v":15.18},{"y":2015,"v":18.57},{"y":2016,"v":18.31},{"y":2017,"v":22.41},{"y":2018,"v":24.4},{"y":2019,"v":28.51},{"y":2020,"v":32.04},{"y":2021,"v":28.25},{"y":2022,"v":32.65},{"y":2023,"v":39.98},{"y":2024,"v":43.15}]},{"n":"Spain","pts":[{"y":2000,"v":2.15},{"y":2001,"v":2.91},{"y":2002,"v":3.9},{"y":2003,"v":4.7},{"y":2004,"v":5.68},{"y":2005,"v":7.33},{"y":2006,"v":7.92},{"y":2007,"v":9.31},{"y":2008,"v":11.47},{"y":2009,"v":15.2},{"y":2010,"v":17.28},{"y":2011,"v":17.95},{"y":2012,"v":20.9},{"y":2013,"v":24.42},{"y":2014,"v":23.93},{"y":2015,"v":22.79},{"y":2016,"v":23.1},{"y":2017,"v":23.32},{"y":2018,"v":23.45},{"y":2019,"v":26.15},{"y":2020,"v":29.72},{"y":2021,"v":32.93},{"y":2022,"v":34.3},{"y":2023,"v":40.59},{"y":2024,"v":43.04}]},{"n":"United Kingdom","pts":[{"y":2000,"v":0.25},{"y":2001,"v":0.25},{"y":2002,"v":0.32},{"y":2003,"v":0.32},{"y":2004,"v":0.49},{"y":2005,"v":0.73},{"y":2006,"v":1.06},{"y":2007,"v":1.33},{"y":2008,"v":1.84},{"y":2009,"v":2.47},{"y":2010,"v":2.7},{"y":2011,"v":4.4},{"y":2012,"v":5.82},{"y":2013,"v":8.49},{"y":2014,"v":10.65},{"y":2015,"v":14.11},{"y":2016,"v":14.03},{"y":2017,"v":18.07},{"y":2018,"v":20.85},{"y":2019,"v":23.31},{"y":2020,"v":28.41},{"y":2021,"v":25.03},{"y":2022,"v":28.82},{"y":2023,"v":32.83},{"y":2024,"v":34.51}]},{"n":"Chile","pts":[{"y":2000,"v":0},{"y":2001,"v":0.02},{"y":2002,"v":0.02},{"y":2003,"v":0.02},{"y":2004,"v":0.02},{"y":2005,"v":0.02},{"y":2006,"v":0.02},{"y":2007,"v":0.02},{"y":2008,"v":0.07},{"y":2009,"v":0.13},{"y":2010,"v":0.55},{"y":2011,"v":0.52},{"y":2012,"v":0.59},{"y":2013,"v":0.77},{"y":2014,"v":2.74},{"y":2015,"v":4.47},{"y":2016,"v":6.39},{"y":2017,"v":9.32},{"y":2018,"v":10.64},{"y":2019,"v":13.32},{"y":2020,"v":15.65},{"y":2021,"v":20.87},{"y":2022,"v":27.01},{"y":2023,"v":31.39},{"y":2024,"v":34.17}]},{"n":"Australia","pts":[{"y":2000,"v":0.08},{"y":2001,"v":0.15},{"y":2002,"v":0.26},{"y":2003,"v":0.34},{"y":2004,"v":0.38},{"y":2005,"v":0.6},{"y":2006,"v":0.95},{"y":2007,"v":1.22},{"y":2008,"v":1.47},{"y":2009,"v":1.89},{"y":2010,"v":2.38},{"y":2011,"v":3.3},{"y":2012,"v":4.04},{"y":2013,"v":5.25},{"y":2014,"v":5.95},{"y":2015,"v":7.1},{"y":2016,"v":7.93},{"y":2017,"v":8.55},{"y":2018,"v":10.89},{"y":2019,"v":14.2},{"y":2020,"v":17.52},{"y":2021,"v":21.68},{"y":2022,"v":24.77},{"y":2023,"v":28.14},{"y":2024,"v":29.45}]},{"n":"Brazil","pts":[{"y":2000,"v":0},{"y":2001,"v":0.01},{"y":2002,"v":0.02},{"y":2003,"v":0.02},{"y":2004,"v":0.02},{"y":2005,"v":0.02},{"y":2006,"v":0.06},{"y":2007,"v":0.15},{"y":2008,"v":0.25},{"y":2009,"v":0.27},{"y":2010,"v":0.42},{"y":2011,"v":0.51},{"y":2012,"v":0.91},{"y":2013,"v":1.15},{"y":2014,"v":2.07},{"y":2015,"v":3.73},{"y":2016,"v":5.8},{"y":2017,"v":7.33},{"y":2018,"v":8.64},{"y":2019,"v":9.89},{"y":2020,"v":10.78},{"y":2021,"v":13.56},{"y":2022,"v":16.5},{"y":2023,"v":20.68},{"y":2024,"v":24.11}]},{"n":"China","pts":[{"y":2000,"v":0.04},{"y":2001,"v":0.05},{"y":2002,"v":0.05},{"y":2003,"v":0.06},{"y":2004,"v":0.06},{"y":2005,"v":0.08},{"y":2006,"v":0.13},{"y":2007,"v":0.17},{"y":2008,"v":0.38},{"y":2009,"v":0.75},{"y":2010,"v":1.19},{"y":2011,"v":1.63},{"y":2012,"v":2.14},{"y":2013,"v":2.7},{"y":2014,"v":3.16},{"y":2015,"v":3.87},{"y":2016,"v":5.01},{"y":2017,"v":6.4},{"y":2018,"v":7.57},{"y":2019,"v":8.39},{"y":2020,"v":9.35},{"y":2021,"v":11.52},{"y":2022,"v":13.45},{"y":2023,"v":15.55},{"y":2024,"v":18.2}]},{"n":"United States","pts":[{"y":2000,"v":0.16},{"y":2001,"v":0.2},{"y":2002,"v":0.28},{"y":2003,"v":0.3},{"y":2004,"v":0.37},{"y":2005,"v":0.46},{"y":2006,"v":0.67},{"y":2007,"v":0.85},{"y":2008,"v":1.37},{"y":2009,"v":1.9},{"y":2010,"v":2.33},{"y":2011,"v":2.98},{"y":2012,"v":3.59},{"y":2013,"v":4.36},{"y":2014,"v":5.14},{"y":2015,"v":5.63},{"y":2016,"v":6.9},{"y":2017,"v":8.18},{"y":2018,"v":8.71},{"y":2019,"v":9.69},{"y":2020,"v":11.59},{"y":2021,"v":13.06},{"y":2022,"v":14.91},{"y":2023,"v":15.52},{"y":2024,"v":17.21}]},{"n":"India","pts":[{"y":2000,"v":0.28},{"y":2001,"v":0.36},{"y":2002,"v":0.34},{"y":2003,"v":0.41},{"y":2004,"v":0.75},{"y":2005,"v":0.85},{"y":2006,"v":1.26},{"y":2007,"v":1.47},{"y":2008,"v":1.74},{"y":2009,"v":1.86},{"y":2010,"v":2.09},{"y":2011,"v":2.4},{"y":2012,"v":2.71},{"y":2013,"v":2.93},{"y":2014,"v":3.05},{"y":2015,"v":3.04},{"y":2016,"v":3.99},{"y":2017,"v":5.13},{"y":2018,"v":6.22},{"y":2019,"v":6.89},{"y":2020,"v":7.69},{"y":2021,"v":8.21},{"y":2022,"v":9.27},{"y":2023,"v":10.33},{"y":2024,"v":10.75}]}];
+
+const COLORS = [
+  "#EA5E33","#F29A44","#C49A45","#5B9E78","#3D7A5A",
+  "#6B9AB8","#8B6BB8","#B86B6B","#7A786F","#4A7A5A",
+  "#C4715A","#9A6B4A"
+];
+
+const W = 760, H = 440;
+const margin = { top: 30, right: 130, bottom: 36, left: 46 };
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+svg.style.display = "block";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs, text) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+const yearMin = 2000, yearMax = 2024;
+const valMin = 0, valMax = 75;
+
+const xScale = y => margin.left + (y - yearMin) / (yearMax - yearMin) * (W - margin.left - margin.right);
+const yScale = v => margin.top + (valMax - v) / (valMax - valMin) * (H - margin.top - margin.bottom);
+
+// Grid lines
+[0, 10, 20, 30, 40, 50, 60, 70].forEach(v => {
+  svg.appendChild(mkEl("line", {
+    x1: margin.left, y1: yScale(v), x2: W - margin.right, y2: yScale(v),
+    stroke: v === 0 ? "#C2C0B5" : "#E2E0D5", "stroke-width": v === 0 ? "0.8" : "0.5"
+  }));
+  svg.appendChild(mkEl("text", {
+    x: margin.left - 6, y: yScale(v) + 3.5,
+    "text-anchor": "end", "font-size": "9", fill: "#7A786F",
+    "font-family": "JetBrains Mono, monospace"
+  }, v + "%"));
+});
+
+// Year axis labels
+[2000, 2005, 2010, 2015, 2020, 2024].forEach(y => {
+  svg.appendChild(mkEl("line", {
+    x1: xScale(y), y1: margin.top, x2: xScale(y), y2: H - margin.bottom,
+    stroke: "#E2E0D5", "stroke-width": "0.5", "stroke-dasharray": "2,3"
+  }));
+  svg.appendChild(mkEl("text", {
+    x: xScale(y), y: H - margin.bottom + 14,
+    "text-anchor": "middle", "font-size": "9", fill: "#7A786F",
+    "font-family": "JetBrains Mono, monospace"
+  }, y));
+});
+
+// Label collision resolver
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 30; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i-1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i-1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  // Clamp to chart bounds
+  for (const item of sorted) {
+    item.y = Math.max(margin.top + 6, Math.min(H - margin.bottom - 6, item.y));
+  }
+  return sorted;
+}
+
+const groups = [];
+const tip = document.getElementById("tip");
+
+data.forEach((series, si) => {
+  const color = COLORS[si % COLORS.length];
+  const pts = series.pts;
+
+  const pathD = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${xScale(p.y)} ${yScale(p.v)}`).join(" ");
+
+  const g = mkEl("g", {});
+  const line = mkEl("path", { d: pathD, stroke: color, "stroke-width": "1.5", fill: "none", "stroke-linejoin": "round", "stroke-linecap": "round" });
+  const hit = mkEl("path", { d: pathD, stroke: "transparent", "stroke-width": "12", fill: "none", style: "cursor: pointer" });
+  g.appendChild(line);
+  g.appendChild(hit);
+  svg.appendChild(g);
+
+  groups.push({ g, line, series, color });
+
+  const lastPt = pts[pts.length - 1];
+  hit.addEventListener("mousemove", (e) => {
+    // Find nearest year
+    const rect = svg.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const ratio = (mx - margin.left) / (W - margin.left - margin.right);
+    const nearYear = yearMin + Math.round(ratio * (yearMax - yearMin));
+    const nearest = pts.find(p => p.y === nearYear) || lastPt;
+    tip.textContent = `${series.n}: ${nearest.v.toFixed(1)}% (${nearest.y})`;
+    tip.style.opacity = "1";
+    tip.style.left = (e.clientX + 12) + "px";
+    tip.style.top = (e.clientY - 20) + "px";
+
+    groups.forEach(gg => {
+      gg.line.setAttribute("opacity", gg.series === series ? "1" : "0.08");
+      gg.line.setAttribute("stroke-width", gg.series === series ? "2.5" : "1.5");
+    });
+  });
+  hit.addEventListener("mouseleave", () => {
+    tip.style.opacity = "0";
+    groups.forEach(gg => {
+      gg.line.setAttribute("opacity", "1");
+      gg.line.setAttribute("stroke-width", "1.5");
+    });
+  });
+});
+
+// Endpoint labels with collision resolution
+const labelItems = groups.map(({ series, color }) => {
+  const lastPt = series.pts[series.pts.length - 1];
+  return { n: series.n, v: lastPt.v, y: yScale(lastPt.v), color };
+});
+
+const resolved = resolveCollisions(labelItems, 13);
+resolved.forEach(item => {
+  const lastPt = data.find(s => s.n === item.n).pts.slice(-1)[0];
+  const ax = xScale(lastPt.y);
+  const ay = yScale(lastPt.v);
+  // Leader line if label moved
+  if (Math.abs(ay - item.y) > 3) {
+    svg.appendChild(mkEl("line", {
+      x1: ax + 3, y1: ay, x2: W - margin.right + 6, y2: item.y,
+      stroke: item.color, "stroke-width": "0.5", opacity: "0.4"
+    }));
+  }
+  svg.appendChild(mkEl("text", {
+    x: W - margin.right + 8, y: item.y + 3.5,
+    "font-size": "9", fill: item.color, "font-weight": "500",
+    "font-family": "Inter, sans-serif"
+  }, `${item.v.toFixed(0)}% ${item.n}`));
+});
+</script>
+</body></html>
