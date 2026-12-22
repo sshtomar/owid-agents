@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Child Labour Rate — Top 25 Countries (SDG 8.7.1)</h1>
+<p class="subtitle">Percentage of children aged 5–17 engaged in economic activity and household chores. Burundi, Ethiopia and Niger exceed 45%. The problem extends beyond sub-Saharan Africa: Honduras reaches 34%, Kyrgyzstan 23%.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: ILO / UN SDG Indicators (SDG 8.7.1) · Data years vary 2012–2023</p>
+<script>
+// Data from notebook viz-515
+const data = [{"n":"Burundi","v":54.4,"y":2020},{"n":"Ethiopia","v":50.6,"y":2015},{"n":"Niger","v":45.2,"y":2022},{"n":"Haiti","v":44,"y":2012},{"n":"Uganda","v":40.9,"y":2021},{"n":"Cameroon","v":40.1,"y":2014},{"n":"Chad","v":38.5,"y":2019},{"n":"Madagascar","v":38.3,"y":2018},{"n":"Honduras","v":34.4,"y":2023},{"n":"Zimbabwe","v":33.1,"y":2019},{"n":"Tonga","v":33,"y":2019},{"n":"Nigeria","v":33,"y":2021},{"n":"Guinea-Bissau","v":30,"y":2022},{"n":"Vanuatu","v":29.3,"y":2023},{"n":"Senegal","v":27.1,"y":2016},{"n":"Liberia","v":26.3,"y":2020},{"n":"Tanzania","v":25.6,"y":2014},{"n":"Sierra Leone","v":25.6,"y":2017},{"n":"Togo","v":24.2,"y":2022},{"n":"Guinea","v":23.9,"y":2016},{"n":"Kyrgyzstan","v":23.2,"y":2023},{"n":"Laos","v":23.1,"y":2023},{"n":"Uzbekistan","v":23,"y":2022},{"n":"Mali","v":22.7,"y":2020},{"n":"Benin","v":20.4,"y":2022}];
+
+const W = 680, H = 540;
+const margin = { top: 20, right: 56, bottom: 30, left: 112 };
+const barH = 13, barGap = 6.8;
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+svg.style.display = "block";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs, text) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+function colorFor(v) {
+  if (v >= 50) return "#B34B3B";
+  if (v >= 35) return "#C4715A";
+  if (v >= 25) return "#EA5E33";
+  if (v >= 20) return "#F29A44";
+  return "#C49A45";
+}
+
+const maxVal = 60;
+const plotW = W - margin.left - margin.right;
+const xScale = v => margin.left + v / maxVal * plotW;
+const tip = document.getElementById("tip");
+
+// X axis
+[0, 10, 20, 30, 40, 50, 60].forEach(v => {
+  const x = xScale(v);
+  svg.appendChild(mkEl("line", { x1: x, y1: margin.top, x2: x, y2: H - margin.bottom, stroke: "#E2E0D5", "stroke-width": "0.5" }));
+  svg.appendChild(mkEl("text", { x: x, y: H - margin.bottom + 14, "text-anchor": "middle", "font-size": "9", fill: "#7A786F", "font-family": "JetBrains Mono, monospace" }, v + "%"));
+});
+
+data.forEach((d, i) => {
+  const y = margin.top + i * (barH + barGap);
+  const color = colorFor(d.v);
+  const bw = d.v / maxVal * plotW;
+
+  const bar = mkEl("rect", { x: margin.left, y: y, width: bw, height: barH, fill: color, rx: "1.5" });
+  svg.appendChild(bar);
+
+  svg.appendChild(mkEl("text", { x: margin.left - 6, y: y + 10, "text-anchor": "end", "font-size": "9.5", fill: "#2B2A27", "font-family": "Inter, sans-serif" }, d.n));
+  svg.appendChild(mkEl("text", { x: margin.left + bw + 4, y: y + 10, "font-size": "9", fill: color, "font-family": "JetBrains Mono, monospace", "font-weight": "500" }, d.v.toFixed(1) + "%"));
+
+  const hitArea = mkEl("rect", { x: 0, y: y - 1, width: W, height: barH + 2, fill: "transparent", style: "cursor:pointer" });
+  svg.appendChild(hitArea);
+  hitArea.addEventListener("mousemove", (e) => {
+    tip.textContent = `${d.n}: ${d.v}% (${d.y})`;
+    tip.style.opacity = "1";
+    tip.style.left = (e.clientX + 12) + "px";
+    tip.style.top = (e.clientY - 20) + "px";
+    bar.setAttribute("opacity", "0.75");
+  });
+  hitArea.addEventListener("mouseleave", () => {
+    tip.style.opacity = "0";
+    bar.setAttribute("opacity", "1");
+  });
+});
+</script>
+</body></html>
