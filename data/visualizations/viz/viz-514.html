@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 540px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Cervical Cancer Screening: A Preventable Gap (2022)</h1>
+<p class="subtitle">Share of women aged 30–49 who have been screened for cervical cancer. Sweden reaches 99%. In parts of sub-Saharan Africa and South Asia, fewer than 2 in 100 women are ever screened.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: WHO GHO — Cervical cancer screening prevalence, women aged 30–49 (NCD_CXCA_SCREENED_WITHIN_TIMEPERIOD) — 2022</p>
+<script>
+// top 15 countries and bottom 15 countries by screening coverage
+const topData = [
+  ["Sweden",99],["Czech Rep.",98],["Costa Rica",97],["Slovenia",97],
+  ["Barbados",96],["Colombia",96],["Turkmenistan",96],["Finland",95],
+  ["Croatia",95],["Hungary",95],["New Zealand",95],["El Salvador",95],
+  ["Bermuda",94],["Poland",94],["Portugal",94]
+];
+const bottomData = [
+  ["Laos",7],["Cameroon",6],["Mali",6],["Chad",6],
+  ["Tonga",6],["Syria",5],["Libya",4],["Myanmar",4],
+  ["Niger",4],["Togo",4],["Liberia",2],["Madagascar",2],
+  ["Somalia",2],["Egypt",1],["India",1]
+];
+
+const W = 760, barH = 18, gap = 4, groupGap = 28;
+const leftPad = 100, rightPad = 50, topPad = 20, bottomPad = 20;
+const labelCol = "#2B2A27", barColTop = "#3D7A5A", barColBot = "#EA5E33";
+const maxVal = 100;
+const chartW = W - leftPad - rightPad;
+
+const totalRows = topData.length + 1 + bottomData.length;
+const H = topPad + totalRows * (barH + gap) + groupGap + bottomPad + 24;
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs = {}) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+const tip = document.getElementById("tip");
+function showTip(text, e) { tip.textContent = text; tip.style.opacity = "1"; tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY - 24) + "px"; }
+function hideTip() { tip.style.opacity = "0"; }
+
+// X-axis grid
+[0, 25, 50, 75, 100].forEach(v => {
+  const x = leftPad + v / maxVal * chartW;
+  svg.appendChild(mkEl("line", { x1: x, y1: topPad, x2: x, y2: H - bottomPad - 10, stroke: "#E2E0D5", "stroke-width": "0.5" }));
+  const t = mkEl("text", { x, y: H - bottomPad, "text-anchor": "middle", "font-family": "'JetBrains Mono', monospace", "font-size": "8", fill: "#9A9890" });
+  t.textContent = v + "%";
+  svg.appendChild(t);
+});
+
+function drawBar(country, val, rowIdx, color, extraOffset) {
+  const y = topPad + rowIdx * (barH + gap) + extraOffset;
+  const bw = val / maxVal * chartW;
+
+  // Label
+  const lbl = mkEl("text", { x: leftPad - 6, y: y + barH / 2 + 3.5, "text-anchor": "end", "font-size": "9.5", fill: labelCol });
+  lbl.textContent = country;
+  svg.appendChild(lbl);
+
+  // Bar
+  const rect = mkEl("rect", { x: leftPad, y: y, width: bw, height: barH, fill: color, rx: "1.5", cursor: "pointer", opacity: "0.85" });
+  svg.appendChild(rect);
+
+  // Value label
+  const valLbl = mkEl("text", { x: leftPad + bw + 5, y: y + barH / 2 + 3.5, "font-family": "'JetBrains Mono', monospace", "font-size": "8.5", fill: "#7A786F" });
+  valLbl.textContent = val + "%";
+  svg.appendChild(valLbl);
+
+  rect.addEventListener("mouseenter", e => { showTip(`${country}: ${val}%`, e); rect.setAttribute("opacity", "1"); });
+  rect.addEventListener("mousemove", e => { tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY - 24) + "px"; });
+  rect.addEventListener("mouseleave", () => { hideTip(); rect.setAttribute("opacity", "0.85"); });
+}
+
+// Section label
+function sectionLabel(text, y) {
+  const t = mkEl("text", { x: leftPad, y, "font-size": "9", "font-weight": "600", fill: "#7A786F", "font-family": "'JetBrains Mono', monospace", "letter-spacing": "0.5" });
+  t.textContent = text;
+  svg.appendChild(t);
+}
+
+sectionLabel("HIGHEST COVERAGE", topPad - 4);
+topData.forEach(([c, v], i) => drawBar(c, v, i, barColTop, 0));
+
+const divY = topPad + topData.length * (barH + gap) + groupGap / 2;
+svg.appendChild(mkEl("line", { x1: leftPad, y1: divY, x2: W - rightPad, y2: divY, stroke: "#C2C0B5", "stroke-width": "0.5", "stroke-dasharray": "4,3" }));
+
+const offset = topData.length * (barH + gap) + groupGap;
+sectionLabel("LOWEST COVERAGE", topPad + offset - 12);
+bottomData.forEach(([c, v], i) => drawBar(c, v, topData.length + i, barColBot, groupGap));
+</script>
+</body></html>
