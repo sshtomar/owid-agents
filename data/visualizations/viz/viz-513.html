@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 560px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Living Below the Flood Line: Population in Low-Elevation Coastal Zones</h1>
+<p class="subtitle">Share of national population living in areas below 5 metres elevation, as of 2015. These zones face the highest risk from sea-level rise and storm surges.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank WDI — EN.POP.EL5M.ZS (2015)</p>
+<script>
+// Population in areas below 5m elevation (% of total), 2015
+const data = [
+  {"n":"Guyana","v":78.5,"yr":2015},
+  {"n":"Belize","v":33.9,"yr":2015},
+  {"n":"Kiribati","v":33.5,"yr":2015},
+  {"n":"Bahrain","v":33.0,"yr":2015},
+  {"n":"Brunei","v":20.9,"yr":2015},
+  {"n":"Fiji","v":18.3,"yr":2015},
+  {"n":"Egypt","v":16.3,"yr":2015},
+  {"n":"Eritrea","v":15.5,"yr":2015},
+  {"n":"Bahamas","v":12.9,"yr":2015},
+  {"n":"Dominica","v":12.9,"yr":2015},
+  {"n":"Denmark","v":12.6,"yr":2015},
+  {"n":"Japan","v":12.4,"yr":2015},
+  {"n":"Antigua & Barbuda","v":12.2,"yr":2015},
+  {"n":"Iceland","v":11.3,"yr":2015},
+  {"n":"Djibouti","v":11.1,"yr":2015},
+  {"n":"Gabon","v":9.5,"yr":2015},
+  {"n":"Albania","v":9.2,"yr":2015},
+  {"n":"Jamaica","v":9.2,"yr":2015},
+  {"n":"Indonesia","v":8.8,"yr":2015},
+  {"n":"Bangladesh","v":8.4,"yr":2015},
+  {"n":"Benin","v":7.3,"yr":2015},
+  {"n":"Hong Kong","v":7.3,"yr":2015},
+  {"n":"Ecuador","v":7.2,"yr":2015},
+  {"n":"Belgium","v":5.5,"yr":2015},
+  {"n":"Greece","v":5.1,"yr":2015}
+];
+
+const W = 660, barH = 17, gap = 4;
+const labelW = 134, valW = 42;
+const chartW = W - labelW - valW - 10;
+const H = data.length * (barH + gap) + 56;
+const pad = { top: 36, bottom: 16, left: labelW, right: valW + 10 };
+const maxV = 85;
+
+function xOf(v) { return pad.left + (v / maxV) * chartW; }
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs, text) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+// Grid lines
+[0, 20, 40, 60, 80].forEach(v => {
+  const x = xOf(v);
+  svg.appendChild(mkEl("line", {
+    x1: x, y1: pad.top - 12, x2: x, y2: H - pad.bottom,
+    stroke: v === 0 ? "#C2C0B5" : "#E2E0D5", "stroke-width": v === 0 ? "1" : "0.5"
+  }));
+  svg.appendChild(mkEl("text", {
+    x: x, y: pad.top - 16,
+    "text-anchor": "middle", "font-family": "'JetBrains Mono',monospace",
+    "font-size": "8", fill: "#9A9890"
+  }, v + "%"));
+});
+
+const tip = document.getElementById("tip");
+function showTip(text, e) { tip.textContent = text; tip.style.opacity = "1"; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY - 20) + "px"; }
+function hideTip() { tip.style.opacity = "0"; }
+
+const rects = [];
+
+// Color by risk level
+function colorFor(v) {
+  if (v > 30) return "#B34B3B";
+  if (v > 15) return "#C4715A";
+  if (v > 8) return "#EA5E33";
+  if (v > 5) return "#F29A44";
+  return "#F5D38A";
+}
+
+data.forEach((d, i) => {
+  const y = pad.top + i * (barH + gap);
+  const col = colorFor(d.v);
+  const bw = Math.max(2, xOf(d.v) - pad.left);
+
+  svg.appendChild(mkEl("text", {
+    x: pad.left - 5, y: y + barH - 3,
+    "text-anchor": "end", "font-size": "9.5", fill: "#2B2A27"
+  }, d.n));
+
+  const rect = mkEl("rect", { x: pad.left, y: y, width: bw, height: barH, fill: col, rx: "1.5" });
+  rect.addEventListener("mouseenter", e => { showTip(`${d.n}: ${d.v.toFixed(1)}% of population`, e); rects.forEach(r => r.style.opacity = "0.25"); rect.style.opacity = "1"; });
+  rect.addEventListener("mousemove", e => showTip(`${d.n}: ${d.v.toFixed(1)}% of population`, e));
+  rect.addEventListener("mouseleave", () => { hideTip(); rects.forEach(r => r.style.opacity = "1"); });
+  svg.appendChild(rect);
+  rects.push(rect);
+
+  svg.appendChild(mkEl("text", {
+    x: W - pad.right + 3, y: y + barH - 3,
+    "text-anchor": "start", "font-size": "9", fill: "#7A786F",
+    "font-family": "'JetBrains Mono',monospace"
+  }, d.v.toFixed(1) + "%"));
+});
+
+// Note about Guyana
+svg.appendChild(mkEl("text", {
+  x: pad.left + xOf(78.5) - pad.left + 4, y: pad.top + barH - 4,
+  "font-size": "8.5", fill: "#2B2A27"
+}, "78.5% — Dutch sea walls hold back the sea"));
+
+// Legend
+const ly = H - 10;
+const legendItems = [
+  { col: "#B34B3B", label: "> 30%" },
+  { col: "#C4715A", label: "15–30%" },
+  { col: "#EA5E33", label: "8–15%" },
+  { col: "#F29A44", label: "5–8%" },
+  { col: "#F5D38A", label: "< 5%" }
+];
+let lx = pad.left;
+legendItems.forEach(l => {
+  svg.appendChild(mkEl("rect", { x: lx, y: ly - 8, width: 8, height: 8, fill: l.col, rx: "1" }));
+  svg.appendChild(mkEl("text", { x: lx + 11, y: ly - 1, "font-size": "8", fill: "#7A786F" }, l.label));
+  lx += 72;
+});
+</script>
+</body></html>
