@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 580px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Anaemia in Pregnancy: A Persistent Maternal Health Gap</h1>
+<p class="subtitle">Prevalence of anaemia among pregnant women (aged 15–49). Iron-deficiency anaemia in pregnancy raises risks of maternal mortality and low birthweight. Data show the most recent estimate per country.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: WHO Global Health Observatory — NUTRITION_ANAEMIA_PREGNANT_PREV</p>
+<script>
+// Anaemia prevalence in pregnant women (%), most recent estimate
+const data = [
+  {"n":"Mali","v":59.2,"yr":2014},
+  {"n":"Gabon","v":56.4,"yr":2007},
+  {"n":"Burkina Faso","v":56.3,"yr":2015},
+  {"n":"Cote d'Ivoire","v":56.3,"yr":2010},
+  {"n":"Senegal","v":56.1,"yr":2019},
+  {"n":"Sierra Leone","v":55.5,"yr":2007},
+  {"n":"Guinea-Bissau","v":54.2,"yr":2012},
+  {"n":"C. African Rep.","v":53.0,"yr":2012},
+  {"n":"Congo","v":51.7,"yr":2017},
+  {"n":"Ghana","v":50.0,"yr":2016},
+  {"n":"Somalia","v":49.7,"yr":2011},
+  {"n":"Maldives","v":48.2,"yr":2015},
+  {"n":"Tanzania","v":48.1,"yr":2019},
+  {"n":"Laos","v":47.5,"yr":2009},
+  {"n":"Indonesia","v":42.7,"yr":2016},
+  {"n":"Eritrea","v":41.0,"yr":2016},
+  {"n":"South Sudan","v":40.9,"yr":2010},
+  {"n":"Zambia","v":39.3,"yr":2019},
+  {"n":"Bhutan","v":39.0,"yr":2017},
+  {"n":"Uganda","v":38.9,"yr":2019},
+  {"n":"Sudan","v":37.7,"yr":2014},
+  {"n":"Timor-Leste","v":35.8,"yr":2016},
+  {"n":"Azerbaijan","v":35.1,"yr":2018},
+  {"n":"Uzbekistan","v":34.9,"yr":2018},
+  {"n":"Tonga","v":36.8,"yr":2016}
+];
+
+data.sort((a, b) => b.v - a.v);
+
+const W = 660, barH = 17, gap = 4;
+const labelW = 128, valW = 55;
+const chartW = W - labelW - valW - 10;
+const H = data.length * (barH + gap) + 60;
+const pad = { top: 36, bottom: 16, left: labelW, right: valW + 10 };
+const maxV = 65;
+
+function xOf(v) { return pad.left + (v / maxV) * chartW; }
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs, text) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+// WHO threshold: 40% = severe public health problem
+const severeX = xOf(40);
+svg.appendChild(mkEl("rect", {
+  x: severeX, y: pad.top - 12,
+  width: xOf(maxV) - severeX, height: H - pad.top - pad.bottom + 12,
+  fill: "#EA5E33", opacity: "0.06"
+}));
+
+// Grid
+[0, 20, 40, 60].forEach(v => {
+  const x = xOf(v);
+  svg.appendChild(mkEl("line", {
+    x1: x, y1: pad.top - 12, x2: x, y2: H - pad.bottom,
+    stroke: v === 40 ? "#C4715A" : (v === 0 ? "#C2C0B5" : "#E2E0D5"),
+    "stroke-width": "0.5",
+    "stroke-dasharray": v === 40 ? "3,3" : "none"
+  }));
+  svg.appendChild(mkEl("text", {
+    x: x, y: pad.top - 16,
+    "text-anchor": "middle", "font-family": "'JetBrains Mono',monospace",
+    "font-size": "8", fill: v === 40 ? "#C4715A" : "#9A9890"
+  }, v + "%"));
+});
+
+// Threshold label
+svg.appendChild(mkEl("text", {
+  x: severeX + 3, y: pad.top - 2,
+  "font-size": "8", fill: "#C4715A",
+  "font-family": "'JetBrains Mono',monospace"
+}, "≥40%: severe"));
+
+const tip = document.getElementById("tip");
+function showTip(text, e) { tip.textContent = text; tip.style.opacity = "1"; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY - 20) + "px"; }
+function hideTip() { tip.style.opacity = "0"; }
+
+const rects = [];
+
+function colorFor(v) {
+  if (v >= 40) return "#B34B3B";
+  if (v >= 20) return "#C4715A";
+  if (v >= 10) return "#EA5E33";
+  return "#F29A44";
+}
+
+data.forEach((d, i) => {
+  const y = pad.top + i * (barH + gap);
+  const col = colorFor(d.v);
+  const bw = Math.max(2, xOf(d.v) - pad.left);
+
+  svg.appendChild(mkEl("text", {
+    x: pad.left - 5, y: y + barH - 3,
+    "text-anchor": "end", "font-size": "9.5", fill: "#2B2A27"
+  }, d.n));
+
+  const rect = mkEl("rect", { x: pad.left, y: y, width: bw, height: barH, fill: col, rx: "1.5" });
+  rect.addEventListener("mouseenter", e => { showTip(`${d.n}: ${d.v.toFixed(1)}% (${d.yr})`, e); rects.forEach(r => r.style.opacity = "0.25"); rect.style.opacity = "1"; });
+  rect.addEventListener("mousemove", e => showTip(`${d.n}: ${d.v.toFixed(1)}% (${d.yr})`, e));
+  rect.addEventListener("mouseleave", () => { hideTip(); rects.forEach(r => r.style.opacity = "1"); });
+  svg.appendChild(rect);
+  rects.push(rect);
+
+  svg.appendChild(mkEl("text", {
+    x: W - pad.right + 3, y: y + barH - 3,
+    "text-anchor": "start", "font-size": "9", fill: "#7A786F",
+    "font-family": "'JetBrains Mono',monospace"
+  }, d.v.toFixed(1) + "% (" + d.yr + ")"));
+});
+</script>
+</body></html>
