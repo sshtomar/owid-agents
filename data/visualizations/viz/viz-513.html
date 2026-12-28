@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+  .legend { display: flex; gap: 20px; margin-bottom: 16px; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 10px; color: #7A786F; font-family: 'JetBrains Mono', monospace; }
+  .legend-swatch { width: 14px; height: 14px; border-radius: 2px; }
+</style></head><body>
+<h1>Energy Self-Sufficiency: Net Importers vs Net Exporters, 2022</h1>
+<p class="subtitle">Net energy imports as a share of energy use. Positive values: countries that import more energy than they produce. Negative values: net energy exporters. Islands and industrial economies dominate the import end; resource-rich nations dominate the export end.</p>
+<div class="legend">
+  <div class="legend-item"><div class="legend-swatch" style="background:#5B8DB8"></div>Net importer</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:#3D7A5A"></div>Net exporter</div>
+</div>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — EG.IMP.CONS.ZS</p>
+<script>
+// Data exported from notebook — do not modify
+const data = [{"n":"Hong Kong","v":176.4,"y":2022},{"n":"Cyprus","v":117.0,"y":2022},{"n":"Jamaica","v":113.1,"y":2022},{"n":"Jordan","v":96.1,"y":2022},{"n":"Dominican Republic","v":93.6,"y":2022},{"n":"Greece","v":92.9,"y":2022},{"n":"Japan","v":89.9,"y":2022},{"n":"Belgium","v":86.6,"y":2022},{"n":"Ireland","v":85.8,"y":2022},{"n":"South Korea","v":85.2,"y":2022},{"n":"Italy","v":84.0,"y":2022},{"n":"Georgia","v":79.6,"y":2022},{"n":"Belarus","v":77.1,"y":2022},{"n":"Armenia","v":76.9,"y":2022},{"n":"Austria","v":76.6,"y":2022},{"n":"Germany","v":71.8,"y":2022},{"n":"Chile","v":68.0,"y":2022},{"n":"Cuba","v":64.7,"y":2022},{"n":"Bahrain","v":-48.0,"y":2022},{"n":"Bolivia","v":-67.3,"y":2022},{"n":"Ecuador","v":-69.2,"y":2022},{"n":"Indonesia","v":-81.1,"y":2022},{"n":"Canada","v":-88.5,"y":2022},{"n":"Kazakhstan","v":-119.3,"y":2022},{"n":"Algeria","v":-127.2,"y":2022},{"n":"Colombia","v":-138.0,"y":2022},{"n":"Brunei","v":-164.8,"y":2022},{"n":"Chad","v":-181.9,"y":2022},{"n":"Gabon","v":-196.9,"y":2022},{"n":"Australia","v":-232.5,"y":2022},{"n":"Azerbaijan","v":-261.8,"y":2022},{"n":"Iraq","v":-273.9,"y":2022},{"n":"Angola","v":-360.0,"y":2022},{"n":"Congo","v":-404.8,"y":2022}];
+
+const W = 700;
+const barH = 15;
+const gap = 4;
+const padL = 110, padR = 70, padT = 50, padB = 30;
+const H = padT + data.length * (barH + gap) - gap + padB;
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+const valMin = -450, valMax = 200;
+const chartW = W - padL - padR;
+const zeroX = padL + (0 - valMin) / (valMax - valMin) * chartW;
+
+// Grid lines and labels
+[-400, -300, -200, -100, 0, 100].forEach(v => {
+  const x = padL + (v - valMin) / (valMax - valMin) * chartW;
+  svg.appendChild(mkEl("line", {
+    x1: x, y1: padT - 15, x2: x, y2: H - padB,
+    stroke: v === 0 ? "#2B2A27" : "#E2E0D5",
+    "stroke-width": v === 0 ? "1.5" : "0.5"
+  }));
+  svg.appendChild(mkEl("text", {
+    x, y: padT - 18, "text-anchor": "middle",
+    "font-family": "JetBrains Mono, monospace", "font-size": "8", fill: "#9A9890"
+  })).textContent = v + "%";
+});
+
+// Zero line label
+svg.appendChild(mkEl("text", {
+  x: zeroX, y: padT - 6, "text-anchor": "middle",
+  "font-family": "JetBrains Mono, monospace", "font-size": "7.5", fill: "#7A786F"
+})).textContent = "0 = self-sufficient";
+
+const tip = document.getElementById("tip");
+function showTip(text, e) {
+  tip.textContent = text;
+  tip.style.opacity = "1";
+  tip.style.left = (e.clientX + 12) + "px";
+  tip.style.top = (e.clientY - 20) + "px";
+}
+function hideTip() { tip.style.opacity = "0"; }
+
+data.forEach((d, i) => {
+  const y = padT + i * (barH + gap);
+  const isImporter = d.v >= 0;
+
+  const x1 = isImporter ? zeroX : padL + (d.v - valMin) / (valMax - valMin) * chartW;
+  const x2 = isImporter ? padL + (d.v - valMin) / (valMax - valMin) * chartW : zeroX;
+  const barW = x2 - x1;
+
+  const color = isImporter ? "#5B8DB8" : "#3D7A5A";
+
+  const bar = mkEl("rect", { x: x1, y, width: Math.max(barW, 1), height: barH, fill: color, rx: "1" });
+  bar.style.cursor = "pointer";
+  svg.appendChild(bar);
+
+  // Country label (left)
+  svg.appendChild(mkEl("text", {
+    x: padL - 5, y: y + barH / 2 + 3.5, "text-anchor": "end",
+    "font-size": "9", fill: "#2B2A27"
+  })).textContent = d.n;
+
+  // Value label
+  if (isImporter) {
+    svg.appendChild(mkEl("text", {
+      x: x2 + 4, y: y + barH / 2 + 3.5, "text-anchor": "start",
+      "font-family": "JetBrains Mono, monospace", "font-size": "8", fill: "#5B8DB8"
+    })).textContent = "+" + d.v + "%";
+  } else {
+    svg.appendChild(mkEl("text", {
+      x: x1 - 4, y: y + barH / 2 + 3.5, "text-anchor": "end",
+      "font-family": "JetBrains Mono, monospace", "font-size": "8", fill: "#3D7A5A"
+    })).textContent = d.v + "%";
+  }
+
+  // Hover
+  const hit = mkEl("rect", { x: 0, y, width: W, height: barH, fill: "transparent" });
+  hit.style.cursor = "pointer";
+  hit.addEventListener("mouseover", e => {
+    bar.setAttribute("opacity", "0.7");
+    const label = isImporter
+      ? `${d.n}: imports ${d.v}% of energy use`
+      : `${d.n}: exports ${Math.abs(d.v)}% of energy use`;
+    showTip(label, e);
+  });
+  hit.addEventListener("mousemove", e => {
+    tip.style.left = (e.clientX + 12) + "px";
+    tip.style.top = (e.clientY - 20) + "px";
+  });
+  hit.addEventListener("mouseout", () => {
+    bar.setAttribute("opacity", "1");
+    hideTip();
+  });
+  svg.appendChild(hit);
+});
+</script>
+</body></html>

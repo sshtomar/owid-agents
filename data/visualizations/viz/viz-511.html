@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+  .legend { display: flex; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 10px; color: #7A786F; font-family: 'JetBrains Mono', monospace; }
+  .legend-swatch { width: 20px; height: 3px; border-radius: 1px; }
+</style></head><body>
+<h1>The Servicification of the Global Economy</h1>
+<p class="subtitle">Services value added as a share of GDP, 2000 vs 2022. Most economies have shifted further toward services — but the scale of China's transformation stands apart.</p>
+<div class="legend">
+  <div class="legend-item"><div class="legend-swatch" style="background:#EA5E33"></div>+10pp or more</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:#F29A44"></div>+5 to +10pp</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:#F5D38A"></div>0 to +5pp</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:#A6C4A2"></div>Declined</div>
+</div>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — NV.SRV.TOTL.ZS</p>
+<script>
+// Data exported from notebook — do not modify
+const data = [{"n":"Ethiopia","a":37.4,"b":36.6,"y":2000},{"n":"Indonesia","a":33.4,"b":41.8,"y":2000},{"n":"Iran","a":51.0,"b":45.3,"y":2000},{"n":"India","a":42.7,"b":47.3,"y":2000},{"n":"Bangladesh","a":50.6,"b":51.0,"y":2000},{"n":"Egypt","a":46.5,"b":51.4,"y":2000},{"n":"Kazakhstan","a":48.4,"b":52.6,"y":2000},{"n":"Argentina","a":63.5,"b":53.5,"y":2000},{"n":"Colombia","a":57.2,"b":54.9,"y":2000},{"n":"China","a":40.4,"b":55.0,"y":2000},{"n":"Chile","a":55.6,"b":55.4,"y":2000},{"n":"South Korea","a":52.5,"b":58.0,"y":2000},{"n":"Brazil","a":58.3,"b":58.1,"y":2000},{"n":"Bulgaria","a":54.0,"b":61.2,"y":2000},{"n":"Australia","a":64.5,"b":63.5,"y":2000},{"n":"Germany","a":61.7,"b":64.1,"y":2000},{"n":"Canada","a":61.0,"b":64.1,"y":2000},{"n":"Italy","a":63.0,"b":64.6,"y":2000},{"n":"Japan","a":66.1,"b":71.1,"y":2000},{"n":"France","a":66.4,"b":71.8,"y":2000}];
+
+const W = 700, H = 620;
+const pad = { left: 120, right: 130, top: 50, bottom: 20 };
+const minV = 28, maxV = 76;
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+function scale(v) {
+  return pad.top + (maxV - v) / (maxV - minV) * (H - pad.top - pad.bottom);
+}
+
+const xL = pad.left;
+const xR = W - pad.right;
+
+function colorForChange(d) {
+  const ch = d.b - d.a;
+  if (ch >= 10) return "#EA5E33";
+  if (ch >= 5) return "#F29A44";
+  if (ch >= 0) return "#F5D38A";
+  return "#A6C4A2";
+}
+
+// Grid lines
+[30, 40, 50, 60, 70].forEach(v => {
+  svg.appendChild(mkEl("line", {
+    x1: xL, y1: scale(v), x2: xR, y2: scale(v),
+    stroke: "#E2E0D5", "stroke-width": "0.5"
+  }));
+  svg.appendChild(mkEl("text", {
+    x: xL - 6, y: scale(v) + 3, "text-anchor": "end",
+    "font-family": "JetBrains Mono, monospace", "font-size": "8", fill: "#9A9890"
+  })).textContent = v + "%";
+});
+
+// Year headers
+["2000", "2022"].forEach((yr, i) => {
+  const x = i === 0 ? xL : xR;
+  const t = svg.appendChild(mkEl("text", {
+    x, y: pad.top - 18, "text-anchor": "middle",
+    "font-family": "JetBrains Mono, monospace", "font-size": "10", fill: "#7A786F"
+  }));
+  t.textContent = yr;
+  svg.appendChild(mkEl("line", {
+    x1: x, y1: pad.top - 10, x2: x, y2: H - pad.bottom,
+    stroke: "#C2C0B5", "stroke-width": "0.5"
+  }));
+});
+
+// Collision resolver
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 30; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i - 1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i - 1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  return sorted;
+}
+
+const tip = document.getElementById("tip");
+function showTip(text, e) {
+  tip.textContent = text;
+  tip.style.opacity = "1";
+  tip.style.left = (e.clientX + 12) + "px";
+  tip.style.top = (e.clientY - 20) + "px";
+}
+function hideTip() { tip.style.opacity = "0"; }
+
+// Build label arrays for collision resolution
+const leftLabels = data.map(d => ({ d, y: scale(d.a), orig: scale(d.a) }));
+const rightLabels = data.map(d => ({ d, y: scale(d.b), orig: scale(d.b) }));
+resolveCollisions(leftLabels, 11);
+resolveCollisions(rightLabels, 11);
+
+// Draw lines and hit areas
+const groups = [];
+data.forEach(d => {
+  const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  svg.appendChild(g);
+
+  const color = colorForChange(d);
+  const ya = scale(d.a), yb = scale(d.b);
+
+  const line = mkEl("path", {
+    d: `M ${xL} ${ya} L ${xR} ${yb}`,
+    stroke: color, "stroke-width": "1.5", fill: "none",
+    "stroke-linecap": "round"
+  });
+  g.appendChild(line);
+
+  // Dots
+  g.appendChild(mkEl("circle", { cx: xL, cy: ya, r: "3", fill: color }));
+  g.appendChild(mkEl("circle", { cx: xR, cy: yb, r: "3", fill: color }));
+
+  // Hit area
+  const hit = mkEl("path", {
+    d: `M ${xL} ${ya} L ${xR} ${yb}`,
+    stroke: "transparent", "stroke-width": "12", fill: "none"
+  });
+  hit.style.cursor = "pointer";
+  g.appendChild(hit);
+
+  hit.addEventListener("mouseover", e => {
+    groups.forEach(gg => gg.style.opacity = "0.12");
+    g.style.opacity = "1";
+    const ch = d.b - d.a;
+    showTip(`${d.n}: ${d.a}% → ${d.b}% (${ch >= 0 ? '+' : ''}${ch.toFixed(1)}pp)`, e);
+  });
+  hit.addEventListener("mousemove", e => {
+    tip.style.left = (e.clientX + 12) + "px";
+    tip.style.top = (e.clientY - 20) + "px";
+  });
+  hit.addEventListener("mouseout", () => {
+    groups.forEach(gg => gg.style.opacity = "1");
+    hideTip();
+  });
+
+  groups.push(g);
+});
+
+// Left labels
+leftLabels.forEach(({ d, y }) => {
+  const color = colorForChange(d);
+  const ya = scale(d.a);
+  const t = svg.appendChild(mkEl("text", {
+    x: xL - 8, y: y + 3.5, "text-anchor": "end",
+    "font-size": "9", fill: "#2B2A27"
+  }));
+  t.textContent = `${d.n}  ${d.a}%`;
+  if (Math.abs(y - ya) > 2) {
+    svg.appendChild(mkEl("line", {
+      x1: xL - 5, y1: ya, x2: xL - 5, y2: y,
+      stroke: "#C2C0B5", "stroke-width": "0.5"
+    }));
+  }
+});
+
+// Right labels
+rightLabels.forEach(({ d, y }) => {
+  const yb = scale(d.b);
+  const color = colorForChange(d);
+  const t = svg.appendChild(mkEl("text", {
+    x: xR + 8, y: y + 3.5, "text-anchor": "start",
+    "font-size": "9", fill: "#2B2A27"
+  }));
+  t.textContent = `${d.b}%  ${d.n}`;
+  if (Math.abs(y - yb) > 2) {
+    svg.appendChild(mkEl("line", {
+      x1: xR + 5, y1: yb, x2: xR + 5, y2: y,
+      stroke: "#C2C0B5", "stroke-width": "0.5"
+    }));
+  }
+});
+</script>
+</body></html>
