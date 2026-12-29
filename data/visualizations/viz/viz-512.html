@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Rise of the Mega-City: Population in Urban Agglomerations Over 1 Million</h1>
+<p class="subtitle">Share of total population living in cities with over one million people, 1960–2024. China's rapid urbanisation into mega-scale cities is the most dramatic shift of the era.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — Population in urban agglomerations of more than 1 million (EN.URB.MCTY.TL.ZS)</p>
+<script>
+// Data verified from dataset wb--EN-URB-MCTY-TL-ZS
+const data = [
+  {"n":"Japan","pts":[{"y":1960,"v":40.2},{"y":1964,"v":46.3},{"y":1968,"v":50.7},{"y":1972,"v":52.9},{"y":1976,"v":54.6},{"y":1980,"v":55.2},{"y":1984,"v":55.9},{"y":1988,"v":57.3},{"y":1992,"v":58.6},{"y":1996,"v":59.4},{"y":2000,"v":59.3},{"y":2004,"v":60.6},{"y":2008,"v":62.0},{"y":2012,"v":63.3},{"y":2016,"v":64.1},{"y":2020,"v":64.7},{"y":2024,"v":65.4}]},
+  {"n":"Australia","pts":[{"y":1960,"v":54.2},{"y":1964,"v":55.3},{"y":1968,"v":59.4},{"y":1972,"v":63.1},{"y":1976,"v":62.4},{"y":1980,"v":62.1},{"y":1984,"v":61.5},{"y":1988,"v":61.3},{"y":1992,"v":61.3},{"y":1996,"v":61.4},{"y":2000,"v":59.3},{"y":2004,"v":58.9},{"y":2008,"v":59.0},{"y":2012,"v":59.7},{"y":2016,"v":60.5},{"y":2020,"v":61.1},{"y":2024,"v":60.9}]},
+  {"n":"Argentina","pts":[{"y":1960,"v":41.0},{"y":1964,"v":42.1},{"y":1968,"v":43.4},{"y":1972,"v":44.2},{"y":1976,"v":44.5},{"y":1980,"v":44.6},{"y":1984,"v":44.1},{"y":1988,"v":43.5},{"y":1992,"v":43.1},{"y":1996,"v":42.7},{"y":2000,"v":42.6},{"y":2004,"v":42.9},{"y":2008,"v":43.4},{"y":2012,"v":43.4},{"y":2016,"v":43.0},{"y":2020,"v":43.0},{"y":2024,"v":44.0}]},
+  {"n":"Korea, Rep.","pts":[{"y":1970,"v":31.9},{"y":1974,"v":36.6},{"y":1978,"v":40.9},{"y":1982,"v":44.5},{"y":1986,"v":48.2},{"y":1990,"v":52.3},{"y":1994,"v":51.8},{"y":1998,"v":51.2},{"y":2002,"v":50.9},{"y":2006,"v":50.9},{"y":2010,"v":50.3},{"y":2014,"v":50.0},{"y":2018,"v":50.2},{"y":2022,"v":50.7},{"y":2024,"v":50.9}]},
+  {"n":"Colombia","pts":[{"y":1960,"v":21.1},{"y":1964,"v":24.1},{"y":1968,"v":26.4},{"y":1972,"v":29.4},{"y":1976,"v":31.0},{"y":1980,"v":31.7},{"y":1984,"v":32.4},{"y":1988,"v":33.1},{"y":1992,"v":33.9},{"y":1996,"v":34.8},{"y":2000,"v":36.1},{"y":2004,"v":37.7},{"y":2008,"v":39.3},{"y":2012,"v":41.4},{"y":2016,"v":43.8},{"y":2020,"v":44.3},{"y":2024,"v":44.5}]},
+  {"n":"Brazil","pts":[{"y":1960,"v":21.3},{"y":1964,"v":23.4},{"y":1968,"v":26.1},{"y":1972,"v":28.9},{"y":1976,"v":31.3},{"y":1980,"v":34.1},{"y":1984,"v":34.6},{"y":1988,"v":35.4},{"y":1992,"v":36.6},{"y":1996,"v":37.5},{"y":2000,"v":38.7},{"y":2004,"v":39.2},{"y":2008,"v":39.9},{"y":2012,"v":41.0},{"y":2016,"v":42.0},{"y":2020,"v":43.1},{"y":2024,"v":44.1}]},
+  {"n":"France","pts":[{"y":1960,"v":21.2},{"y":1964,"v":21.6},{"y":1968,"v":21.9},{"y":1972,"v":21.9},{"y":1976,"v":22.1},{"y":1980,"v":22.2},{"y":1984,"v":22.3},{"y":1988,"v":22.5},{"y":1992,"v":22.4},{"y":1996,"v":22.4},{"y":2000,"v":22.4},{"y":2004,"v":22.4},{"y":2008,"v":22.4},{"y":2012,"v":22.5},{"y":2016,"v":22.6},{"y":2020,"v":22.8},{"y":2024,"v":22.9}]},
+  {"n":"China","pts":[{"y":1960,"v":8.1},{"y":1964,"v":8.4},{"y":1968,"v":8.1},{"y":1972,"v":7.8},{"y":1976,"v":7.8},{"y":1980,"v":8.2},{"y":1984,"v":8.9},{"y":1988,"v":9.8},{"y":1992,"v":11.3},{"y":1996,"v":13.7},{"y":2000,"v":17.1},{"y":2004,"v":19.4},{"y":2008,"v":21.9},{"y":2012,"v":24.4},{"y":2016,"v":26.5},{"y":2020,"v":29.0},{"y":2024,"v":32.0}]},
+  {"n":"India","pts":[{"y":1960,"v":7.8},{"y":1964,"v":8.1},{"y":1968,"v":8.6},{"y":1972,"v":9.0},{"y":1976,"v":9.5},{"y":1980,"v":10.0},{"y":1984,"v":10.4},{"y":1988,"v":10.9},{"y":1992,"v":11.4},{"y":1996,"v":11.8},{"y":2000,"v":12.4},{"y":2004,"v":12.8},{"y":2008,"v":13.3},{"y":2012,"v":13.9},{"y":2016,"v":14.7},{"y":2020,"v":15.7},{"y":2024,"v":16.7}]},
+  {"n":"Germany","pts":[{"y":1960,"v":9.5},{"y":1964,"v":9.3},{"y":1968,"v":9.2},{"y":1972,"v":9.0},{"y":1976,"v":9.0},{"y":1980,"v":8.9},{"y":1984,"v":8.8},{"y":1988,"v":9.0},{"y":1992,"v":9.1},{"y":1996,"v":9.0},{"y":2000,"v":8.8},{"y":2004,"v":8.9},{"y":2008,"v":9.1},{"y":2012,"v":9.5},{"y":2016,"v":9.5},{"y":2020,"v":9.6},{"y":2024,"v":9.7}]}
+];
+
+const W = 800, H = 480;
+const margin = { top: 30, right: 130, bottom: 40, left: 55 };
+const yearMin = 1960, yearMax = 2024, valMin = 0, valMax = 70;
+
+const xScale = y => margin.left + (y - yearMin) / (yearMax - yearMin) * (W - margin.left - margin.right);
+const yScale = v => margin.top + (valMax - v) / (valMax - valMin) * (H - margin.top - margin.bottom);
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs = {}) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 40; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i - 1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i - 1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  const top = margin.top + 4, bot = H - margin.bottom - 4;
+  for (const item of sorted) item.y = Math.max(top, Math.min(bot, item.y));
+  return sorted;
+}
+
+const palette = ["#EA5E33","#F29A44","#C49A45","#8BAD72","#5B9E78","#3D7A5A","#A6C4A2","#C4715A","#7A6B5A","#9A9890"];
+
+// Grid lines
+[0, 20, 40, 60].forEach(v => {
+  svg.appendChild(mkEl("line", { x1: margin.left, y1: yScale(v), x2: W - margin.right, y2: yScale(v), stroke: "#E2E0D5", "stroke-width": "0.5" }));
+  const t = mkEl("text", { x: margin.left - 6, y: yScale(v) + 3.5, "text-anchor": "end", "font-family": "'JetBrains Mono', monospace", "font-size": "9", fill: "#9A9890" });
+  t.textContent = v + "%";
+  svg.appendChild(t);
+});
+
+// Year axis ticks
+[1960, 1980, 2000, 2024].forEach(y => {
+  const x = xScale(y);
+  svg.appendChild(mkEl("line", { x1: x, y1: H - margin.bottom, x2: x, y2: H - margin.bottom + 4, stroke: "#C2C0B5", "stroke-width": "1" }));
+  const t = mkEl("text", { x, y: H - margin.bottom + 14, "text-anchor": "middle", "font-family": "'JetBrains Mono', monospace", "font-size": "9", fill: "#7A786F" });
+  t.textContent = y;
+  svg.appendChild(t);
+});
+
+const tip = document.getElementById("tip");
+function showTip(text, e) { tip.textContent = text; tip.style.opacity = "1"; tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY - 24) + "px"; }
+function hideTip() { tip.style.opacity = "0"; }
+
+const rows = [];
+
+data.forEach((series, i) => {
+  const color = palette[i % palette.length];
+  const pts = series.pts;
+  const pathD = pts.map((p, j) => `${j === 0 ? "M" : "L"} ${xScale(p.y)} ${yScale(p.v)}`).join(" ");
+  const g = mkEl("g");
+  svg.appendChild(g);
+
+  g.appendChild(mkEl("path", { d: pathD, stroke: color, "stroke-width": "1.5", fill: "none", "stroke-linejoin": "round" }));
+
+  const hitPath = mkEl("path", { d: pathD, stroke: "transparent", "stroke-width": "12", fill: "none", cursor: "pointer" });
+  g.appendChild(hitPath);
+  rows.push({ g, series, color });
+
+  hitPath.addEventListener("mouseenter", e => {
+    const rect = svg.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const ratio = (mx - margin.left) / (W - margin.left - margin.right);
+    const nearestYear = yearMin + Math.round(ratio * (yearMax - yearMin) / 4) * 4;
+    const nearest = pts.reduce((a, b) => Math.abs(b.y - nearestYear) < Math.abs(a.y - nearestYear) ? b : a);
+    showTip(`${series.n} (${nearest.y}): ${nearest.v}%`, e);
+    rows.forEach(r => r.g.style.opacity = r.series === series ? "1" : "0.1");
+    rows.forEach(r => { if (r.series === series) { const path = r.g.querySelector("path"); if (path) path.setAttribute("stroke-width", "2.5"); } });
+  });
+  hitPath.addEventListener("mousemove", e => {
+    tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY - 24) + "px";
+  });
+  hitPath.addEventListener("mouseleave", () => {
+    hideTip();
+    rows.forEach(r => { r.g.style.opacity = "1"; const path = r.g.querySelector("path"); if (path) path.setAttribute("stroke-width", "1.5"); });
+  });
+});
+
+// Endpoint labels with collision resolution
+const endLabels = data.map((series, i) => {
+  const last = series.pts[series.pts.length - 1];
+  return { name: series.n, val: last.v, y: yScale(last.v), color: palette[i % palette.length] };
+});
+
+resolveCollisions(endLabels, 11).forEach(item => {
+  const origY = yScale(item.val);
+  if (Math.abs(item.y - origY) > 2) {
+    svg.appendChild(mkEl("line", { x1: W - margin.right + 4, y1: origY, x2: W - margin.right + 5, y2: item.y, stroke: item.color, "stroke-width": "0.5", opacity: "0.6" }));
+  }
+  const t = mkEl("text", { x: W - margin.right + 8, y: item.y + 3.5, "text-anchor": "start", "font-size": "9", fill: "#2B2A27" });
+  t.textContent = `${item.val}%  ${item.name}`;
+  svg.appendChild(t);
+});
+</script>
+</body></html>

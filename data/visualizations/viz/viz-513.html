@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Coal Rents as a Share of GDP, 1990–2021</h1>
+<p class="subtitle">Revenue from coal extraction as a percentage of GDP reveals which economies remain tied to coal. The 2008 commodity boom sent values surging; the transition has been uneven since. China's rapid rise and partial retreat shows the shifting economics of coal.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — Coal rents, % of GDP (NY.GDP.COAL.RT.ZS)</p>
+<script>
+// Data verified from dataset wb--NY-GDP-COAL-RT-ZS; Cabo Verde excluded (data anomaly)
+const data = [
+  {"n":"China","pts":[{"y":1990,"v":1.71},{"y":1991,"v":1.35},{"y":1992,"v":0.70},{"y":1993,"v":0.14},{"y":1994,"v":0.07},{"y":1995,"v":0.46},{"y":1996,"v":0.13},{"y":1997,"v":0.08},{"y":1998,"v":0.15},{"y":1999,"v":0.07},{"y":2000,"v":0.15},{"y":2001,"v":0.80},{"y":2002,"v":0.26},{"y":2003,"v":0.22},{"y":2004,"v":2.48},{"y":2005,"v":1.84},{"y":2006,"v":1.84},{"y":2007,"v":2.10},{"y":2008,"v":4.95},{"y":2009,"v":1.71},{"y":2010,"v":2.74},{"y":2011,"v":3.53},{"y":2012,"v":1.78},{"y":2013,"v":1.08},{"y":2014,"v":0.80},{"y":2015,"v":0.40},{"y":2016,"v":0.41},{"y":2017,"v":0.54},{"y":2018,"v":0.58},{"y":2019,"v":0.45},{"y":2020,"v":0.36},{"y":2021,"v":0.61}]},
+  {"n":"Kazakhstan","pts":[{"y":1990,"v":2.93},{"y":1991,"v":2.87},{"y":1992,"v":2.01},{"y":1993,"v":1.14},{"y":1994,"v":0.77},{"y":1995,"v":1.10},{"y":1996,"v":0.88},{"y":1997,"v":0.64},{"y":1998,"v":0.55},{"y":1999,"v":0.28},{"y":2000,"v":0.76},{"y":2001,"v":1.70},{"y":2002,"v":0.84},{"y":2003,"v":0.74},{"y":2004,"v":2.87},{"y":2005,"v":1.89},{"y":2006,"v":1.57},{"y":2007,"v":1.51},{"y":2008,"v":4.77},{"y":2009,"v":1.77},{"y":2010,"v":2.45},{"y":2011,"v":2.47},{"y":2012,"v":1.16},{"y":2013,"v":0.54},{"y":2014,"v":0.52},{"y":2015,"v":0.43},{"y":2016,"v":0.69},{"y":2017,"v":0.84},{"y":2018,"v":0.93},{"y":2019,"v":0.66},{"y":2020,"v":0.57},{"y":2021,"v":0.85}]},
+  {"n":"Indonesia","pts":[{"y":1990,"v":0.06},{"y":1995,"v":0.09},{"y":2000,"v":0.15},{"y":2004,"v":1.44},{"y":2005,"v":1.05},{"y":2006,"v":1.21},{"y":2007,"v":1.75},{"y":2008,"v":3.72},{"y":2009,"v":1.38},{"y":2010,"v":2.02},{"y":2011,"v":3.04},{"y":2012,"v":1.76},{"y":2013,"v":1.31},{"y":2014,"v":1.07},{"y":2015,"v":0.62},{"y":2016,"v":0.66},{"y":2017,"v":0.85},{"y":2018,"v":1.07},{"y":2019,"v":0.80},{"y":2020,"v":0.67},{"y":2021,"v":1.22}]},
+  {"n":"India","pts":[{"y":1990,"v":0.77},{"y":1995,"v":0.86},{"y":2000,"v":0.49},{"y":2004,"v":1.36},{"y":2005,"v":1.10},{"y":2006,"v":1.10},{"y":2007,"v":1.19},{"y":2008,"v":2.84},{"y":2009,"v":1.39},{"y":2010,"v":1.63},{"y":2011,"v":2.01},{"y":2012,"v":1.48},{"y":2013,"v":1.21},{"y":2014,"v":0.98},{"y":2015,"v":0.77},{"y":2016,"v":0.81},{"y":2017,"v":0.94},{"y":2018,"v":1.16},{"y":2019,"v":0.83},{"y":2020,"v":0.70},{"y":2021,"v":1.28}]},
+  {"n":"Australia","pts":[{"y":1990,"v":0.37},{"y":1995,"v":0.17},{"y":2000,"v":0.18},{"y":2004,"v":0.93},{"y":2005,"v":1.01},{"y":2006,"v":1.07},{"y":2007,"v":0.86},{"y":2008,"v":2.96},{"y":2009,"v":1.50},{"y":2010,"v":2.01},{"y":2011,"v":2.35},{"y":2012,"v":1.19},{"y":2013,"v":0.81},{"y":2014,"v":0.75},{"y":2015,"v":0.47},{"y":2016,"v":0.60},{"y":2017,"v":0.78},{"y":2018,"v":0.80},{"y":2019,"v":0.69},{"y":2020,"v":0.54},{"y":2021,"v":0.79}]},
+  {"n":"Colombia","pts":[{"y":1990,"v":0.32},{"y":1995,"v":0.09},{"y":2000,"v":0.01},{"y":2004,"v":1.07},{"y":2005,"v":0.60},{"y":2006,"v":0.67},{"y":2007,"v":1.01},{"y":2008,"v":2.52},{"y":2009,"v":0.69},{"y":2010,"v":1.27},{"y":2011,"v":1.78},{"y":2012,"v":1.03},{"y":2013,"v":0.73},{"y":2014,"v":0.59},{"y":2015,"v":0.57},{"y":2016,"v":0.71},{"y":2017,"v":0.86},{"y":2018,"v":0.87},{"y":2019,"v":0.67},{"y":2020,"v":0.39},{"y":2021,"v":0.73}]},
+  {"n":"Bosnia and Herzegovina","pts":[{"y":1994,"v":0.02},{"y":2000,"v":0.14},{"y":2004,"v":1.03},{"y":2008,"v":2.38},{"y":2009,"v":0.77},{"y":2010,"v":1.42},{"y":2011,"v":1.86},{"y":2012,"v":0.83},{"y":2013,"v":0.39},{"y":2014,"v":0.26},{"y":2015,"v":0.20},{"y":2016,"v":0.24},{"y":2017,"v":0.30},{"y":2018,"v":0.32},{"y":2019,"v":0.22},{"y":2020,"v":0.18},{"y":2021,"v":0.30}]},
+  {"n":"Czechia","pts":[{"y":1990,"v":1.38},{"y":1995,"v":0.34},{"y":2000,"v":0.21},{"y":2004,"v":0.65},{"y":2005,"v":0.54},{"y":2006,"v":0.53},{"y":2007,"v":0.46},{"y":2008,"v":1.32},{"y":2009,"v":0.52},{"y":2010,"v":0.77},{"y":2011,"v":0.87},{"y":2012,"v":0.43},{"y":2013,"v":0.18},{"y":2014,"v":0.15},{"y":2015,"v":0.13},{"y":2016,"v":0.13},{"y":2017,"v":0.14},{"y":2018,"v":0.13},{"y":2019,"v":0.09},{"y":2020,"v":0.05},{"y":2021,"v":0.09}]},
+  {"n":"Botswana","pts":[{"y":1990,"v":0.38},{"y":1995,"v":0.32},{"y":2000,"v":0.14},{"y":2004,"v":0.35},{"y":2005,"v":0.27},{"y":2006,"v":0.29},{"y":2007,"v":0.33},{"y":2008,"v":0.76},{"y":2009,"v":0.22},{"y":2010,"v":0.43},{"y":2011,"v":0.37},{"y":2012,"v":0.51},{"y":2013,"v":0.41},{"y":2014,"v":0.31},{"y":2015,"v":0.31},{"y":2016,"v":0.28},{"y":2017,"v":0.41},{"y":2018,"v":0.51},{"y":2019,"v":0.33},{"y":2020,"v":0.28},{"y":2021,"v":0.50}]}
+];
+
+const W = 800, H = 440;
+const margin = { top: 30, right: 145, bottom: 40, left: 55 };
+const yearMin = 1990, yearMax = 2021, valMin = 0, valMax = 5.5;
+
+const xScale = y => margin.left + (y - yearMin) / (yearMax - yearMin) * (W - margin.left - margin.right);
+const yScale = v => margin.top + (valMax - v) / (valMax - valMin) * (H - margin.top - margin.bottom);
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs = {}) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 40; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i - 1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i - 1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  const top = margin.top + 4, bot = H - margin.bottom - 4;
+  for (const item of sorted) item.y = Math.max(top, Math.min(bot, item.y));
+  return sorted;
+}
+
+const palette = ["#EA5E33","#F29A44","#C4715A","#C49A45","#8BAD72","#5B9E78","#3D7A5A","#A6C4A2","#9A9890"];
+
+// Annotation for 2008 spike
+const x2008 = xScale(2008);
+svg.appendChild(mkEl("line", { x1: x2008, y1: margin.top, x2: x2008, y2: H - margin.bottom, stroke: "#E2E0D5", "stroke-width": "1", "stroke-dasharray": "4,3" }));
+const ann = mkEl("text", { x: x2008 + 3, y: margin.top + 10, "font-family": "'JetBrains Mono', monospace", "font-size": "8", fill: "#9A9890" });
+ann.textContent = "2008 price spike";
+svg.appendChild(ann);
+
+// Grid lines
+[1, 2, 3, 4, 5].forEach(v => {
+  svg.appendChild(mkEl("line", { x1: margin.left, y1: yScale(v), x2: W - margin.right, y2: yScale(v), stroke: "#E2E0D5", "stroke-width": "0.5" }));
+  const t = mkEl("text", { x: margin.left - 6, y: yScale(v) + 3.5, "text-anchor": "end", "font-family": "'JetBrains Mono', monospace", "font-size": "9", fill: "#9A9890" });
+  t.textContent = v + "%";
+  svg.appendChild(t);
+});
+
+// Year axis ticks
+[1990, 2000, 2010, 2021].forEach(y => {
+  const x = xScale(y);
+  svg.appendChild(mkEl("line", { x1: x, y1: H - margin.bottom, x2: x, y2: H - margin.bottom + 4, stroke: "#C2C0B5", "stroke-width": "1" }));
+  const t = mkEl("text", { x, y: H - margin.bottom + 14, "text-anchor": "middle", "font-family": "'JetBrains Mono', monospace", "font-size": "9", fill: "#7A786F" });
+  t.textContent = y;
+  svg.appendChild(t);
+});
+
+const tip = document.getElementById("tip");
+function showTip(text, e) { tip.textContent = text; tip.style.opacity = "1"; tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY - 24) + "px"; }
+function hideTip() { tip.style.opacity = "0"; }
+
+const rows = [];
+
+data.forEach((series, i) => {
+  const color = palette[i % palette.length];
+  const pts = series.pts;
+  const pathD = pts.map((p, j) => `${j === 0 ? "M" : "L"} ${xScale(p.y)} ${yScale(p.v)}`).join(" ");
+  const g = mkEl("g");
+  svg.appendChild(g);
+
+  g.appendChild(mkEl("path", { d: pathD, stroke: color, "stroke-width": "1.5", fill: "none", "stroke-linejoin": "round" }));
+
+  const hitPath = mkEl("path", { d: pathD, stroke: "transparent", "stroke-width": "12", fill: "none", cursor: "pointer" });
+  g.appendChild(hitPath);
+  rows.push({ g, series, color });
+
+  hitPath.addEventListener("mouseenter", e => {
+    const rect = svg.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const nearestYear = Math.round(yearMin + (mx - margin.left) / (W - margin.left - margin.right) * (yearMax - yearMin));
+    const nearest = pts.reduce((a, b) => Math.abs(b.y - nearestYear) < Math.abs(a.y - nearestYear) ? b : a);
+    showTip(`${series.n} (${nearest.y}): ${nearest.v}% of GDP`, e);
+    rows.forEach(r => r.g.style.opacity = r.series === series ? "1" : "0.1");
+    rows.forEach(r => { if (r.series === series) { const path = r.g.querySelector("path"); if (path) path.setAttribute("stroke-width", "2.5"); } });
+  });
+  hitPath.addEventListener("mousemove", e => { tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY - 24) + "px"; });
+  hitPath.addEventListener("mouseleave", () => {
+    hideTip();
+    rows.forEach(r => { r.g.style.opacity = "1"; const path = r.g.querySelector("path"); if (path) path.setAttribute("stroke-width", "1.5"); });
+  });
+});
+
+// Endpoint labels
+const endLabels = data.map((series, i) => {
+  const last = series.pts[series.pts.length - 1];
+  return { name: series.n, val: last.v, y: yScale(last.v), color: palette[i % palette.length] };
+});
+
+resolveCollisions(endLabels, 11).forEach(item => {
+  const origY = yScale(item.val);
+  if (Math.abs(item.y - origY) > 2) {
+    svg.appendChild(mkEl("line", { x1: W - margin.right + 4, y1: origY, x2: W - margin.right + 5, y2: item.y, stroke: item.color, "stroke-width": "0.5", opacity: "0.6" }));
+  }
+  const t = mkEl("text", { x: W - margin.right + 8, y: item.y + 3.5, "text-anchor": "start", "font-size": "9", fill: "#2B2A27" });
+  t.textContent = `${item.val}%  ${item.name}`;
+  svg.appendChild(t);
+});
+</script>
+</body></html>
