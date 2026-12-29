@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>The Maternal Mortality Gap: Lifetime Risk, 2000 vs. 2023</h1>
+<p class="subtitle">Estimated 1-in-X lifetime risk of dying from maternal causes. Lower "1 in X" = more dangerous. Bangladesh improved 7× — from 1 in 52 to 1 in 381. Chad improved only 2×, from 1 in 12 to 1 in 24.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — Lifetime risk of maternal death (SH.MMR.RISK)</p>
+<script>
+// Data verified from dataset wb--SH-MMR-RISK (year 2000); {n, y:2000, a: raw 2000 value, b: raw 2023 value}
+const data = [
+  {"n":"Afghanistan","y":2000,"a":10,"b":40},
+  {"n":"Chad","y":2000,"a":12,"b":24},
+  {"n":"Guinea-Bissau","y":2000,"a":15,"b":53},
+  {"n":"Guinea","y":2000,"a":19,"b":47},
+  {"n":"Ethiopia","y":2000,"a":19,"b":126},
+  {"n":"Burundi","y":2000,"a":21,"b":57},
+  {"n":"Gambia","y":2000,"a":22,"b":72},
+  {"n":"Angola","y":2000,"a":25,"b":106},
+  {"n":"Eritrea","y":2000,"a":27,"b":94},
+  {"n":"Cameroon","y":2000,"a":27,"b":89},
+  {"n":"Congo, Dem. Rep.","y":2000,"a":28,"b":41},
+  {"n":"Burkina Faso","y":2000,"a":32,"b":102},
+  {"n":"Benin","y":2000,"a":33,"b":44},
+  {"n":"Comoros","y":2000,"a":43,"b":151},
+  {"n":"Congo, Rep.","y":2000,"a":44,"b":104},
+  {"n":"Cote d'Ivoire","y":2000,"a":46,"b":67},
+  {"n":"Ghana","y":2000,"a":46,"b":133},
+  {"n":"Equatorial Guinea","y":2000,"a":46,"b":140},
+  {"n":"Djibouti","y":2000,"a":50,"b":265},
+  {"n":"Bangladesh","y":2000,"a":52,"b":381}
+];
+
+const W = 680, H = 660;
+const pad = { left: 155, right: 160, top: 50, bottom: 40 };
+// Log scale: smaller value = more dangerous = top of chart
+const logMin = Math.log(9), logMax = Math.log(420);
+
+function scale(v) {
+  return pad.top + (Math.log(v) - logMin) / (logMax - logMin) * (H - pad.top - pad.bottom);
+}
+
+const xL = pad.left, xR = W - pad.right;
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs = {}) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 50; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i - 1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i - 1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  const top = pad.top + 4, bot = H - pad.bottom - 4;
+  for (const item of sorted) item.y = Math.max(top, Math.min(bot, item.y));
+  return sorted;
+}
+
+function colorForImprovement(d) {
+  const ratio = d.b / d.a;
+  if (ratio >= 6) return "#3D7A5A";
+  if (ratio >= 4) return "#5B9E78";
+  if (ratio >= 3) return "#8BAD72";
+  if (ratio >= 2) return "#C49A45";
+  if (ratio >= 1.5) return "#C4715A";
+  return "#B34B3B";
+}
+
+svg.appendChild(mkEl("line", { x1: xL, y1: pad.top, x2: xL, y2: H - pad.bottom, stroke: "#C2C0B5", "stroke-width": "1" }));
+svg.appendChild(mkEl("line", { x1: xR, y1: pad.top, x2: xR, y2: H - pad.bottom, stroke: "#C2C0B5", "stroke-width": "1" }));
+
+[{x: xL, label: "2000"}, {x: xR, label: "2023"}].forEach(({x, label}) => {
+  const t = mkEl("text", { x, y: pad.top - 14, "text-anchor": "middle", "font-family": "'JetBrains Mono', monospace", "font-size": "10", fill: "#7A786F" });
+  t.textContent = label;
+  svg.appendChild(t);
+});
+
+// Log-scale grid lines (1 in 10, 20, 50, 100, 200, 400)
+[10, 20, 50, 100, 200, 400].forEach(v => {
+  const y = scale(v);
+  svg.appendChild(mkEl("line", { x1: xL, y1: y, x2: xR, y2: y, stroke: "#E2E0D5", "stroke-width": "0.5" }));
+});
+
+// Axis label
+const axisLbl = mkEl("text", { x: xL - 10, y: pad.top - 14, "text-anchor": "end", "font-family": "'JetBrains Mono', monospace", "font-size": "8", fill: "#9A9890" });
+axisLbl.textContent = "← more dangerous";
+svg.appendChild(axisLbl);
+
+// Danger annotation at top
+const dangerLbl = mkEl("text", { x: (xL + xR) / 2, y: pad.top - 2, "text-anchor": "middle", "font-family": "'JetBrains Mono', monospace", "font-size": "8", fill: "#9A9890" });
+dangerLbl.textContent = "lower value = higher risk";
+svg.appendChild(dangerLbl);
+
+const tip = document.getElementById("tip");
+function showTip(text, e) { tip.textContent = text; tip.style.opacity = "1"; tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY - 24) + "px"; }
+function hideTip() { tip.style.opacity = "0"; }
+
+const rows = [];
+
+data.forEach(d => {
+  const color = colorForImprovement(d);
+  const yA = scale(d.a), yB = scale(d.b);
+  const g = mkEl("g");
+  svg.appendChild(g);
+
+  g.appendChild(mkEl("line", { x1: xL, y1: yA, x2: xR, y2: yB, stroke: color, "stroke-width": "1.4", opacity: "0.85" }));
+  g.appendChild(mkEl("circle", { cx: xL, cy: yA, r: "3", fill: color }));
+  g.appendChild(mkEl("circle", { cx: xR, cy: yB, r: "3", fill: color }));
+
+  const hit = mkEl("line", { x1: xL - 8, y1: yA, x2: xR + 8, y2: yB, stroke: "transparent", "stroke-width": "14", cursor: "pointer" });
+  g.appendChild(hit);
+  rows.push({ g, d });
+
+  const ratio = (d.b / d.a).toFixed(1);
+  hit.addEventListener("mouseenter", e => {
+    showTip(`${d.n}: 1 in ${d.a} → 1 in ${d.b}  (${ratio}× improvement)`, e);
+    rows.forEach(r => r.g.style.opacity = r.d === d ? "1" : "0.1");
+  });
+  hit.addEventListener("mousemove", e => { tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY - 24) + "px"; });
+  hit.addEventListener("mouseleave", () => { hideTip(); rows.forEach(r => r.g.style.opacity = "1"); });
+});
+
+resolveCollisions(data.map(d => ({ name: d.n, val: d.a, y: scale(d.a), color: colorForImprovement(d) })), 12).forEach(item => {
+  const origY = scale(item.val);
+  if (Math.abs(item.y - origY) > 2) {
+    svg.appendChild(mkEl("line", { x1: xL - 4, y1: origY, x2: xL - 5, y2: item.y, stroke: item.color, "stroke-width": "0.5", opacity: "0.5" }));
+  }
+  const t = mkEl("text", { x: xL - 8, y: item.y + 3.5, "text-anchor": "end", "font-size": "9", fill: "#2B2A27" });
+  t.textContent = `${item.name}  1:${item.val}`;
+  svg.appendChild(t);
+});
+
+resolveCollisions(data.map(d => ({ name: d.n, val: d.b, y: scale(d.b), color: colorForImprovement(d) })), 12).forEach(item => {
+  const origY = scale(item.val);
+  if (Math.abs(item.y - origY) > 2) {
+    svg.appendChild(mkEl("line", { x1: xR + 4, y1: origY, x2: xR + 5, y2: item.y, stroke: item.color, "stroke-width": "0.5", opacity: "0.5" }));
+  }
+  const t = mkEl("text", { x: xR + 8, y: item.y + 3.5, "text-anchor": "start", "font-size": "9", fill: "#2B2A27" });
+  t.textContent = `1:${item.val}  ${item.name}`;
+  svg.appendChild(t);
+});
+
+const legendY = H - 10;
+const legendItems = [
+  { color: "#3D7A5A", label: "≥6× improvement" },
+  { color: "#5B9E78", label: "4–6×" },
+  { color: "#8BAD72", label: "3–4×" },
+  { color: "#C49A45", label: "2–3×" },
+  { color: "#C4715A", label: "1.5–2×" },
+  { color: "#B34B3B", label: "<1.5×" }
+];
+let lx = pad.left;
+legendItems.forEach(item => {
+  svg.appendChild(mkEl("rect", { x: lx, y: legendY - 7, width: 8, height: 8, fill: item.color }));
+  const t = mkEl("text", { x: lx + 11, y: legendY, "font-size": "8", fill: "#7A786F" });
+  t.textContent = item.label;
+  svg.appendChild(t);
+  lx += 72;
+});
+</script>
+</body></html>
