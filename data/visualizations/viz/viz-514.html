@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 560px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Primary School Enrollment, 1990 vs 2024</h1>
+<p class="subtitle">Gross enrollment ratio (GER) in primary education — including students above and below official school age — for 20 countries. Values above 100% indicate late entrants or repeaters. Sub-Saharan Africa and South Asia saw the sharpest gains since 1990.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: UNESCO Institute for Statistics (GER.1) · Gross enrollment ratio, primary (%), 1990 and 2024</p>
+<script>
+// Selected 20 diverse countries: 1990 vs 2024 (or most recent)
+const data = [
+  {"n":"Ethiopia","a":35.7,"b":84.4},
+  {"n":"Senegal","a":51.9,"b":85.3},
+  {"n":"Morocco","a":66.6,"b":116.6},
+  {"n":"Mozambique","a":69.1,"b":109.7},
+  {"n":"Bangladesh","a":75.4,"b":106.5},
+  {"n":"India","a":90.8,"b":120.5},
+  {"n":"Madagascar","a":87.3,"b":132.7},
+  {"n":"Zambia","a":94.3,"b":115.6},
+  {"n":"Egypt","a":85.9,"b":96.7},
+  {"n":"Romania","a":96.1,"b":84.6},
+  {"n":"Cameroon","a":100.8,"b":114.4},
+  {"n":"Italy","a":100.0,"b":104.8},
+  {"n":"France","a":106.3,"b":103.5},
+  {"n":"Nepal","a":109.2,"b":124.6},
+  {"n":"Sri Lanka","a":110.4,"b":89.9},
+  {"n":"Russia","a":110.8,"b":97.7},
+  {"n":"Ukraine","a":113.8,"b":93.3},
+  {"n":"Indonesia","a":114.2,"b":100.0},
+  {"n":"China","a":120.9,"b":99.6},
+  {"n":"Portugal","a":124.7,"b":112.7}
+];
+
+const W = 700, H = 580;
+const pad = { left: 120, right: 130, top: 40, bottom: 24 };
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs, text) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+const allVals = data.flatMap(d => [d.a, d.b]);
+const minV = 30, maxV = 140;
+const scale = v => pad.top + (maxV - v) / (maxV - minV) * (H - pad.top - pad.bottom);
+
+const xLeft = pad.left;
+const xRight = W - pad.right;
+
+// Grid lines
+[40, 60, 80, 100, 120, 140].forEach(v => {
+  const y = scale(v);
+  svg.appendChild(mkEl("line", {
+    x1: xLeft - 10, y1: y, x2: xRight + 10, y2: y,
+    stroke: v === 100 ? "#C2C0B5" : "#E2E0D5",
+    "stroke-width": v === 100 ? "1" : "0.5",
+    "stroke-dasharray": v === 100 ? "none" : "none"
+  }));
+  svg.appendChild(mkEl("text", {
+    x: xLeft - 14, y: y + 4,
+    "text-anchor": "end",
+    "font-family": "JetBrains Mono, monospace",
+    "font-size": "9", fill: "#7A786F"
+  }, v + "%"));
+});
+
+// 100% label annotation
+svg.appendChild(mkEl("text", {
+  x: xRight + 14, y: scale(100) + 4,
+  "font-family": "JetBrains Mono, monospace",
+  "font-size": "8", fill: "#7A786F"
+}, "100%"));
+
+// Column headers
+["1990", "2024"].forEach((label, i) => {
+  svg.appendChild(mkEl("text", {
+    x: i === 0 ? xLeft : xRight,
+    y: pad.top - 12,
+    "text-anchor": "middle",
+    "font-family": "JetBrains Mono, monospace",
+    "font-size": "10", fill: "#7A786F"
+  }, label));
+});
+
+function colorForChange(d) {
+  const change = d.b - d.a;
+  if (change > 30) return "#EA5E33";
+  if (change > 15) return "#F29A44";
+  if (change > 0) return "#8BAD72";
+  return "#A6C4A2";
+}
+
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 30; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i - 1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i - 1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  sorted.forEach(item => {
+    item.y = Math.max(pad.top + 4, Math.min(H - pad.bottom - 4, item.y));
+  });
+  return sorted;
+}
+
+const tip = document.getElementById("tip");
+function showTip(text, e) {
+  tip.textContent = text;
+  tip.style.opacity = "1";
+  tip.style.left = (e.clientX + 12) + "px";
+  tip.style.top = (e.clientY - 20) + "px";
+}
+function hideTip() { tip.style.opacity = "0"; }
+
+// Build label arrays for collision resolution
+const leftLabels = data.map(d => ({ n: d.n, y: scale(d.a), val: d.a }));
+const rightLabels = data.map(d => ({ n: d.n, y: scale(d.b), val: d.b }));
+resolveCollisions(leftLabels, 13);
+resolveCollisions(rightLabels, 13);
+
+const groups = [];
+data.forEach((d, idx) => {
+  const color = colorForChange(d);
+  const ya = scale(d.a), yb = scale(d.b);
+  const ll = leftLabels.find(l => l.n === d.n);
+  const rl = rightLabels.find(l => l.n === d.n);
+
+  const g = mkEl("g", {});
+
+  // Connection line
+  const line = mkEl("line", {
+    x1: xLeft, y1: ya, x2: xRight, y2: yb,
+    stroke: color, "stroke-width": "1.5"
+  });
+  g.appendChild(line);
+
+  // Dot at left
+  g.appendChild(mkEl("circle", { cx: xLeft, cy: ya, r: "3", fill: color }));
+  // Dot at right
+  g.appendChild(mkEl("circle", { cx: xRight, cy: yb, r: "3", fill: color }));
+
+  // Hit area
+  const hit = mkEl("line", {
+    x1: xLeft, y1: ya, x2: xRight, y2: yb,
+    stroke: "transparent", "stroke-width": "12"
+  });
+  hit.style.cursor = "pointer";
+  const change = d.b - d.a;
+  hit.addEventListener("mousemove", e =>
+    showTip(`${d.n}: ${d.a}% (1990) → ${d.b}% (2024)  ${change >= 0 ? "+" : ""}${change.toFixed(1)}pp`, e));
+  hit.addEventListener("mouseleave", () => {
+    hideTip();
+    groups.forEach(gg => gg.setAttribute("opacity", "1"));
+    line.setAttribute("stroke-width", "1.5");
+  });
+  hit.addEventListener("mousemove", e => {
+    groups.forEach((gg, gi) => gg.setAttribute("opacity", gi === idx ? "1" : "0.1"));
+    line.setAttribute("stroke-width", "3");
+  });
+  g.appendChild(hit);
+
+  // Left label (leader if displaced)
+  if (Math.abs(ll.y - ya) > 2) {
+    g.appendChild(mkEl("line", {
+      x1: xLeft - 4, y1: ya, x2: xLeft - 10, y2: ll.y,
+      stroke: color, "stroke-width": "0.5"
+    }));
+  }
+  g.appendChild(mkEl("text", {
+    x: xLeft - 14, y: ll.y + 4,
+    "text-anchor": "end",
+    "font-family": "Inter, sans-serif", "font-size": "10", fill: "#2B2A27"
+  }, d.n));
+
+  // Right label
+  if (Math.abs(rl.y - yb) > 2) {
+    g.appendChild(mkEl("line", {
+      x1: xRight + 4, y1: yb, x2: xRight + 10, y2: rl.y,
+      stroke: color, "stroke-width": "0.5"
+    }));
+  }
+  g.appendChild(mkEl("text", {
+    x: xRight + 14, y: rl.y + 4,
+    "font-family": "JetBrains Mono, monospace", "font-size": "9", fill: color
+  }, d.b + "%"));
+
+  svg.appendChild(g);
+  groups.push(g);
+});
+
+// Legend
+const legendItems = [
+  { color: "#EA5E33", label: "> +30pp" },
+  { color: "#F29A44", label: "+15–30pp" },
+  { color: "#8BAD72", label: "0–15pp" },
+  { color: "#A6C4A2", label: "declined" },
+];
+let lx = pad.left;
+const legendY = H - 2;
+legendItems.forEach(item => {
+  svg.appendChild(mkEl("rect", { x: lx, y: legendY, width: 10, height: 10, fill: item.color, rx: "1" }));
+  svg.appendChild(mkEl("text", {
+    x: lx + 14, y: legendY + 8,
+    "font-family": "Inter, sans-serif", "font-size": "9", fill: "#7A786F"
+  }, item.label));
+  lx += 86;
+});
+</script>
+</body></html>

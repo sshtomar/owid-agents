@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 560px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Fish Species Threatened by Country</h1>
+<p class="subtitle">Number of fish species facing extinction risk (IUCN Red List) in each country's waters, circa 2022. Biodiversity hotspot nations — Indonesia, Brazil, India — carry a disproportionate share of threatened freshwater and marine fish species globally.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank (EN.FSH.THRD.NO) · IUCN Red List data, 2022</p>
+<script>
+// Top 20 countries by threatened fish species count, 2022
+const data = [{"n":"Indonesia","v":366,"y":2022},{"n":"Brazil","v":360,"y":2022},{"n":"India","v":290,"y":2022},{"n":"Australia","v":214,"y":2022},{"n":"China","v":207,"y":2022},{"n":"Colombia","v":183,"y":2022},{"n":"Japan","v":166,"y":2022},{"n":"Cameroon","v":148,"y":2022},{"n":"Costa Rica","v":144,"y":2022},{"n":"Congo, Dem. Rep.","v":128,"y":2022},{"n":"Guinea","v":119,"y":2022},{"n":"Ecuador","v":99,"y":2022},{"n":"Kenya","v":99,"y":2022},{"n":"Greece","v":98,"y":2022},{"n":"Gabon","v":97,"y":2022},{"n":"Guatemala","v":96,"y":2022},{"n":"Cambodia","v":94,"y":2022},{"n":"Honduras","v":91,"y":2022},{"n":"Cote d'Ivoire","v":89,"y":2022},{"n":"Egypt, Arab Rep.","v":89,"y":2022}];
+
+const W = 740, H = 420;
+const margin = { top: 20, right: 56, bottom: 24, left: 150 };
+const barH = 15, gap = 5;
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs, text) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+const chartW = W - margin.left - margin.right;
+const maxVal = 400;
+const xScale = v => margin.left + (v / maxVal) * chartW;
+
+// Grid lines
+[0, 100, 200, 300, 400].forEach(v => {
+  const x = xScale(v);
+  svg.appendChild(mkEl("line", {
+    x1: x, y1: margin.top, x2: x, y2: H - margin.bottom,
+    stroke: "#E2E0D5", "stroke-width": "0.5"
+  }));
+  svg.appendChild(mkEl("text", {
+    x: x, y: H - margin.bottom + 13,
+    "text-anchor": "middle",
+    "font-family": "JetBrains Mono, monospace",
+    "font-size": "9", fill: "#7A786F"
+  }, v === 0 ? "" : v.toString()));
+});
+
+const tip = document.getElementById("tip");
+function showTip(text, e) {
+  tip.textContent = text;
+  tip.style.opacity = "1";
+  tip.style.left = (e.clientX + 12) + "px";
+  tip.style.top = (e.clientY - 20) + "px";
+}
+function hideTip() { tip.style.opacity = "0"; }
+
+function colorForVal(v) {
+  if (v > 300) return "#EA5E33";
+  if (v > 200) return "#F29A44";
+  if (v > 100) return "#F5D38A";
+  return "#A6C4A2";
+}
+
+data.forEach((d, i) => {
+  const y = margin.top + i * (barH + gap);
+  const barW = (d.v / maxVal) * chartW;
+  const color = colorForVal(d.v);
+
+  const bar = mkEl("rect", {
+    x: margin.left, y: y,
+    width: barW, height: barH,
+    fill: color, rx: "1"
+  });
+  bar.style.cursor = "pointer";
+  bar.addEventListener("mousemove", e => showTip(`${d.n}: ${d.v} threatened fish species`, e));
+  bar.addEventListener("mouseleave", hideTip);
+  svg.appendChild(bar);
+
+  svg.appendChild(mkEl("text", {
+    x: margin.left - 6, y: y + barH / 2 + 4,
+    "text-anchor": "end",
+    "font-family": "Inter, sans-serif",
+    "font-size": "10", fill: "#2B2A27"
+  }, d.n));
+
+  svg.appendChild(mkEl("text", {
+    x: margin.left + barW + 4, y: y + barH / 2 + 4,
+    "font-family": "JetBrains Mono, monospace",
+    "font-size": "9", fill: "#7A786F"
+  }, d.v.toString()));
+});
+
+// Legend
+const legendItems = [
+  { color: "#EA5E33", label: "> 300" },
+  { color: "#F29A44", label: "200–300" },
+  { color: "#F5D38A", label: "100–200" },
+  { color: "#A6C4A2", label: "< 100" },
+];
+let lx = margin.left;
+const legendY = H - 2;
+legendItems.forEach(item => {
+  svg.appendChild(mkEl("rect", { x: lx, y: legendY, width: 10, height: 10, fill: item.color, rx: "1" }));
+  svg.appendChild(mkEl("text", {
+    x: lx + 14, y: legendY + 8,
+    "font-family": "Inter, sans-serif", "font-size": "9", fill: "#7A786F"
+  }, item.label));
+  lx += 72;
+});
+</script>
+</body></html>
