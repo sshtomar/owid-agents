@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 560px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Births by Caesarean Section</h1>
+<p class="subtitle">Share of births delivered by C-section across 171 countries. The WHO recommends rates between 10–15%; below 10% suggests unmet need, above 15% typically reflects overuse. The global range spans from under 2% in parts of sub-Saharan Africa to over 55% in Latin America and the Middle East.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Health Organization Global Health Observatory (WHS4_115)</p>
+<script>
+// Data: top 20 (highest) + bottom 20 (lowest), most recent survey year per country
+const data = [{"n":"Dominican Rep.","v":58.1,"y":2012},{"n":"Brazil","v":55.5,"y":2015},{"n":"Egypt","v":51.8,"y":2014},{"n":"Chile","v":49.6,"y":2012},{"n":"Ecuador","v":49,"y":2015},{"n":"Turkey","v":48.1,"y":2013},{"n":"Lebanon","v":47.1,"y":2016},{"n":"Paraguay","v":45.9,"y":2016},{"n":"Colombia","v":45.8,"y":2016},{"n":"Iran","v":45.5,"y":2010},{"n":"Mauritius","v":45.4,"y":2016},{"n":"Georgia","v":41.4,"y":2015},{"n":"Maldives","v":41.2,"y":2014},{"n":"Mexico","v":40.7,"y":2015},{"n":"Cuba","v":40.4,"y":2014},{"n":"Romania","v":40.1,"y":2013},{"n":"Uruguay","v":39.4,"y":2015},{"n":"Bulgaria","v":39.1,"y":2014},{"n":"South Korea","v":39.1,"y":2015},{"n":"Cyprus","v":56.9,"y":2015},{"n":"Mozambique","v":3.9,"y":2011},{"n":"Liberia","v":3.9,"y":2013},{"n":"Guinea-Bissau","v":3.9,"y":2014},{"n":"Laos","v":3.7,"y":2012},{"n":"Burkina Faso","v":3.7,"y":2015},{"n":"Angola","v":3.7,"y":2016},{"n":"Cote d'Ivoire","v":3.3,"y":2016},{"n":"Guinea","v":3.1,"y":2016},{"n":"Sierra Leone","v":2.9,"y":2013},{"n":"Eritrea","v":2.8,"y":2010},{"n":"Nigeria","v":2.8,"y":2017},{"n":"Afghanistan","v":2.7,"y":2015},{"n":"Cameroon","v":2.4,"y":2014},{"n":"Gambia","v":2,"y":2013},{"n":"Mali","v":2,"y":2015},{"n":"Madagascar","v":1.9,"y":2013},{"n":"Ethiopia","v":1.9,"y":2016},{"n":"Timor-Leste","v":1.7,"y":2010},{"n":"Niger","v":1.4,"y":2012},{"n":"Chad","v":1.4,"y":2015}];
+
+const W = 740, H = 760;
+const margin = { top: 20, right: 60, bottom: 20, left: 136 };
+const barH = 14, gap = 5;
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+document.getElementById("chart").appendChild(svg);
+
+function mkEl(tag, attrs, text) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+const chartW = W - margin.left - margin.right;
+const maxVal = 65;
+const xScale = v => margin.left + (v / maxVal) * chartW;
+
+// WHO recommended range zone (10-15%)
+const zoneX1 = xScale(10), zoneX2 = xScale(15);
+svg.appendChild(mkEl("rect", {
+  x: zoneX1, y: margin.top,
+  width: zoneX2 - zoneX1,
+  height: H - margin.top - margin.bottom,
+  fill: "#A6C4A2", opacity: "0.3"
+}));
+
+// Zone label
+svg.appendChild(mkEl("text", {
+  x: (zoneX1 + zoneX2) / 2, y: margin.top - 6,
+  "text-anchor": "middle",
+  "font-family": "JetBrains Mono, monospace",
+  "font-size": "8", fill: "#5B9E78"
+}, "WHO target"));
+
+// X-axis grid lines and labels
+[0, 10, 15, 20, 30, 40, 50, 60].forEach(v => {
+  const x = xScale(v);
+  svg.appendChild(mkEl("line", {
+    x1: x, y1: margin.top,
+    x2: x, y2: H - margin.bottom,
+    stroke: v === 10 || v === 15 ? "#A6C4A2" : "#E2E0D5",
+    "stroke-width": "0.5",
+    "stroke-dasharray": v === 0 ? "none" : "none"
+  }));
+  if (v % 10 === 0 || v === 15) {
+    svg.appendChild(mkEl("text", {
+      x: x, y: H - margin.bottom + 12,
+      "text-anchor": "middle",
+      "font-family": "JetBrains Mono, monospace",
+      "font-size": "9", fill: "#7A786F"
+    }, v + "%"));
+  }
+});
+
+// Separator between top and bottom groups
+const sepIdx = 20;
+const totalRows = data.length;
+const rowHeight = barH + gap;
+
+const tip = document.getElementById("tip");
+function showTip(text, e) {
+  tip.textContent = text;
+  tip.style.opacity = "1";
+  tip.style.left = (e.clientX + 12) + "px";
+  tip.style.top = (e.clientY - 20) + "px";
+}
+function hideTip() { tip.style.opacity = "0"; }
+
+data.forEach((d, i) => {
+  // Add gap between top and bottom groups
+  const extraGap = i >= sepIdx ? 20 : 0;
+  const y = margin.top + i * rowHeight + extraGap;
+  const barW = (d.v / maxVal) * chartW;
+  const isHigh = i < sepIdx;
+
+  // Color: warm for high, cool for low
+  const color = isHigh
+    ? (d.v > 50 ? "#EA5E33" : d.v > 40 ? "#F29A44" : "#F5D38A")
+    : (d.v < 2 ? "#B34B3B" : d.v < 3 ? "#C4715A" : "#C49A45");
+
+  const g = mkEl("g", {});
+
+  const bar = mkEl("rect", {
+    x: margin.left, y: y,
+    width: barW, height: barH,
+    fill: color, rx: "1"
+  });
+  bar.style.cursor = "pointer";
+  bar.addEventListener("mousemove", e => showTip(`${d.n}: ${d.v}%`, e));
+  bar.addEventListener("mouseleave", hideTip);
+  g.appendChild(bar);
+
+  // Country label
+  g.appendChild(mkEl("text", {
+    x: margin.left - 6, y: y + barH / 2 + 4,
+    "text-anchor": "end",
+    "font-family": "Inter, sans-serif",
+    "font-size": "10", fill: "#2B2A27"
+  }, d.n));
+
+  // Value label
+  g.appendChild(mkEl("text", {
+    x: margin.left + barW + 4, y: y + barH / 2 + 4,
+    "font-family": "JetBrains Mono, monospace",
+    "font-size": "9", fill: "#7A786F"
+  }, d.v + "%"));
+
+  svg.appendChild(g);
+});
+
+// Separator label
+const sepY = margin.top + sepIdx * rowHeight + 7;
+svg.appendChild(mkEl("line", {
+  x1: margin.left, y1: sepY,
+  x2: W - margin.right, y2: sepY,
+  stroke: "#C2C0B5", "stroke-width": "0.5", "stroke-dasharray": "4,3"
+}));
+svg.appendChild(mkEl("text", {
+  x: margin.left, y: sepY - 2,
+  "font-family": "JetBrains Mono, monospace",
+  "font-size": "8", fill: "#7A786F"
+}, "... (gap) ..."));
+
+// Legend
+const legendY = H - margin.bottom + 24;
+const legendItems = [
+  { color: "#EA5E33", label: "> 50%" },
+  { color: "#F29A44", label: "40–50%" },
+  { color: "#F5D38A", label: "30–40%" },
+  { color: "#C4715A", label: "< 5%" },
+];
+let lx = margin.left;
+legendItems.forEach(item => {
+  svg.appendChild(mkEl("rect", { x: lx, y: legendY, width: 10, height: 10, fill: item.color, rx: "1" }));
+  svg.appendChild(mkEl("text", {
+    x: lx + 14, y: legendY + 8,
+    "font-family": "Inter, sans-serif", "font-size": "9", fill: "#7A786F"
+  }, item.label));
+  lx += 72;
+});
+</script>
+</body></html>
