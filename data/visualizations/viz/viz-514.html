@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>New Business Registrations per Year, 2010–2024</h1>
+<p class="subtitle">Number of new limited-liability companies registered per year. Brazil surged from ~400k in 2010 to nearly 1 million by 2024. Australia registers more new businesses per capita than any other country in this group.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — IC.BUS.NREG</p>
+<script>
+// Data from catalog: wb--IC-BUS-NREG — top countries by registration count, 2010-2024
+const data = [{"n":"Brazil","pts":[{"y":2010,"v":404793},{"y":2011,"v":421434},{"y":2012,"v":397195},{"y":2013,"v":404299},{"y":2014,"v":375499},{"y":2015,"v":372370},{"y":2016,"v":365345},{"y":2017,"v":396932},{"y":2018,"v":447753},{"y":2019,"v":525931},{"y":2020,"v":609316},{"y":2021,"v":802127},{"y":2022,"v":825116},{"y":2023,"v":872849},{"y":2024,"v":979211}]},{"n":"Australia","pts":[{"y":2010,"v":159246},{"y":2011,"v":166740},{"y":2012,"v":184237},{"y":2013,"v":201855},{"y":2014,"v":222294},{"y":2015,"v":241023},{"y":2016,"v":243105},{"y":2017,"v":249048},{"y":2018,"v":235684},{"y":2019,"v":223389},{"y":2020,"v":236447},{"y":2021,"v":298665},{"y":2022,"v":271369},{"y":2023,"v":286290},{"y":2024,"v":316561}]},{"n":"China","pts":[{"y":2010,"v":108848},{"y":2011,"v":118469},{"y":2012,"v":119133},{"y":2013,"v":133960},{"y":2014,"v":206699},{"y":2015,"v":237341},{"y":2016,"v":271561},{"y":2017,"v":256457},{"y":2018,"v":259525},{"y":2019,"v":243657},{"y":2020,"v":262942},{"y":2021,"v":349849},{"y":2022,"v":289696},{"y":2023,"v":368965},{"y":2024,"v":286640}]},{"n":"France","pts":[{"y":2010,"v":172814},{"y":2011,"v":176441},{"y":2012,"v":170485},{"y":2013,"v":169299},{"y":2014,"v":174280},{"y":2015,"v":179279},{"y":2016,"v":195769},{"y":2017,"v":204009},{"y":2018,"v":207924},{"y":2019,"v":225217},{"y":2020,"v":220848},{"y":2021,"v":276181},{"y":2022,"v":287719},{"y":2023,"v":274417},{"y":2024,"v":286548}]},{"n":"Indonesia","pts":[{"y":2010,"v":38110},{"y":2011,"v":43905},{"y":2012,"v":47715},{"y":2013,"v":51151},{"y":2014,"v":57954},{"y":2015,"v":57194},{"y":2016,"v":58461},{"y":2017,"v":58337},{"y":2018,"v":61663},{"y":2019,"v":69615},{"y":2020,"v":70555},{"y":2021,"v":93426},{"y":2022,"v":152316},{"y":2023,"v":185765},{"y":2024,"v":182200}]},{"n":"India","pts":[{"y":2010,"v":86645},{"y":2011,"v":97405},{"y":2012,"v":103078},{"y":2013,"v":91841},{"y":2014,"v":69841},{"y":2015,"v":80546},{"y":2016,"v":93714},{"y":2017,"v":107492},{"y":2018,"v":117834},{"y":2019,"v":128565},{"y":2020,"v":142000},{"y":2021,"v":167606},{"y":2022,"v":173114},{"y":2023,"v":165120},{"y":2024,"v":173712}]},{"n":"South Korea","pts":[{"y":2010,"v":83626},{"y":2011,"v":89283},{"y":2012,"v":97196},{"y":2013,"v":101349},{"y":2014,"v":111627},{"y":2015,"v":122696},{"y":2016,"v":125717},{"y":2017,"v":124787},{"y":2018,"v":130139},{"y":2019,"v":137591},{"y":2020,"v":153217},{"y":2021,"v":159606},{"y":2022,"v":144286},{"y":2023,"v":128455}]},{"n":"Chile","pts":[{"y":2010,"v":34359},{"y":2011,"v":41910},{"y":2012,"v":48835},{"y":2013,"v":57955},{"y":2014,"v":67862},{"y":2015,"v":71052},{"y":2016,"v":76138},{"y":2017,"v":97625},{"y":2018,"v":108160},{"y":2019,"v":108124},{"y":2020,"v":112588},{"y":2021,"v":153869},{"y":2022,"v":129615},{"y":2023,"v":123159}]},{"n":"Italy","pts":[{"y":2010,"v":88357},{"y":2011,"v":80797},{"y":2012,"v":76446},{"y":2013,"v":84146},{"y":2014,"v":92504},{"y":2015,"v":100624},{"y":2016,"v":102696},{"y":2017,"v":111241},{"y":2018,"v":114812},{"y":2019,"v":110017},{"y":2020,"v":93045},{"y":2021,"v":113217},{"y":2022,"v":106357},{"y":2023,"v":107066},{"y":2024,"v":115689}]},{"n":"Colombia","pts":[{"y":2013,"v":60739},{"y":2014,"v":69179},{"y":2015,"v":60456},{"y":2016,"v":67997},{"y":2017,"v":66412},{"y":2018,"v":67560},{"y":2019,"v":73665},{"y":2020,"v":68491},{"y":2021,"v":78400},{"y":2022,"v":81834},{"y":2023,"v":78022},{"y":2024,"v":82208}]}];
+
+const COLORS = ["#EA5E33","#F29A44","#8BAD72","#A6C4A2","#5B9E78","#C4715A","#C49A45","#3D7A5A","#B34B3B","#7A786F"];
+
+const W = 820, H = 460;
+const margin = { top: 36, right: 110, bottom: 36, left: 70 };
+const plotW = W - margin.left - margin.right;
+const plotH = H - margin.top - margin.bottom;
+
+const allYears = [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024];
+const yearMin = 2010, yearMax = 2024;
+const allVals = data.flatMap(s => s.pts.map(p => p.v));
+const valMin = 0, valMax = Math.max(...allVals) * 1.06;
+
+const xScale = y => margin.left + (y - yearMin) / (yearMax - yearMin) * plotW;
+const yScale = v => margin.top + (valMax - v) / (valMax - valMin) * plotH;
+
+function mkEl(tag, attrs) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+const svg = mkEl("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", style: `max-width:${W}px;cursor:crosshair;display:block;` });
+document.getElementById("chart").appendChild(svg);
+
+// Grid lines
+[200000, 400000, 600000, 800000].forEach(v => {
+  if (v < valMax) {
+    svg.appendChild(mkEl("line", { x1: margin.left, y1: yScale(v), x2: W - margin.right, y2: yScale(v), stroke: "#E2E0D5", "stroke-width": "0.5" }));
+    const lbl = mkEl("text", { x: margin.left - 6, y: yScale(v) + 3.5, "text-anchor": "end", fill: "#9A9890", "font-size": "9", "font-family": "JetBrains Mono, monospace" });
+    lbl.textContent = (v / 1000) + "k";
+    svg.appendChild(lbl);
+  }
+});
+
+// X axis ticks
+[2010, 2012, 2014, 2016, 2018, 2020, 2022, 2024].forEach(y => {
+  const lbl = mkEl("text", { x: xScale(y), y: H - margin.bottom + 14, "text-anchor": "middle", fill: "#9A9890", "font-size": "9", "font-family": "JetBrains Mono, monospace" });
+  lbl.textContent = y;
+  svg.appendChild(lbl);
+});
+
+// Axis label
+const axLabel = mkEl("text", { x: margin.left - 56, y: margin.top - 10, fill: "#7A786F", "font-size": "9", "font-family": "JetBrains Mono, monospace" });
+axLabel.textContent = "registrations/yr";
+svg.appendChild(axLabel);
+
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 30; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i - 1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i - 1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  const lo = margin.top + 4, hi = margin.top + plotH - 4;
+  sorted.forEach(it => { it.y = Math.max(lo, Math.min(hi, it.y)); });
+  return sorted;
+}
+
+const groups = [];
+const tip = document.getElementById("tip");
+
+data.forEach((series, i) => {
+  const color = COLORS[i % COLORS.length];
+  const pts = series.pts;
+  const pathD = pts.map((p, j) => `${j === 0 ? "M" : "L"} ${xScale(p.y)} ${yScale(p.v)}`).join(" ");
+  const g = mkEl("g", {});
+
+  const line = mkEl("path", { d: pathD, stroke: color, "stroke-width": "1.5", fill: "none", "stroke-linejoin": "round" });
+  const hit = mkEl("path", { d: pathD, stroke: "transparent", "stroke-width": "12", fill: "none", style: "cursor:pointer" });
+  g.appendChild(line);
+  g.appendChild(hit);
+  svg.appendChild(g);
+  groups.push({ g, line, series, color });
+
+  hit.addEventListener("mousemove", e => {
+    const rect = svg.getBoundingClientRect();
+    const svgW = rect.width;
+    const mx = (e.clientX - rect.left) / svgW * W;
+    const ratio = Math.max(0, Math.min(1, (mx - margin.left) / plotW));
+    const idx = Math.round(ratio * (pts.length - 1));
+    const p = pts[Math.max(0, Math.min(idx, pts.length - 1))];
+    tip.textContent = `${series.n} · ${p.y}: ${p.v.toLocaleString()} registrations`;
+    tip.style.opacity = "1";
+    tip.style.left = (e.clientX + 12) + "px";
+    tip.style.top = (e.clientY - 20) + "px";
+    groups.forEach(gr => {
+      gr.line.setAttribute("opacity", gr.g === g ? "1" : "0.1");
+      gr.line.setAttribute("stroke-width", gr.g === g ? "2.5" : "1.5");
+    });
+  });
+  hit.addEventListener("mouseleave", () => {
+    tip.style.opacity = "0";
+    groups.forEach(gr => { gr.line.setAttribute("opacity", "1"); gr.line.setAttribute("stroke-width", "1.5"); });
+  });
+});
+
+// Endpoint labels with collision resolution
+const labelItems = groups.map(({ series, color }) => {
+  const lastPt = series.pts[series.pts.length - 1];
+  return { n: series.n, color, y: yScale(lastPt.v), v: lastPt.v };
+});
+const resolved = resolveCollisions(labelItems, 12);
+resolved.forEach(item => {
+  const lastPt = data.find(s => s.n === item.n).pts.slice(-1)[0];
+  const x = xScale(lastPt.y) + 6;
+  const lbl = mkEl("text", { x, y: item.y + 3.5, fill: item.color, "font-size": "9.5", "font-weight": "500" });
+  lbl.textContent = item.n;
+  svg.appendChild(lbl);
+});
+</script>
+</body></html>
