@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Anemia Among Pregnant Women: Highest-Burden Countries, 2000 → 2023</h1>
+<p class="subtitle">Prevalence of anemia among pregnant women (%). Most high-burden countries in sub-Saharan Africa and South/Southeast Asia have improved, but rates remain well above 40% in many nations. Benin and Côte d'Ivoire have seen little change.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — SH.PRG.ANEM</p>
+<script>
+// Data from catalog: wb--SH-PRG-ANEM — top 22 highest-burden countries, 2000 and 2023
+const data = [{"n":"Benin","s":68,"e":60.2},{"n":"Gambia","s":66.7,"e":54.1},{"n":"Chad","s":61.2,"e":51.2},{"n":"Guinea","s":60.8,"e":50.2},{"n":"Gabon","s":59.6,"e":54.8},{"n":"Cote d'Ivoire","s":57.9,"e":57.3},{"n":"Burkina Faso","s":57.8,"e":49.5},{"n":"Congo, Rep.","s":57.3,"e":46.8},{"n":"Cambodia","s":56.6,"e":41},{"n":"Guinea-Bissau","s":56.1,"e":51.1},{"n":"Haiti","s":55.6,"e":45.5},{"n":"Ghana","s":54.1,"e":45.3},{"n":"Angola","s":52.3,"e":45.9},{"n":"Equatorial Guinea","s":51.8,"e":42.9},{"n":"India","s":51.6,"e":46.6},{"n":"Cabo Verde","s":51.2,"e":43.9},{"n":"Congo, Dem. Rep.","s":50.7,"e":45.1},{"n":"Cameroon","s":49,"e":41},{"n":"Bangladesh","s":47.8,"e":38.6},{"n":"Kenya","s":45.8,"e":39.8},{"n":"Eritrea","s":44.2,"e":41.5},{"n":"Burundi","s":42.7,"e":44.7}];
+
+const W = 700, H = 580;
+const pad = { left: 130, right: 140, top: 48, bottom: 24 };
+const plotH = H - pad.top - pad.bottom;
+const plotW = W - pad.left - pad.right;
+const xL = pad.left;
+const xR = W - pad.right;
+
+const allVals = data.flatMap(d => [d.a, d.b]);
+const minV = Math.floor(Math.min(...allVals)) - 2;
+const maxV = Math.ceil(Math.max(...allVals)) + 2;
+const scale = v => pad.top + (maxV - v) / (maxV - minV) * plotH;
+
+function colorForChange(d) {
+  const ch = d.e - d.s;
+  if (ch < -15) return "#3D7A5A";
+  if (ch < -8) return "#5B9E78";
+  if (ch < -3) return "#C49A45";
+  if (ch < 0) return "#C4715A";
+  return "#B34B3B";
+}
+
+function mkEl(tag, attrs) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+const svg = mkEl("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", style: `max-width:${W}px;display:block;` });
+document.getElementById("chart").appendChild(svg);
+
+// Column headers
+["2000", "2023"].forEach((yr, i) => {
+  const x = i === 0 ? xL : xR;
+  const lbl = mkEl("text", { x, y: pad.top - 18, "text-anchor": "middle", fill: "#7A786F", "font-size": "10", "font-family": "JetBrains Mono, monospace" });
+  lbl.textContent = yr;
+  svg.appendChild(lbl);
+  svg.appendChild(mkEl("line", { x1: x, y1: pad.top - 10, x2: x, y2: pad.top + plotH, stroke: "#C2C0B5", "stroke-width": "0.5" }));
+});
+
+// Legend
+const legendItems = [
+  { color: "#3D7A5A", label: ">15 pp decline" },
+  { color: "#5B9E78", label: "8–15 pp decline" },
+  { color: "#C49A45", label: "1–8 pp decline" },
+  { color: "#C4715A", label: "<1 pp decline" },
+  { color: "#B34B3B", label: "Increased" },
+];
+legendItems.forEach((li, i) => {
+  const lx = W - pad.right + 8, ly = pad.top + 24 + i * 18;
+  svg.appendChild(mkEl("rect", { x: lx, y: ly - 7, width: 8, height: 8, fill: li.color, rx: "1" }));
+  const lt = mkEl("text", { x: lx + 12, y: ly, fill: "#7A786F", "font-size": "8.5", "font-family": "JetBrains Mono, monospace" });
+  lt.textContent = li.label;
+  svg.appendChild(lt);
+});
+
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 30; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i - 1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i - 1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  // Clamp to bounds
+  const lo = pad.top + 4, hi = pad.top + plotH - 4;
+  sorted.forEach(it => { it.y = Math.max(lo, Math.min(hi, it.y)); });
+  return sorted;
+}
+
+const groups = [];
+const tip = document.getElementById("tip");
+
+data.forEach(d => {
+  const color = colorForChange(d);
+  const ya = scale(d.s), yb = scale(d.e);
+  const g = mkEl("g", {});
+
+  const line = mkEl("line", { x1: xL, y1: ya, x2: xR, y2: yb, stroke: color, "stroke-width": "1.4", opacity: "1" });
+  const hitLine = mkEl("line", { x1: xL, y1: ya, x2: xR, y2: yb, stroke: "transparent", "stroke-width": "12", style: "cursor:pointer" });
+  const dotA = mkEl("circle", { cx: xL, cy: ya, r: "3", fill: color });
+  const dotB = mkEl("circle", { cx: xR, cy: yb, r: "3", fill: color });
+  g.appendChild(line);
+  g.appendChild(dotA);
+  g.appendChild(dotB);
+  g.appendChild(hitLine);
+  svg.appendChild(g);
+  groups.push({ g, line, dotA, dotB, d });
+
+  hitLine.addEventListener("mouseenter", () => {
+    const ch = d.e - d.s;
+    tip.textContent = `${d.n}: ${d.s}% → ${d.e}% (${ch >= 0 ? "+" : ""}${ch.toFixed(1)} pp)`;
+    tip.style.opacity = "1";
+    groups.forEach(gr => {
+      const dim = gr.g !== g;
+      gr.line.setAttribute("opacity", dim ? "0.08" : "1");
+      gr.dotA.setAttribute("opacity", dim ? "0.08" : "1");
+      gr.dotB.setAttribute("opacity", dim ? "0.08" : "1");
+    });
+  });
+  hitLine.addEventListener("mousemove", e => {
+    tip.style.left = (e.clientX + 12) + "px";
+    tip.style.top = (e.clientY - 20) + "px";
+  });
+  hitLine.addEventListener("mouseleave", () => {
+    tip.style.opacity = "0";
+    groups.forEach(gr => {
+      gr.line.setAttribute("opacity", "1");
+      gr.dotA.setAttribute("opacity", "1");
+      gr.dotB.setAttribute("opacity", "1");
+    });
+  });
+});
+
+// Left labels (2000)
+const leftItems = data.map(d => ({ n: d.n, y: scale(d.s), color: colorForChange(d) }));
+resolveCollisions(leftItems, 13).forEach(item => {
+  const lbl = mkEl("text", { x: xL - 6, y: item.y + 3.5, "text-anchor": "end", fill: item.color, "font-size": "9.5", "font-weight": "500" });
+  lbl.textContent = item.n;
+  svg.appendChild(lbl);
+});
+
+// Right labels (2023)
+const rightItems = data.map(d => ({ n: d.n, y: scale(d.e), color: colorForChange(d), val: d.e }));
+resolveCollisions(rightItems, 13).forEach(item => {
+  const lbl = mkEl("text", { x: xR + 6, y: item.y + 3.5, "text-anchor": "start", fill: item.color, "font-size": "9.5", "font-weight": "500" });
+  lbl.textContent = `${item.val}%  ${item.n}`;
+  svg.appendChild(lbl);
+});
+</script>
+</body></html>

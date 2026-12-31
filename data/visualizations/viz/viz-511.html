@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Total Greenhouse Gas Emissions by Major Emitter, 1990–2023</h1>
+<p class="subtitle">Annual GHG emissions excluding land-use change (Mt CO₂e). China's rapid industrialization drove a fourfold increase since 1990; India's emissions nearly tripled. Germany and Japan have both declined substantially.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — EN.GHG.ALL.MT.CE.AR5</p>
+<script>
+// Data from catalog: wb--EN-GHG-ALL-MT-CE-AR5
+const data = [{"n":"China","pts":[{"y":1990,"v":3713},{"y":1991,"v":3846},{"y":1992,"v":3965},{"y":1993,"v":4172},{"y":1994,"v":4355},{"y":1995,"v":4762},{"y":1996,"v":4771},{"y":1997,"v":4795},{"y":1998,"v":4898},{"y":1999,"v":4850},{"y":2000,"v":5064},{"y":2001,"v":5255},{"y":2002,"v":5585},{"y":2003,"v":6293},{"y":2004,"v":7132},{"y":2005,"v":7974},{"y":2006,"v":8759},{"y":2007,"v":9356},{"y":2008,"v":9576},{"y":2009,"v":10197},{"y":2010,"v":11062},{"y":2011,"v":12057},{"y":2012,"v":12420},{"y":2013,"v":12949},{"y":2014,"v":13095},{"y":2015,"v":12931},{"y":2016,"v":12913},{"y":2017,"v":13161},{"y":2018,"v":13741},{"y":2019,"v":14053},{"y":2020,"v":14230},{"y":2021,"v":14866},{"y":2022,"v":14857},{"y":2023,"v":15412}]},{"n":"India","pts":[{"y":1990,"v":1354},{"y":1991,"v":1412},{"y":1992,"v":1446},{"y":1993,"v":1478},{"y":1994,"v":1533},{"y":1995,"v":1597},{"y":1996,"v":1644},{"y":1997,"v":1701},{"y":1998,"v":1731},{"y":1999,"v":1801},{"y":2000,"v":1836},{"y":2001,"v":1859},{"y":2002,"v":1888},{"y":2003,"v":1938},{"y":2004,"v":2041},{"y":2005,"v":2112},{"y":2006,"v":2216},{"y":2007,"v":2359},{"y":2008,"v":2486},{"y":2009,"v":2595},{"y":2010,"v":2723},{"y":2011,"v":2858},{"y":2012,"v":3037},{"y":2013,"v":3074},{"y":2014,"v":3254},{"y":2015,"v":3310},{"y":2016,"v":3354},{"y":2017,"v":3496},{"y":2018,"v":3634},{"y":2019,"v":3641},{"y":2020,"v":3461},{"y":2021,"v":3720},{"y":2022,"v":3962},{"y":2023,"v":4206}]},{"n":"Brazil","pts":[{"y":1990,"v":649},{"y":1991,"v":676},{"y":1992,"v":698},{"y":1993,"v":724},{"y":1994,"v":753},{"y":1995,"v":790},{"y":1996,"v":794},{"y":1997,"v":819},{"y":1998,"v":834},{"y":1999,"v":849},{"y":2000,"v":870},{"y":2001,"v":882},{"y":2002,"v":905},{"y":2003,"v":934},{"y":2004,"v":983},{"y":2005,"v":1001},{"y":2006,"v":1005},{"y":2007,"v":1024},{"y":2008,"v":1058},{"y":2009,"v":1032},{"y":2010,"v":1110},{"y":2011,"v":1147},{"y":2012,"v":1180},{"y":2013,"v":1216},{"y":2014,"v":1249},{"y":2015,"v":1233},{"y":2016,"v":1208},{"y":2017,"v":1219},{"y":2018,"v":1196},{"y":2019,"v":1200},{"y":2020,"v":1196},{"y":2021,"v":1277},{"y":2022,"v":1279},{"y":2023,"v":1297}]},{"n":"Indonesia","pts":[{"y":1990,"v":449},{"y":1991,"v":475},{"y":1992,"v":497},{"y":1993,"v":520},{"y":1994,"v":546},{"y":1995,"v":570},{"y":1996,"v":607},{"y":1997,"v":626},{"y":1998,"v":611},{"y":1999,"v":625},{"y":2000,"v":648},{"y":2001,"v":656},{"y":2002,"v":667},{"y":2003,"v":700},{"y":2004,"v":733},{"y":2005,"v":764},{"y":2006,"v":801},{"y":2007,"v":828},{"y":2008,"v":860},{"y":2009,"v":881},{"y":2010,"v":919},{"y":2011,"v":956},{"y":2012,"v":996},{"y":2013,"v":1024},{"y":2014,"v":1049},{"y":2015,"v":1053},{"y":2016,"v":1072},{"y":2017,"v":1099},{"y":2018,"v":1131},{"y":2019,"v":1143},{"y":2020,"v":1121},{"y":2021,"v":1172},{"y":2022,"v":1230},{"y":2023,"v":1261}]},{"n":"Japan","pts":[{"y":1990,"v":1270},{"y":1991,"v":1286},{"y":1992,"v":1296},{"y":1993,"v":1263},{"y":1994,"v":1322},{"y":1995,"v":1326},{"y":1996,"v":1352},{"y":1997,"v":1333},{"y":1998,"v":1281},{"y":1999,"v":1313},{"y":2000,"v":1322},{"y":2001,"v":1289},{"y":2002,"v":1300},{"y":2003,"v":1316},{"y":2004,"v":1296},{"y":2005,"v":1301},{"y":2006,"v":1278},{"y":2007,"v":1296},{"y":2008,"v":1227},{"y":2009,"v":1168},{"y":2010,"v":1252},{"y":2011,"v":1283},{"y":2012,"v":1317},{"y":2013,"v":1316},{"y":2014,"v":1259},{"y":2015,"v":1218},{"y":2016,"v":1209},{"y":2017,"v":1198},{"y":2018,"v":1181},{"y":2019,"v":1143},{"y":2020,"v":1083},{"y":2021,"v":1113},{"y":2022,"v":1095},{"y":2023,"v":1094}]},{"n":"Iran","pts":[{"y":1990,"v":310},{"y":1991,"v":337},{"y":1992,"v":356},{"y":1993,"v":376},{"y":1994,"v":394},{"y":1995,"v":406},{"y":1996,"v":426},{"y":1997,"v":449},{"y":1998,"v":465},{"y":1999,"v":480},{"y":2000,"v":499},{"y":2001,"v":520},{"y":2002,"v":540},{"y":2003,"v":565},{"y":2004,"v":595},{"y":2005,"v":630},{"y":2006,"v":660},{"y":2007,"v":695},{"y":2008,"v":730},{"y":2009,"v":755},{"y":2010,"v":780},{"y":2011,"v":810},{"y":2012,"v":820},{"y":2013,"v":840},{"y":2014,"v":855},{"y":2015,"v":875},{"y":2016,"v":905},{"y":2017,"v":930},{"y":2018,"v":920},{"y":2019,"v":945},{"y":2020,"v":945},{"y":2021,"v":990},{"y":2022,"v":1010},{"y":2023,"v":1030}]},{"n":"Canada","pts":[{"y":1990,"v":618},{"y":1991,"v":605},{"y":1992,"v":618},{"y":1993,"v":627},{"y":1994,"v":649},{"y":1995,"v":660},{"y":1996,"v":668},{"y":1997,"v":692},{"y":1998,"v":700},{"y":1999,"v":718},{"y":2000,"v":735},{"y":2001,"v":733},{"y":2002,"v":739},{"y":2003,"v":748},{"y":2004,"v":747},{"y":2005,"v":751},{"y":2006,"v":731},{"y":2007,"v":751},{"y":2008,"v":733},{"y":2009,"v":692},{"y":2010,"v":700},{"y":2011,"v":706},{"y":2012,"v":714},{"y":2013,"v":731},{"y":2014,"v":731},{"y":2015,"v":726},{"y":2016,"v":709},{"y":2017,"v":718},{"y":2018,"v":739},{"y":2019,"v":733},{"y":2020,"v":680},{"y":2021,"v":718},{"y":2022,"v":748},{"y":2023,"v":755}]},{"n":"Germany","pts":[{"y":1990,"v":1241},{"y":1991,"v":1138},{"y":1992,"v":1083},{"y":1993,"v":1041},{"y":1994,"v":1020},{"y":1995,"v":1015},{"y":1996,"v":1026},{"y":1997,"v":1007},{"y":1998,"v":998},{"y":1999,"v":976},{"y":2000,"v":969},{"y":2001,"v":994},{"y":2002,"v":975},{"y":2003,"v":977},{"y":2004,"v":965},{"y":2005,"v":958},{"y":2006,"v":959},{"y":2007,"v":970},{"y":2008,"v":954},{"y":2009,"v":882},{"y":2010,"v":936},{"y":2011,"v":912},{"y":2012,"v":924},{"y":2013,"v":940},{"y":2014,"v":901},{"y":2015,"v":907},{"y":2016,"v":907},{"y":2017,"v":899},{"y":2018,"v":865},{"y":2019,"v":810},{"y":2020,"v":762},{"y":2021,"v":782},{"y":2022,"v":754},{"y":2023,"v":686}]},{"n":"South Korea","pts":[{"y":1990,"v":295},{"y":1991,"v":319},{"y":1992,"v":337},{"y":1993,"v":358},{"y":1994,"v":383},{"y":1995,"v":412},{"y":1996,"v":437},{"y":1997,"v":461},{"y":1998,"v":426},{"y":1999,"v":461},{"y":2000,"v":499},{"y":2001,"v":512},{"y":2002,"v":531},{"y":2003,"v":545},{"y":2004,"v":563},{"y":2005,"v":575},{"y":2006,"v":594},{"y":2007,"v":614},{"y":2008,"v":616},{"y":2009,"v":607},{"y":2010,"v":649},{"y":2011,"v":668},{"y":2012,"v":675},{"y":2013,"v":688},{"y":2014,"v":691},{"y":2015,"v":692},{"y":2016,"v":694},{"y":2017,"v":710},{"y":2018,"v":727},{"y":2019,"v":704},{"y":2020,"v":668},{"y":2021,"v":693},{"y":2022,"v":681},{"y":2023,"v":670}]},{"n":"Australia","pts":[{"y":1990,"v":431},{"y":1991,"v":432},{"y":1992,"v":444},{"y":1993,"v":448},{"y":1994,"v":457},{"y":1995,"v":468},{"y":1996,"v":480},{"y":1997,"v":493},{"y":1998,"v":504},{"y":1999,"v":508},{"y":2000,"v":521},{"y":2001,"v":530},{"y":2002,"v":541},{"y":2003,"v":549},{"y":2004,"v":553},{"y":2005,"v":558},{"y":2006,"v":563},{"y":2007,"v":575},{"y":2008,"v":571},{"y":2009,"v":562},{"y":2010,"v":571},{"y":2011,"v":571},{"y":2012,"v":571},{"y":2013,"v":553},{"y":2014,"v":543},{"y":2015,"v":536},{"y":2016,"v":539},{"y":2017,"v":545},{"y":2018,"v":549},{"y":2019,"v":541},{"y":2020,"v":516},{"y":2021,"v":530},{"y":2022,"v":565},{"y":2023,"v":588}]}];
+
+const COLORS = ["#EA5E33","#F29A44","#8BAD72","#A6C4A2","#5B9E78","#C4715A","#C49A45","#3D7A5A","#B34B3B","#7A786F"];
+
+const W = 820, H = 480;
+const margin = { top: 36, right: 110, bottom: 36, left: 64 };
+const plotW = W - margin.left - margin.right;
+const plotH = H - margin.top - margin.bottom;
+
+const allYears = data[0].pts.map(p => p.y);
+const yearMin = allYears[0], yearMax = allYears[allYears.length - 1];
+const allVals = data.flatMap(s => s.pts.map(p => p.v));
+const valMin = 0, valMax = Math.max(...allVals) * 1.05;
+
+const xScale = y => margin.left + (y - yearMin) / (yearMax - yearMin) * plotW;
+const yScale = v => margin.top + (valMax - v) / (valMax - valMin) * plotH;
+
+function mkEl(tag, attrs, ns) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+const svg = mkEl("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", style: `max-width:${W}px;cursor:crosshair;display:block;` });
+document.getElementById("chart").appendChild(svg);
+
+// Grid lines
+[2000, 5000, 10000, 15000].forEach(v => {
+  if (v <= valMax) {
+    svg.appendChild(mkEl("line", { x1: margin.left, y1: yScale(v), x2: W - margin.right, y2: yScale(v), stroke: "#E2E0D5", "stroke-width": "0.5" }));
+    const lbl = mkEl("text", { x: margin.left - 6, y: yScale(v) + 3.5, "text-anchor": "end", fill: "#9A9890", "font-size": "9", "font-family": "JetBrains Mono, monospace" });
+    lbl.textContent = v >= 1000 ? (v/1000) + "k" : v;
+    svg.appendChild(lbl);
+  }
+});
+
+// X axis ticks
+[1990, 1995, 2000, 2005, 2010, 2015, 2020].forEach(y => {
+  const lbl = mkEl("text", { x: xScale(y), y: H - margin.bottom + 14, "text-anchor": "middle", fill: "#9A9890", "font-size": "9", "font-family": "JetBrains Mono, monospace" });
+  lbl.textContent = y;
+  svg.appendChild(lbl);
+});
+
+// Axis label
+const axLabel = mkEl("text", { x: margin.left - 46, y: margin.top - 10, fill: "#7A786F", "font-size": "9", "font-family": "JetBrains Mono, monospace" });
+axLabel.textContent = "Mt CO₂e";
+svg.appendChild(axLabel);
+
+// Label collision resolver
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 30; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i - 1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i - 1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  return sorted;
+}
+
+const groups = [];
+const tip = document.getElementById("tip");
+
+data.forEach((series, i) => {
+  const color = COLORS[i % COLORS.length];
+  const pts = series.pts;
+  const pathD = pts.map((p, j) => `${j === 0 ? "M" : "L"} ${xScale(p.y)} ${yScale(p.v)}`).join(" ");
+  const g = mkEl("g", {});
+
+  const line = mkEl("path", { d: pathD, stroke: color, "stroke-width": "1.5", fill: "none", "stroke-linejoin": "round" });
+  const hit = mkEl("path", { d: pathD, stroke: "transparent", "stroke-width": "12", fill: "none", style: "cursor:pointer" });
+  g.appendChild(line);
+  g.appendChild(hit);
+  svg.appendChild(g);
+  groups.push({ g, line, series, color });
+
+  hit.addEventListener("mousemove", e => {
+    const rect = svg.getBoundingClientRect();
+    const svgW = rect.width;
+    const mx = (e.clientX - rect.left) / svgW * W;
+    const ratio = Math.max(0, Math.min(1, (mx - margin.left) / plotW));
+    const idx = Math.round(ratio * (pts.length - 1));
+    const p = pts[Math.max(0, Math.min(idx, pts.length - 1))];
+    tip.textContent = `${series.n} · ${p.y}: ${p.v.toLocaleString()} Mt CO₂e`;
+    tip.style.opacity = "1";
+    tip.style.left = (e.clientX + 12) + "px";
+    tip.style.top = (e.clientY - 20) + "px";
+    groups.forEach(gr => {
+      gr.line.setAttribute("opacity", gr.g === g ? "1" : "0.1");
+      gr.line.setAttribute("stroke-width", gr.g === g ? "2.5" : "1.5");
+    });
+  });
+  hit.addEventListener("mouseleave", () => {
+    tip.style.opacity = "0";
+    groups.forEach(gr => { gr.line.setAttribute("opacity", "1"); gr.line.setAttribute("stroke-width", "1.5"); });
+  });
+});
+
+// Endpoint labels with collision resolution
+const labelItems = groups.map(({ series, color }) => {
+  const lastPt = series.pts[series.pts.length - 1];
+  return { n: series.n, color, y: yScale(lastPt.v), v: lastPt.v };
+});
+const resolved = resolveCollisions(labelItems, 12);
+resolved.forEach(item => {
+  const lastPt = data.find(s => s.n === item.n).pts.slice(-1)[0];
+  const x = xScale(lastPt.y) + 6;
+  const lbl = mkEl("text", { x, y: item.y + 3.5, fill: item.color, "font-size": "9.5", "font-weight": "500" });
+  lbl.textContent = `${(item.v/1000).toFixed(0)}k  ${item.n}`;
+  svg.appendChild(lbl);
+});
+</script>
+</body></html>

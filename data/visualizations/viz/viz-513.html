@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Primary School Grade Repetition Rate: Highest-Burden Countries, 2000 → 2018</h1>
+<p class="subtitle">Share of students repeating a grade in primary school (% of total enrollment). Cameroon, Côte d'Ivoire, Guinea, and Burkina Faso have more than halved their repetition rates. Burundi and Chad remain stuck above 15%.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank — SE.PRM.REPT.ZS</p>
+<script>
+// Data from catalog: wb--SE-PRM-REPT-ZS — top high-repetition countries, 2000 and ~2018
+const data = [{"n":"Cameroon","s":26.7,"e":12.2},{"n":"Comoros","s":26.0,"e":16.0},{"n":"Burundi","s":25.2,"e":25.7},{"n":"Chad","s":24.6,"e":16.8},{"n":"Cote d'Ivoire","s":24.2,"e":11.0},{"n":"Guinea","s":23.3,"e":11.6},{"n":"Eritrea","s":19.4,"e":8.1},{"n":"Benin","s":19.9,"e":15.1},{"n":"Eswatini","s":16.1,"e":13.4},{"n":"Cambodia","s":16.5,"e":6.4},{"n":"Burkina Faso","s":17.0,"e":5.7},{"n":"Guatemala","s":14.5,"e":9.0},{"n":"Djibouti","s":14.1,"e":8.7},{"n":"Algeria","s":14.2,"e":5.5},{"n":"Bhutan","s":13.2,"e":7.3},{"n":"Cabo Verde","s":11.6,"e":7.7},{"n":"Belize","s":9.5,"e":6.7},{"n":"Costa Rica","s":8.1,"e":2.3},{"n":"Gambia","s":8.5,"e":5.2},{"n":"El Salvador","s":6.7,"e":3.8}];
+
+const W = 700, H = 580;
+const pad = { left: 120, right: 150, top: 48, bottom: 24 };
+const plotH = H - pad.top - pad.bottom;
+const plotW = W - pad.left - pad.right;
+const xL = pad.left;
+const xR = W - pad.right;
+
+const allVals = data.flatMap(d => [d.a, d.b]);
+const minV = 0;
+const maxV = Math.ceil(Math.max(...allVals)) + 2;
+const scale = v => pad.top + (maxV - v) / (maxV - minV) * plotH;
+
+function colorForChange(d) {
+  const pct = (d.s - d.e) / d.s * 100;
+  if (pct > 55) return "#3D7A5A";
+  if (pct > 35) return "#5B9E78";
+  if (pct > 20) return "#8BAD72";
+  if (pct > 5) return "#C49A45";
+  if (d.e >= d.s) return "#B34B3B";
+  return "#C4715A";
+}
+
+function mkEl(tag, attrs) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+const svg = mkEl("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", style: `max-width:${W}px;display:block;` });
+document.getElementById("chart").appendChild(svg);
+
+// Column headers
+["2000", "~2018"].forEach((yr, i) => {
+  const x = i === 0 ? xL : xR;
+  const lbl = mkEl("text", { x, y: pad.top - 18, "text-anchor": "middle", fill: "#7A786F", "font-size": "10", "font-family": "JetBrains Mono, monospace" });
+  lbl.textContent = yr;
+  svg.appendChild(lbl);
+  svg.appendChild(mkEl("line", { x1: x, y1: pad.top - 10, x2: x, y2: pad.top + plotH, stroke: "#C2C0B5", "stroke-width": "0.5" }));
+});
+
+// Legend
+const legendItems = [
+  { color: "#3D7A5A", label: ">55% reduction" },
+  { color: "#5B9E78", label: "35–55% reduction" },
+  { color: "#8BAD72", label: "20–35% reduction" },
+  { color: "#C49A45", label: "5–20% reduction" },
+  { color: "#C4715A", label: "<5% reduction" },
+  { color: "#B34B3B", label: "Increased" },
+];
+legendItems.forEach((li, i) => {
+  const lx = W - pad.right + 8, ly = pad.top + 20 + i * 18;
+  svg.appendChild(mkEl("rect", { x: lx, y: ly - 7, width: 8, height: 8, fill: li.color, rx: "1" }));
+  const lt = mkEl("text", { x: lx + 12, y: ly, fill: "#7A786F", "font-size": "8.5", "font-family": "JetBrains Mono, monospace" });
+  lt.textContent = li.label;
+  svg.appendChild(lt);
+});
+
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 30; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i - 1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i - 1].y -= shift;
+        sorted[i].y += shift;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  const lo = pad.top + 4, hi = pad.top + plotH - 4;
+  sorted.forEach(it => { it.y = Math.max(lo, Math.min(hi, it.y)); });
+  return sorted;
+}
+
+const groups = [];
+const tip = document.getElementById("tip");
+
+data.forEach(d => {
+  const color = colorForChange(d);
+  const ya = scale(d.s), yb = scale(d.e);
+  const g = mkEl("g", {});
+
+  const line = mkEl("line", { x1: xL, y1: ya, x2: xR, y2: yb, stroke: color, "stroke-width": "1.4" });
+  const hitLine = mkEl("line", { x1: xL, y1: ya, x2: xR, y2: yb, stroke: "transparent", "stroke-width": "12", style: "cursor:pointer" });
+  const dotA = mkEl("circle", { cx: xL, cy: ya, r: "3", fill: color });
+  const dotB = mkEl("circle", { cx: xR, cy: yb, r: "3", fill: color });
+  g.appendChild(line);
+  g.appendChild(dotA);
+  g.appendChild(dotB);
+  g.appendChild(hitLine);
+  svg.appendChild(g);
+  groups.push({ g, line, dotA, dotB, d });
+
+  hitLine.addEventListener("mouseenter", () => {
+    const ch = d.e - d.s;
+    tip.textContent = `${d.n}: ${d.s}% → ${d.e}% (${ch >= 0 ? "+" : ""}${ch.toFixed(1)} pp)`;
+    tip.style.opacity = "1";
+    groups.forEach(gr => {
+      const dim = gr.g !== g;
+      gr.line.setAttribute("opacity", dim ? "0.08" : "1");
+      gr.dotA.setAttribute("opacity", dim ? "0.08" : "1");
+      gr.dotB.setAttribute("opacity", dim ? "0.08" : "1");
+    });
+  });
+  hitLine.addEventListener("mousemove", e => {
+    tip.style.left = (e.clientX + 12) + "px";
+    tip.style.top = (e.clientY - 20) + "px";
+  });
+  hitLine.addEventListener("mouseleave", () => {
+    tip.style.opacity = "0";
+    groups.forEach(gr => {
+      gr.line.setAttribute("opacity", "1");
+      gr.dotA.setAttribute("opacity", "1");
+      gr.dotB.setAttribute("opacity", "1");
+    });
+  });
+});
+
+// Left labels (2000)
+const leftItems = data.map(d => ({ n: d.n, y: scale(d.s), color: colorForChange(d), val: d.s }));
+resolveCollisions(leftItems, 13).forEach(item => {
+  const lbl = mkEl("text", { x: xL - 6, y: item.y + 3.5, "text-anchor": "end", fill: item.color, "font-size": "9.5", "font-weight": "500" });
+  lbl.textContent = `${item.n}  ${item.val}%`;
+  svg.appendChild(lbl);
+});
+
+// Right labels (~2018)
+const rightItems = data.map(d => ({ n: d.n, y: scale(d.e), color: colorForChange(d), val: d.e }));
+resolveCollisions(rightItems, 13).forEach(item => {
+  const lbl = mkEl("text", { x: xR + 6, y: item.y + 3.5, "text-anchor": "start", fill: item.color, "font-size": "9.5", "font-weight": "500" });
+  lbl.textContent = `${item.val}%  ${item.n}`;
+  svg.appendChild(lbl);
+});
+</script>
+</body></html>
