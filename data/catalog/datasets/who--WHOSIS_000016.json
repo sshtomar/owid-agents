@@ -1,0 +1,6280 @@
+{
+  "meta": {
+    "id": "who--WHOSIS_000016",
+    "title": "Child Mortality Rate, Ages 5-9 Years (per 1,000)",
+    "description": "Mortality rate among children ages 5 to 9 years (per 1000 children aged 5) from who-gho",
+    "source": {
+      "provider": "who-gho",
+      "indicatorId": "WHOSIS_000016",
+      "indicatorName": "Mortality rate among children ages 5 to 9 years (per 1000 children aged 5)",
+      "sourceUrl": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/WHOSIS_000016",
+      "lastFetched": "2027-01-01T00:49:04.219Z"
+    },
+    "topics": [
+      "health",
+      "child mortality",
+      "mortality",
+      "children",
+      "demographics"
+    ],
+    "countries": [
+      "UNICEF_ROSA",
+      "UNSDG_WESTERNASIANORTHERNAFR",
+      "AGO",
+      "TLS",
+      "NAM",
+      "UNICEF_ESARO",
+      "UKR",
+      "UNICEFREGIONEECA",
+      "BRB",
+      "COD",
+      "MLI",
+      "CUB",
+      "AUS",
+      "PAN",
+      "UNSDG_EASTERNASIA",
+      "UNICEF_EAPRO",
+      "KEN",
+      "ARM",
+      "SVK",
+      "HND",
+      "MNG",
+      "TON",
+      "MYS",
+      "AFG",
+      "PRK",
+      "UZB",
+      "FJI",
+      "SWE",
+      "LKA",
+      "ITA",
+      "GHA",
+      "SVN",
+      "NLD",
+      "UNICEFREGIONWCA",
+      "JAM",
+      "COL",
+      "ATG",
+      "NRU",
+      "PAK",
+      "KIR",
+      "BHS",
+      "CAF",
+      "VNM",
+      "SWZ",
+      "UNSDG_WESTERNASIA",
+      "MRT",
+      "MMR",
+      "JOR",
+      "GLOBAL",
+      "TTO",
+      "RUS",
+      "LVA",
+      "PRT",
+      "GIN",
+      "SEN",
+      "DMA",
+      "UNSDG_CENTRALASIA",
+      "UNSDG_AUSTRALIANEWZEALAND",
+      "AZE",
+      "TCD",
+      "DEU",
+      "TJK",
+      "MNE",
+      "SGP",
+      "NGA",
+      "AND",
+      "BDI",
+      "IND",
+      "UNSDG_CENTRALASIASOUTHERNASIA",
+      "WSM",
+      "DJI",
+      "VUT",
+      "FSM",
+      "UNICEFREGIONESA",
+      "CHN",
+      "PRY",
+      "COM",
+      "GUY",
+      "GEO",
+      "POL",
+      "MOZ",
+      "BGR",
+      "KNA",
+      "AMR",
+      "EUR",
+      "PER",
+      "TCA",
+      "MHL",
+      "COK",
+      "GRD",
+      "QAT",
+      "UNSDG_SIDS",
+      "NIU",
+      "CPV",
+      "GNB",
+      "UNICEFREGIONNA",
+      "CHE",
+      "UGA",
+      "TZA",
+      "BIH",
+      "LTU",
+      "CAN",
+      "UNICEFREGIONSA",
+      "UNSDG_LLDC",
+      "FRA",
+      "LSO",
+      "MSR",
+      "GAB",
+      "LBR",
+      "GBR",
+      "CYP",
+      "MEX",
+      "CRI",
+      "SUR",
+      "BRA",
+      "FIN",
+      "ESP",
+      "VEN",
+      "SDN",
+      "UNICEFREGIONEAC",
+      "NZL",
+      "UNICEF_WCARO",
+      "SLE",
+      "BWA",
+      "MDG",
+      "SYR",
+      "UNSDG_OCEANIA",
+      "EGY",
+      "TKM",
+      "BGD",
+      "HUN",
+      "URY",
+      "UNSDG_LDC",
+      "PNG",
+      "EST",
+      "UNSDG_EUROPENORTHERNAMR",
+      "TGO",
+      "UNSDG_OCEANIAexAUSNZL",
+      "DOM",
+      "KHM",
+      "BEN",
+      "NOR",
+      "XKX",
+      "MWI",
+      "PHL",
+      "UNSDG_NORTHAFR",
+      "UNICEFREGIONLAC",
+      "SLV",
+      "DZA",
+      "HTI",
+      "SEAR",
+      "EMR",
+      "SYC",
+      "CIV",
+      "ZMB",
+      "COG",
+      "RWA",
+      "IRN",
+      "BHR",
+      "WB_LI",
+      "UNSDG_SUBSAHARANAFRICA",
+      "AFR",
+      "AIA",
+      "ALB",
+      "ARE",
+      "ARG",
+      "AUT",
+      "BEL",
+      "BFA",
+      "BLR",
+      "BLZ",
+      "BOL",
+      "BRN",
+      "BTN",
+      "CHL",
+      "CMR",
+      "CZE",
+      "DNK",
+      "ECU",
+      "ERI",
+      "ETH",
+      "GMB",
+      "GNQ",
+      "GRC",
+      "GTM",
+      "HRV",
+      "IDN",
+      "IRL",
+      "IRQ",
+      "ISL",
+      "ISR",
+      "JPN",
+      "KAZ",
+      "KGZ",
+      "KOR",
+      "KWT",
+      "LAO",
+      "LBN",
+      "LBY",
+      "LCA",
+      "LUX",
+      "MAR",
+      "MCO",
+      "MDA",
+      "MDV",
+      "MKD",
+      "MLT",
+      "MUS",
+      "NER",
+      "NIC",
+      "NPL",
+      "OMN",
+      "PLW",
+      "PSE",
+      "ROU",
+      "SAU",
+      "SLB",
+      "SMR",
+      "SOM",
+      "SRB",
+      "SSD",
+      "STP",
+      "THA",
+      "TUN",
+      "TUR",
+      "TUV",
+      "UNICEF_ECARO",
+      "UNICEF_LACRO",
+      "UNICEF_MENARO",
+      "UNICEFREGIONEAP",
+      "UNICEFREGIONMENA",
+      "UNICEFREGIONSSA",
+      "UNICEFREGIONWE",
+      "UNSDG_EASTERNASIASOUTHEASTERNASIA",
+      "UNSDG_EUROPE",
+      "UNSDG_LAC",
+      "UNSDG_NORTHERNAMR",
+      "UNSDG_SOUTHASIA",
+      "UNSDG_SOUTHEASTERNASIA",
+      "USA",
+      "VCT",
+      "VGB",
+      "WB_HI",
+      "WB_LMI",
+      "WB_UMI",
+      "WPR",
+      "YEM",
+      "ZAF",
+      "ZWE"
+    ],
+    "dateRange": {
+      "start": "1990",
+      "end": "2024"
+    },
+    "dataPointCount": 1000,
+    "dataFilePath": "datasets/who--WHOSIS_000016.json"
+  },
+  "data": [
+    {
+      "country": "UNICEF_ROSA",
+      "countryName": "UNICEF_ROSA",
+      "year": 1990,
+      "value": 13.358937588
+    },
+    {
+      "country": "UNSDG_WESTERNASIANORTHERNAFR",
+      "countryName": "UNSDG_WESTERNASIANORTHERNAFR",
+      "year": 1990,
+      "value": 6.777095737
+    },
+    {
+      "country": "AGO",
+      "countryName": "AGO",
+      "year": 1990,
+      "value": 36.996435662
+    },
+    {
+      "country": "TLS",
+      "countryName": "TLS",
+      "year": 1990,
+      "value": 28.538152092
+    },
+    {
+      "country": "NAM",
+      "countryName": "NAM",
+      "year": 1990,
+      "value": 9.075901469
+    },
+    {
+      "country": "UNICEF_ESARO",
+      "countryName": "UNICEF_ESARO",
+      "year": 1990,
+      "value": 27.888061697
+    },
+    {
+      "country": "UKR",
+      "countryName": "UKR",
+      "year": 1990,
+      "value": 2.982436597
+    },
+    {
+      "country": "UNICEFREGIONEECA",
+      "countryName": "UNICEFREGIONEECA",
+      "year": 1991,
+      "value": 3.973290795
+    },
+    {
+      "country": "BRB",
+      "countryName": "BRB",
+      "year": 1991,
+      "value": 1.25733663
+    },
+    {
+      "country": "COD",
+      "countryName": "COD",
+      "year": 1991,
+      "value": 25.110809499
+    },
+    {
+      "country": "MLI",
+      "countryName": "MLI",
+      "year": 1991,
+      "value": 26.475075469
+    },
+    {
+      "country": "CUB",
+      "countryName": "CUB",
+      "year": 1991,
+      "value": 1.774097354
+    },
+    {
+      "country": "AUS",
+      "countryName": "AUS",
+      "year": 1991,
+      "value": 0.746391474
+    },
+    {
+      "country": "PAN",
+      "countryName": "PAN",
+      "year": 1991,
+      "value": 2.961190682
+    },
+    {
+      "country": "UNSDG_EASTERNASIA",
+      "countryName": "UNSDG_EASTERNASIA",
+      "year": 1991,
+      "value": 3.395299414
+    },
+    {
+      "country": "UNICEF_EAPRO",
+      "countryName": "UNICEF_EAPRO",
+      "year": 1992,
+      "value": 4.827429115
+    },
+    {
+      "country": "KEN",
+      "countryName": "KEN",
+      "year": 1992,
+      "value": 11.354111959
+    },
+    {
+      "country": "ARM",
+      "countryName": "ARM",
+      "year": 1992,
+      "value": 1.795049607
+    },
+    {
+      "country": "SVK",
+      "countryName": "SVK",
+      "year": 1992,
+      "value": 1.097856142
+    },
+    {
+      "country": "HND",
+      "countryName": "HND",
+      "year": 1992,
+      "value": 4.788742584
+    },
+    {
+      "country": "MNG",
+      "countryName": "MNG",
+      "year": 1992,
+      "value": 7.137619751
+    },
+    {
+      "country": "TON",
+      "countryName": "TON",
+      "year": 1992,
+      "value": 1.694436698
+    },
+    {
+      "country": "CUB",
+      "countryName": "CUB",
+      "year": 1992,
+      "value": 2.057087363
+    },
+    {
+      "country": "MYS",
+      "countryName": "MYS",
+      "year": 1993,
+      "value": 2.0419665
+    },
+    {
+      "country": "AFG",
+      "countryName": "AFG",
+      "year": 1993,
+      "value": 8.753332318
+    },
+    {
+      "country": "PRK",
+      "countryName": "PRK",
+      "year": 1993,
+      "value": 5.194941675
+    },
+    {
+      "country": "HND",
+      "countryName": "HND",
+      "year": 1993,
+      "value": 4.033100853
+    },
+    {
+      "country": "UZB",
+      "countryName": "UZB",
+      "year": 1993,
+      "value": 4.143077697
+    },
+    {
+      "country": "FJI",
+      "countryName": "FJI",
+      "year": 1993,
+      "value": 6.125012208
+    },
+    {
+      "country": "UZB",
+      "countryName": "UZB",
+      "year": 1994,
+      "value": 4.09773638
+    },
+    {
+      "country": "SWE",
+      "countryName": "SWE",
+      "year": 1994,
+      "value": 0.712627794
+    },
+    {
+      "country": "LKA",
+      "countryName": "LKA",
+      "year": 1994,
+      "value": 2.794277331
+    },
+    {
+      "country": "ITA",
+      "countryName": "ITA",
+      "year": 1994,
+      "value": 0.890398568
+    },
+    {
+      "country": "GHA",
+      "countryName": "GHA",
+      "year": 1994,
+      "value": 14.869679065
+    },
+    {
+      "country": "SVN",
+      "countryName": "SVN",
+      "year": 1994,
+      "value": 1.162225339
+    },
+    {
+      "country": "NLD",
+      "countryName": "NLD",
+      "year": 1994,
+      "value": 0.927261194
+    },
+    {
+      "country": "UNICEFREGIONWCA",
+      "countryName": "UNICEFREGIONWCA",
+      "year": 1994,
+      "value": 22.829084946
+    },
+    {
+      "country": "JAM",
+      "countryName": "JAM",
+      "year": 1994,
+      "value": 1.592201499
+    },
+    {
+      "country": "COL",
+      "countryName": "COL",
+      "year": 1994,
+      "value": 1.744475582
+    },
+    {
+      "country": "ATG",
+      "countryName": "ATG",
+      "year": 1995,
+      "value": 1.092626962
+    },
+    {
+      "country": "NRU",
+      "countryName": "NRU",
+      "year": 1995,
+      "value": 5.05716375
+    },
+    {
+      "country": "PAK",
+      "countryName": "PAK",
+      "year": 1995,
+      "value": 7.568135036
+    },
+    {
+      "country": "KIR",
+      "countryName": "KIR",
+      "year": 1995,
+      "value": 7.559321266
+    },
+    {
+      "country": "BHS",
+      "countryName": "BHS",
+      "year": 1995,
+      "value": 3.027952973
+    },
+    {
+      "country": "CAF",
+      "countryName": "CAF",
+      "year": 1995,
+      "value": 15.696416645
+    },
+    {
+      "country": "VNM",
+      "countryName": "VNM",
+      "year": 1996,
+      "value": 4.34792797
+    },
+    {
+      "country": "SWZ",
+      "countryName": "SWZ",
+      "year": 1996,
+      "value": 9.042378531
+    },
+    {
+      "country": "UNSDG_WESTERNASIA",
+      "countryName": "UNSDG_WESTERNASIA",
+      "year": 1996,
+      "value": 4.080051074
+    },
+    {
+      "country": "AGO",
+      "countryName": "AGO",
+      "year": 1996,
+      "value": 29.115173323
+    },
+    {
+      "country": "MRT",
+      "countryName": "MRT",
+      "year": 1996,
+      "value": 10.751726238
+    },
+    {
+      "country": "FJI",
+      "countryName": "FJI",
+      "year": 1996,
+      "value": 5.356139766
+    },
+    {
+      "country": "MMR",
+      "countryName": "MMR",
+      "year": 1997,
+      "value": 16.845622584
+    },
+    {
+      "country": "COD",
+      "countryName": "COD",
+      "year": 1997,
+      "value": 30.865912691
+    },
+    {
+      "country": "JOR",
+      "countryName": "JOR",
+      "year": 1997,
+      "value": 2.618845363
+    },
+    {
+      "country": "GLOBAL",
+      "countryName": "GLOBAL",
+      "year": 1997,
+      "value": 7.876270225
+    },
+    {
+      "country": "TTO",
+      "countryName": "TTO",
+      "year": 1997,
+      "value": 1.715281375
+    },
+    {
+      "country": "RUS",
+      "countryName": "RUS",
+      "year": 1997,
+      "value": 2.45489614
+    },
+    {
+      "country": "FJI",
+      "countryName": "FJI",
+      "year": 1997,
+      "value": 5.522832632
+    },
+    {
+      "country": "LVA",
+      "countryName": "LVA",
+      "year": 1998,
+      "value": 2.060240546
+    },
+    {
+      "country": "PRT",
+      "countryName": "PRT",
+      "year": 1998,
+      "value": 1.180522662
+    },
+    {
+      "country": "GIN",
+      "countryName": "GIN",
+      "year": 1998,
+      "value": 22.3616722
+    },
+    {
+      "country": "SEN",
+      "countryName": "SEN",
+      "year": 1998,
+      "value": 22.823355116
+    },
+    {
+      "country": "DMA",
+      "countryName": "DMA",
+      "year": 1998,
+      "value": 9.14254329
+    },
+    {
+      "country": "UNSDG_CENTRALASIA",
+      "countryName": "UNSDG_CENTRALASIA",
+      "year": 1998,
+      "value": 3.447887591
+    },
+    {
+      "country": "UNSDG_AUSTRALIANEWZEALAND",
+      "countryName": "UNSDG_AUSTRALIANEWZEALAND",
+      "year": 1998,
+      "value": 0.620692379
+    },
+    {
+      "country": "AZE",
+      "countryName": "AZE",
+      "year": 1998,
+      "value": 2.745040471
+    },
+    {
+      "country": "TCD",
+      "countryName": "TCD",
+      "year": 1998,
+      "value": 27.11335356
+    },
+    {
+      "country": "DEU",
+      "countryName": "DEU",
+      "year": 1998,
+      "value": 0.548632287
+    },
+    {
+      "country": "TJK",
+      "countryName": "TJK",
+      "year": 1999,
+      "value": 2.846995431
+    },
+    {
+      "country": "JOR",
+      "countryName": "JOR",
+      "year": 1999,
+      "value": 2.135295039
+    },
+    {
+      "country": "MNE",
+      "countryName": "MNE",
+      "year": 1999,
+      "value": 1.157641275
+    },
+    {
+      "country": "SGP",
+      "countryName": "SGP",
+      "year": 1999,
+      "value": 0.626586775
+    },
+    {
+      "country": "NGA",
+      "countryName": "NGA",
+      "year": 1999,
+      "value": 19.655307346
+    },
+    {
+      "country": "AND",
+      "countryName": "AND",
+      "year": 2000,
+      "value": 0.956717797
+    },
+    {
+      "country": "BDI",
+      "countryName": "BDI",
+      "year": 2000,
+      "value": 36.78424707
+    },
+    {
+      "country": "FJI",
+      "countryName": "FJI",
+      "year": 2000,
+      "value": 3.812544974
+    },
+    {
+      "country": "IND",
+      "countryName": "IND",
+      "year": 2000,
+      "value": 9.557630227
+    },
+    {
+      "country": "PRT",
+      "countryName": "PRT",
+      "year": 2000,
+      "value": 1.330820562
+    },
+    {
+      "country": "UNSDG_CENTRALASIASOUTHERNASIA",
+      "countryName": "UNSDG_CENTRALASIASOUTHERNASIA",
+      "year": 2000,
+      "value": 8.218890627
+    },
+    {
+      "country": "WSM",
+      "countryName": "WSM",
+      "year": 2000,
+      "value": 3.509470736
+    },
+    {
+      "country": "AFG",
+      "countryName": "AFG",
+      "year": 2001,
+      "value": 6.036792559
+    },
+    {
+      "country": "DJI",
+      "countryName": "DJI",
+      "year": 2001,
+      "value": 13.140661458
+    },
+    {
+      "country": "VUT",
+      "countryName": "VUT",
+      "year": 2001,
+      "value": 3.447077574
+    },
+    {
+      "country": "PAN",
+      "countryName": "PAN",
+      "year": 2001,
+      "value": 2.263105407
+    },
+    {
+      "country": "PRK",
+      "countryName": "PRK",
+      "year": 2001,
+      "value": 10.141777783
+    },
+    {
+      "country": "NRU",
+      "countryName": "NRU",
+      "year": 2001,
+      "value": 4.334220881
+    },
+    {
+      "country": "UNSDG_AUSTRALIANEWZEALAND",
+      "countryName": "UNSDG_AUSTRALIANEWZEALAND",
+      "year": 2001,
+      "value": 0.639749657
+    },
+    {
+      "country": "FSM",
+      "countryName": "FSM",
+      "year": 2001,
+      "value": 4.688451565
+    },
+    {
+      "country": "UNICEFREGIONESA",
+      "countryName": "UNICEFREGIONESA",
+      "year": 2001,
+      "value": 17.500175418
+    },
+    {
+      "country": "MMR",
+      "countryName": "MMR",
+      "year": 2001,
+      "value": 13.729481939
+    },
+    {
+      "country": "CHN",
+      "countryName": "CHN",
+      "year": 2001,
+      "value": 2.250574069
+    },
+    {
+      "country": "CHN",
+      "countryName": "CHN",
+      "year": 2001,
+      "value": 1.752166569
+    },
+    {
+      "country": "PRY",
+      "countryName": "PRY",
+      "year": 2002,
+      "value": 1.693290569
+    },
+    {
+      "country": "COM",
+      "countryName": "COM",
+      "year": 2002,
+      "value": 7.822229113
+    },
+    {
+      "country": "BRB",
+      "countryName": "BRB",
+      "year": 2002,
+      "value": 0.815741361
+    },
+    {
+      "country": "GUY",
+      "countryName": "GUY",
+      "year": 2002,
+      "value": 2.273190597
+    },
+    {
+      "country": "GEO",
+      "countryName": "GEO",
+      "year": 2003,
+      "value": 1.325737223
+    },
+    {
+      "country": "SVN",
+      "countryName": "SVN",
+      "year": 2003,
+      "value": 0.590757899
+    },
+    {
+      "country": "SWE",
+      "countryName": "SWE",
+      "year": 2003,
+      "value": 0.544125188
+    },
+    {
+      "country": "SVK",
+      "countryName": "SVK",
+      "year": 2003,
+      "value": 1.160033929
+    },
+    {
+      "country": "POL",
+      "countryName": "POL",
+      "year": 2003,
+      "value": 0.832075069
+    },
+    {
+      "country": "MOZ",
+      "countryName": "MOZ",
+      "year": 2003,
+      "value": 17.907262719
+    },
+    {
+      "country": "CHN",
+      "countryName": "CHN",
+      "year": 2003,
+      "value": 1.991864682
+    },
+    {
+      "country": "BGR",
+      "countryName": "BGR",
+      "year": 2003,
+      "value": 1.722058065
+    },
+    {
+      "country": "KNA",
+      "countryName": "KNA",
+      "year": 2004,
+      "value": 1.360686844
+    },
+    {
+      "country": "AMR",
+      "countryName": "AMR",
+      "year": 2004,
+      "value": 1.391299882
+    },
+    {
+      "country": "EUR",
+      "countryName": "EUR",
+      "year": 2005,
+      "value": 1.412744676
+    },
+    {
+      "country": "FSM",
+      "countryName": "FSM",
+      "year": 2005,
+      "value": 3.976612798
+    },
+    {
+      "country": "JOR",
+      "countryName": "JOR",
+      "year": 2005,
+      "value": 2.083533891
+    },
+    {
+      "country": "BRB",
+      "countryName": "BRB",
+      "year": 2005,
+      "value": 0.753787471
+    },
+    {
+      "country": "PER",
+      "countryName": "PER",
+      "year": 2005,
+      "value": 1.52292769
+    },
+    {
+      "country": "TCA",
+      "countryName": "TCA",
+      "year": 2006,
+      "value": 0.941993182
+    },
+    {
+      "country": "SEN",
+      "countryName": "SEN",
+      "year": 2006,
+      "value": 15.236610823
+    },
+    {
+      "country": "ATG",
+      "countryName": "ATG",
+      "year": 2006,
+      "value": 1.336841363
+    },
+    {
+      "country": "MHL",
+      "countryName": "MHL",
+      "year": 2006,
+      "value": 5.002739631
+    },
+    {
+      "country": "COK",
+      "countryName": "COK",
+      "year": 2006,
+      "value": 2.004369229
+    },
+    {
+      "country": "GRD",
+      "countryName": "GRD",
+      "year": 2006,
+      "value": 2.074976202
+    },
+    {
+      "country": "QAT",
+      "countryName": "QAT",
+      "year": 2006,
+      "value": 1.053910694
+    },
+    {
+      "country": "TJK",
+      "countryName": "TJK",
+      "year": 2006,
+      "value": 1.330048274
+    },
+    {
+      "country": "UNSDG_SIDS",
+      "countryName": "UNSDG_SIDS",
+      "year": 2006,
+      "value": 5.00936016
+    },
+    {
+      "country": "NIU",
+      "countryName": "NIU",
+      "year": 2006,
+      "value": 4.150736795
+    },
+    {
+      "country": "CPV",
+      "countryName": "CPV",
+      "year": 2006,
+      "value": 1.823480681
+    },
+    {
+      "country": "GNB",
+      "countryName": "GNB",
+      "year": 2006,
+      "value": 17.29296804
+    },
+    {
+      "country": "UNICEFREGIONNA",
+      "countryName": "UNICEFREGIONNA",
+      "year": 2007,
+      "value": 0.710826304
+    },
+    {
+      "country": "CHE",
+      "countryName": "CHE",
+      "year": 2007,
+      "value": 0.414738183
+    },
+    {
+      "country": "UGA",
+      "countryName": "UGA",
+      "year": 2007,
+      "value": 12.17667557
+    },
+    {
+      "country": "TZA",
+      "countryName": "TZA",
+      "year": 2007,
+      "value": 10.329929436
+    },
+    {
+      "country": "BDI",
+      "countryName": "BDI",
+      "year": 2007,
+      "value": 18.28122007
+    },
+    {
+      "country": "GUY",
+      "countryName": "GUY",
+      "year": 2007,
+      "value": 2.35117899
+    },
+    {
+      "country": "BIH",
+      "countryName": "BIH",
+      "year": 2007,
+      "value": 0.666032375
+    },
+    {
+      "country": "LTU",
+      "countryName": "LTU",
+      "year": 2007,
+      "value": 1.40647359
+    },
+    {
+      "country": "CAN",
+      "countryName": "CAN",
+      "year": 2008,
+      "value": 0.44468079
+    },
+    {
+      "country": "UNICEFREGIONSA",
+      "countryName": "UNICEFREGIONSA",
+      "year": 2008,
+      "value": 5.772571182
+    },
+    {
+      "country": "BHS",
+      "countryName": "BHS",
+      "year": 2008,
+      "value": 2.21506352
+    },
+    {
+      "country": "UNSDG_LLDC",
+      "countryName": "UNSDG_LLDC",
+      "year": 2008,
+      "value": 10.553097353
+    },
+    {
+      "country": "UNSDG_CENTRALASIASOUTHERNASIA",
+      "countryName": "UNSDG_CENTRALASIASOUTHERNASIA",
+      "year": 2008,
+      "value": 5.599512879
+    },
+    {
+      "country": "UNICEFREGIONWCA",
+      "countryName": "UNICEFREGIONWCA",
+      "year": 2008,
+      "value": 15.69383445
+    },
+    {
+      "country": "UGA",
+      "countryName": "UGA",
+      "year": 2009,
+      "value": 10.747638452
+    },
+    {
+      "country": "FRA",
+      "countryName": "FRA",
+      "year": 2009,
+      "value": 0.485998383
+    },
+    {
+      "country": "JOR",
+      "countryName": "JOR",
+      "year": 2009,
+      "value": 1.35708628
+    },
+    {
+      "country": "DJI",
+      "countryName": "DJI",
+      "year": 2009,
+      "value": 10.376909151
+    },
+    {
+      "country": "LSO",
+      "countryName": "LSO",
+      "year": 2009,
+      "value": 5.778063473
+    },
+    {
+      "country": "MSR",
+      "countryName": "MSR",
+      "year": 2009,
+      "value": 0.950949144
+    },
+    {
+      "country": "GAB",
+      "countryName": "GAB",
+      "year": 2009,
+      "value": 6.672041712
+    },
+    {
+      "country": "LVA",
+      "countryName": "LVA",
+      "year": 2009,
+      "value": 1.259452113
+    },
+    {
+      "country": "SWE",
+      "countryName": "SWE",
+      "year": 2010,
+      "value": 0.392002677
+    },
+    {
+      "country": "LBR",
+      "countryName": "LBR",
+      "year": 2010,
+      "value": 11.5741368
+    },
+    {
+      "country": "TON",
+      "countryName": "TON",
+      "year": 2010,
+      "value": 1.82709083
+    },
+    {
+      "country": "GBR",
+      "countryName": "GBR",
+      "year": 2010,
+      "value": 0.3955672
+    },
+    {
+      "country": "MHL",
+      "countryName": "MHL",
+      "year": 2010,
+      "value": 4.286357022
+    },
+    {
+      "country": "CYP",
+      "countryName": "CYP",
+      "year": 2010,
+      "value": 0.720084175
+    },
+    {
+      "country": "MEX",
+      "countryName": "MEX",
+      "year": 2010,
+      "value": 1.169229944
+    },
+    {
+      "country": "CRI",
+      "countryName": "CRI",
+      "year": 2010,
+      "value": 0.774173712
+    },
+    {
+      "country": "NGA",
+      "countryName": "NGA",
+      "year": 2010,
+      "value": 14.824564028
+    },
+    {
+      "country": "SUR",
+      "countryName": "SUR",
+      "year": 2011,
+      "value": 1.29558927
+    },
+    {
+      "country": "BRA",
+      "countryName": "BRA",
+      "year": 2011,
+      "value": 1.397052387
+    },
+    {
+      "country": "EUR",
+      "countryName": "EUR",
+      "year": 2011,
+      "value": 0.886223096
+    },
+    {
+      "country": "MLI",
+      "countryName": "MLI",
+      "year": 2011,
+      "value": 17.036935797
+    },
+    {
+      "country": "FIN",
+      "countryName": "FIN",
+      "year": 2011,
+      "value": 0.466456631
+    },
+    {
+      "country": "UNICEFREGIONSA",
+      "countryName": "UNICEFREGIONSA",
+      "year": 2012,
+      "value": 4.572885958
+    },
+    {
+      "country": "ESP",
+      "countryName": "ESP",
+      "year": 2012,
+      "value": 0.426147845
+    },
+    {
+      "country": "BRA",
+      "countryName": "BRA",
+      "year": 2012,
+      "value": 1.183158859
+    },
+    {
+      "country": "VEN",
+      "countryName": "VEN",
+      "year": 2012,
+      "value": 1.211994768
+    },
+    {
+      "country": "MEX",
+      "countryName": "MEX",
+      "year": 2012,
+      "value": 1.356118273
+    },
+    {
+      "country": "ATG",
+      "countryName": "ATG",
+      "year": 2012,
+      "value": 0.874806703
+    },
+    {
+      "country": "SDN",
+      "countryName": "SDN",
+      "year": 2012,
+      "value": 6.143192731
+    },
+    {
+      "country": "UNICEFREGIONEAC",
+      "countryName": "UNICEFREGIONEAC",
+      "year": 2012,
+      "value": 0.962640865
+    },
+    {
+      "country": "NZL",
+      "countryName": "NZL",
+      "year": 2012,
+      "value": 0.493556156
+    },
+    {
+      "country": "UNICEF_WCARO",
+      "countryName": "UNICEF_WCARO",
+      "year": 2012,
+      "value": 14.494719281
+    },
+    {
+      "country": "SLE",
+      "countryName": "SLE",
+      "year": 2012,
+      "value": 15.952284768
+    },
+    {
+      "country": "BWA",
+      "countryName": "BWA",
+      "year": 2012,
+      "value": 5.28774559
+    },
+    {
+      "country": "GLOBAL",
+      "countryName": "GLOBAL",
+      "year": 2013,
+      "value": 4.186091822
+    },
+    {
+      "country": "MDG",
+      "countryName": "MDG",
+      "year": 2013,
+      "value": 9.755542314
+    },
+    {
+      "country": "PRT",
+      "countryName": "PRT",
+      "year": 2013,
+      "value": 0.487908054
+    },
+    {
+      "country": "FSM",
+      "countryName": "FSM",
+      "year": 2013,
+      "value": 2.999279931
+    },
+    {
+      "country": "SYR",
+      "countryName": "SYR",
+      "year": 2013,
+      "value": 8.328079115
+    },
+    {
+      "country": "UNSDG_OCEANIA",
+      "countryName": "UNSDG_OCEANIA",
+      "year": 2014,
+      "value": 2.379279617
+    },
+    {
+      "country": "MNG",
+      "countryName": "MNG",
+      "year": 2014,
+      "value": 1.709509757
+    },
+    {
+      "country": "EGY",
+      "countryName": "EGY",
+      "year": 2014,
+      "value": 2.201239849
+    },
+    {
+      "country": "TKM",
+      "countryName": "TKM",
+      "year": 2014,
+      "value": 1.711780669
+    },
+    {
+      "country": "UNSDG_LLDC",
+      "countryName": "UNSDG_LLDC",
+      "year": 2014,
+      "value": 9.344871367
+    },
+    {
+      "country": "UNSDG_WESTERNASIANORTHERNAFR",
+      "countryName": "UNSDG_WESTERNASIANORTHERNAFR",
+      "year": 2014,
+      "value": 2.580937406
+    },
+    {
+      "country": "BGD",
+      "countryName": "BGD",
+      "year": 2015,
+      "value": 2.785924626
+    },
+    {
+      "country": "CAN",
+      "countryName": "CAN",
+      "year": 2015,
+      "value": 0.440071285
+    },
+    {
+      "country": "HUN",
+      "countryName": "HUN",
+      "year": 2015,
+      "value": 0.573313043
+    },
+    {
+      "country": "URY",
+      "countryName": "URY",
+      "year": 2015,
+      "value": 0.737487764
+    },
+    {
+      "country": "UNSDG_LDC",
+      "countryName": "UNSDG_LDC",
+      "year": 2015,
+      "value": 9.360053721
+    },
+    {
+      "country": "CHE",
+      "countryName": "CHE",
+      "year": 2015,
+      "value": 0.401904707
+    },
+    {
+      "country": "PNG",
+      "countryName": "PNG",
+      "year": 2015,
+      "value": 6.25740055
+    },
+    {
+      "country": "SGP",
+      "countryName": "SGP",
+      "year": 2015,
+      "value": 0.310630956
+    },
+    {
+      "country": "EST",
+      "countryName": "EST",
+      "year": 2015,
+      "value": 0.582104628
+    },
+    {
+      "country": "UNSDG_EUROPENORTHERNAMR",
+      "countryName": "UNSDG_EUROPENORTHERNAMR",
+      "year": 2015,
+      "value": 0.595048078
+    },
+    {
+      "country": "GBR",
+      "countryName": "GBR",
+      "year": 2015,
+      "value": 0.412977721
+    },
+    {
+      "country": "TTO",
+      "countryName": "TTO",
+      "year": 2016,
+      "value": 1.179908418
+    },
+    {
+      "country": "TGO",
+      "countryName": "TGO",
+      "year": 2016,
+      "value": 7.789649196
+    },
+    {
+      "country": "UNSDG_OCEANIAexAUSNZL",
+      "countryName": "UNSDG_OCEANIAexAUSNZL",
+      "year": 2016,
+      "value": 6.047368232
+    },
+    {
+      "country": "DOM",
+      "countryName": "DOM",
+      "year": 2016,
+      "value": 1.738393087
+    },
+    {
+      "country": "KHM",
+      "countryName": "KHM",
+      "year": 2016,
+      "value": 3.78304328
+    },
+    {
+      "country": "UNSDG_LDC",
+      "countryName": "UNSDG_LDC",
+      "year": 2016,
+      "value": 9.205370809
+    },
+    {
+      "country": "BHS",
+      "countryName": "BHS",
+      "year": 2016,
+      "value": 1.568898732
+    },
+    {
+      "country": "GRD",
+      "countryName": "GRD",
+      "year": 2016,
+      "value": 1.831747026
+    },
+    {
+      "country": "EGY",
+      "countryName": "EGY",
+      "year": 2016,
+      "value": 2.417289526
+    },
+    {
+      "country": "BEN",
+      "countryName": "BEN",
+      "year": 2016,
+      "value": 14.011680016
+    },
+    {
+      "country": "KEN",
+      "countryName": "KEN",
+      "year": 2017,
+      "value": 4.25788661
+    },
+    {
+      "country": "NOR",
+      "countryName": "NOR",
+      "year": 2017,
+      "value": 0.352194834
+    },
+    {
+      "country": "HND",
+      "countryName": "HND",
+      "year": 2017,
+      "value": 2.357544541
+    },
+    {
+      "country": "XKX",
+      "countryName": "XKX",
+      "year": 2017,
+      "value": 0.968315058
+    },
+    {
+      "country": "CPV",
+      "countryName": "CPV",
+      "year": 2017,
+      "value": 1.286425242
+    },
+    {
+      "country": "UNSDG_CENTRALASIA",
+      "countryName": "UNSDG_CENTRALASIA",
+      "year": 2017,
+      "value": 1.596055224
+    },
+    {
+      "country": "MWI",
+      "countryName": "MWI",
+      "year": 2017,
+      "value": 8.621355092
+    },
+    {
+      "country": "GBR",
+      "countryName": "GBR",
+      "year": 2017,
+      "value": 0.35954422
+    },
+    {
+      "country": "POL",
+      "countryName": "POL",
+      "year": 2018,
+      "value": 0.436684834
+    },
+    {
+      "country": "PHL",
+      "countryName": "PHL",
+      "year": 2018,
+      "value": 2.205339124
+    },
+    {
+      "country": "MRT",
+      "countryName": "MRT",
+      "year": 2018,
+      "value": 5.58651726
+    },
+    {
+      "country": "UNICEFREGIONWCA",
+      "countryName": "UNICEFREGIONWCA",
+      "year": 2018,
+      "value": 11.684263755
+    },
+    {
+      "country": "UNSDG_NORTHAFR",
+      "countryName": "UNSDG_NORTHAFR",
+      "year": 2018,
+      "value": 2.802329803
+    },
+    {
+      "country": "JOR",
+      "countryName": "JOR",
+      "year": 2018,
+      "value": 0.948228583
+    },
+    {
+      "country": "BGD",
+      "countryName": "BGD",
+      "year": 2018,
+      "value": 2.408014055
+    },
+    {
+      "country": "KNA",
+      "countryName": "KNA",
+      "year": 2018,
+      "value": 1.799670352
+    },
+    {
+      "country": "EST",
+      "countryName": "EST",
+      "year": 2018,
+      "value": 0.650042501
+    },
+    {
+      "country": "UNICEFREGIONLAC",
+      "countryName": "UNICEFREGIONLAC",
+      "year": 2019,
+      "value": 1.215541259
+    },
+    {
+      "country": "JAM",
+      "countryName": "JAM",
+      "year": 2019,
+      "value": 1.273108645
+    },
+    {
+      "country": "UNICEFREGIONEAC",
+      "countryName": "UNICEFREGIONEAC",
+      "year": 2019,
+      "value": 0.73778968
+    },
+    {
+      "country": "SLV",
+      "countryName": "SLV",
+      "year": 2019,
+      "value": 1.452461878
+    },
+    {
+      "country": "DZA",
+      "countryName": "DZA",
+      "year": 2019,
+      "value": 1.487167896
+    },
+    {
+      "country": "HTI",
+      "countryName": "HTI",
+      "year": 2019,
+      "value": 6.118313848
+    },
+    {
+      "country": "LKA",
+      "countryName": "LKA",
+      "year": 2020,
+      "value": 0.714299281
+    },
+    {
+      "country": "CUB",
+      "countryName": "CUB",
+      "year": 2020,
+      "value": 0.966617904
+    },
+    {
+      "country": "TCA",
+      "countryName": "TCA",
+      "year": 2020,
+      "value": 0.635637037
+    },
+    {
+      "country": "SEAR",
+      "countryName": "SEAR",
+      "year": 2020,
+      "value": 2.426425533
+    },
+    {
+      "country": "EMR",
+      "countryName": "EMR",
+      "year": 2020,
+      "value": 3.016056468
+    },
+    {
+      "country": "SYC",
+      "countryName": "SYC",
+      "year": 2020,
+      "value": 1.09567276
+    },
+    {
+      "country": "RUS",
+      "countryName": "RUS",
+      "year": 2021,
+      "value": 0.921901582
+    },
+    {
+      "country": "CIV",
+      "countryName": "CIV",
+      "year": 2021,
+      "value": 9.499387267
+    },
+    {
+      "country": "NLD",
+      "countryName": "NLD",
+      "year": 2021,
+      "value": 0.349108604
+    },
+    {
+      "country": "COL",
+      "countryName": "COL",
+      "year": 2021,
+      "value": 0.977568515
+    },
+    {
+      "country": "SWZ",
+      "countryName": "SWZ",
+      "year": 2021,
+      "value": 4.118977333
+    },
+    {
+      "country": "UZB",
+      "countryName": "UZB",
+      "year": 2021,
+      "value": 1.63248964
+    },
+    {
+      "country": "PRT",
+      "countryName": "PRT",
+      "year": 2021,
+      "value": 0.385988324
+    },
+    {
+      "country": "DOM",
+      "countryName": "DOM",
+      "year": 2021,
+      "value": 1.233249042
+    },
+    {
+      "country": "RUS",
+      "countryName": "RUS",
+      "year": 2022,
+      "value": 0.898284451
+    },
+    {
+      "country": "WSM",
+      "countryName": "WSM",
+      "year": 2022,
+      "value": 0.976408061
+    },
+    {
+      "country": "LKA",
+      "countryName": "LKA",
+      "year": 2022,
+      "value": 0.80030976
+    },
+    {
+      "country": "HUN",
+      "countryName": "HUN",
+      "year": 2022,
+      "value": 0.496944596
+    },
+    {
+      "country": "ZMB",
+      "countryName": "ZMB",
+      "year": 2022,
+      "value": 6.680502466
+    },
+    {
+      "country": "COG",
+      "countryName": "COG",
+      "year": 2022,
+      "value": 2.663859124
+    },
+    {
+      "country": "ITA",
+      "countryName": "ITA",
+      "year": 2022,
+      "value": 0.286771513
+    },
+    {
+      "country": "RWA",
+      "countryName": "RWA",
+      "year": 2023,
+      "value": 2.162023919
+    },
+    {
+      "country": "IRN",
+      "countryName": "IRN",
+      "year": 2023,
+      "value": 1.365476158
+    },
+    {
+      "country": "BHR",
+      "countryName": "BHR",
+      "year": 2023,
+      "value": 0.861320472
+    },
+    {
+      "country": "WB_LI",
+      "countryName": "WB_LI",
+      "year": 2023,
+      "value": 8.579662231
+    },
+    {
+      "country": "UNSDG_SUBSAHARANAFRICA",
+      "countryName": "UNSDG_SUBSAHARANAFRICA",
+      "year": 2023,
+      "value": 8.308670134
+    },
+    {
+      "country": "UNICEFREGIONEAC",
+      "countryName": "UNICEFREGIONEAC",
+      "year": 2023,
+      "value": 1.021770127
+    },
+    {
+      "country": "AFG",
+      "countryName": "AFG",
+      "year": 2024,
+      "value": 5.1308193
+    },
+    {
+      "country": "AFG",
+      "countryName": "AFG",
+      "year": 2024,
+      "value": 4.633078043
+    },
+    {
+      "country": "AFG",
+      "countryName": "AFG",
+      "year": 2024,
+      "value": 5.606638457
+    },
+    {
+      "country": "AFR",
+      "countryName": "AFR",
+      "year": 2024,
+      "value": 8.273259262
+    },
+    {
+      "country": "AFR",
+      "countryName": "AFR",
+      "year": 2024,
+      "value": 7.726066548
+    },
+    {
+      "country": "AFR",
+      "countryName": "AFR",
+      "year": 2024,
+      "value": 8.80628129
+    },
+    {
+      "country": "AGO",
+      "countryName": "AGO",
+      "year": 2024,
+      "value": 6.567501978
+    },
+    {
+      "country": "AGO",
+      "countryName": "AGO",
+      "year": 2024,
+      "value": 6.110792347
+    },
+    {
+      "country": "AGO",
+      "countryName": "AGO",
+      "year": 2024,
+      "value": 7.019325645
+    },
+    {
+      "country": "AIA",
+      "countryName": "AIA",
+      "year": 2024,
+      "value": 0.586223101
+    },
+    {
+      "country": "AIA",
+      "countryName": "AIA",
+      "year": 2024,
+      "value": 0.506836284
+    },
+    {
+      "country": "AIA",
+      "countryName": "AIA",
+      "year": 2024,
+      "value": 0.661277659
+    },
+    {
+      "country": "ALB",
+      "countryName": "ALB",
+      "year": 2024,
+      "value": 0.728927878
+    },
+    {
+      "country": "ALB",
+      "countryName": "ALB",
+      "year": 2024,
+      "value": 0.692977806
+    },
+    {
+      "country": "ALB",
+      "countryName": "ALB",
+      "year": 2024,
+      "value": 0.761939714
+    },
+    {
+      "country": "AMR",
+      "countryName": "AMR",
+      "year": 2024,
+      "value": 1.084491256
+    },
+    {
+      "country": "AMR",
+      "countryName": "AMR",
+      "year": 2024,
+      "value": 0.964559946
+    },
+    {
+      "country": "AMR",
+      "countryName": "AMR",
+      "year": 2024,
+      "value": 1.197839657
+    },
+    {
+      "country": "AND",
+      "countryName": "AND",
+      "year": 2024,
+      "value": 0.314570254
+    },
+    {
+      "country": "AND",
+      "countryName": "AND",
+      "year": 2024,
+      "value": 0.276459741
+    },
+    {
+      "country": "AND",
+      "countryName": "AND",
+      "year": 2024,
+      "value": 0.349978047
+    },
+    {
+      "country": "ARE",
+      "countryName": "ARE",
+      "year": 2024,
+      "value": 0.66185735
+    },
+    {
+      "country": "ARE",
+      "countryName": "ARE",
+      "year": 2024,
+      "value": 0.569135498
+    },
+    {
+      "country": "ARE",
+      "countryName": "ARE",
+      "year": 2024,
+      "value": 0.752354556
+    },
+    {
+      "country": "ARG",
+      "countryName": "ARG",
+      "year": 2024,
+      "value": 0.900404074
+    },
+    {
+      "country": "ARG",
+      "countryName": "ARG",
+      "year": 2024,
+      "value": 0.813009929
+    },
+    {
+      "country": "ARG",
+      "countryName": "ARG",
+      "year": 2024,
+      "value": 0.983382894
+    },
+    {
+      "country": "ARM",
+      "countryName": "ARM",
+      "year": 2024,
+      "value": 0.956588255
+    },
+    {
+      "country": "ARM",
+      "countryName": "ARM",
+      "year": 2024,
+      "value": 0.814658829
+    },
+    {
+      "country": "ARM",
+      "countryName": "ARM",
+      "year": 2024,
+      "value": 1.088602662
+    },
+    {
+      "country": "ATG",
+      "countryName": "ATG",
+      "year": 2024,
+      "value": 0.85987486
+    },
+    {
+      "country": "ATG",
+      "countryName": "ATG",
+      "year": 2024,
+      "value": 0.72698709
+    },
+    {
+      "country": "ATG",
+      "countryName": "ATG",
+      "year": 2024,
+      "value": 0.988749393
+    },
+    {
+      "country": "AUS",
+      "countryName": "AUS",
+      "year": 2024,
+      "value": 0.372464766
+    },
+    {
+      "country": "AUS",
+      "countryName": "AUS",
+      "year": 2024,
+      "value": 0.327954438
+    },
+    {
+      "country": "AUS",
+      "countryName": "AUS",
+      "year": 2024,
+      "value": 0.414490345
+    },
+    {
+      "country": "AUT",
+      "countryName": "AUT",
+      "year": 2024,
+      "value": 0.333645163
+    },
+    {
+      "country": "AUT",
+      "countryName": "AUT",
+      "year": 2024,
+      "value": 0.317035887
+    },
+    {
+      "country": "AUT",
+      "countryName": "AUT",
+      "year": 2024,
+      "value": 0.349325299
+    },
+    {
+      "country": "AZE",
+      "countryName": "AZE",
+      "year": 2024,
+      "value": 1.559239138
+    },
+    {
+      "country": "AZE",
+      "countryName": "AZE",
+      "year": 2024,
+      "value": 1.354904058
+    },
+    {
+      "country": "AZE",
+      "countryName": "AZE",
+      "year": 2024,
+      "value": 1.74433226
+    },
+    {
+      "country": "BDI",
+      "countryName": "BDI",
+      "year": 2024,
+      "value": 9.693132807
+    },
+    {
+      "country": "BDI",
+      "countryName": "BDI",
+      "year": 2024,
+      "value": 9.307374452
+    },
+    {
+      "country": "BDI",
+      "countryName": "BDI",
+      "year": 2024,
+      "value": 10.074237584
+    },
+    {
+      "country": "BEL",
+      "countryName": "BEL",
+      "year": 2024,
+      "value": 0.328005256
+    },
+    {
+      "country": "BEL",
+      "countryName": "BEL",
+      "year": 2024,
+      "value": 0.293705601
+    },
+    {
+      "country": "BEL",
+      "countryName": "BEL",
+      "year": 2024,
+      "value": 0.360826293
+    },
+    {
+      "country": "BEN",
+      "countryName": "BEN",
+      "year": 2024,
+      "value": 11.421568573
+    },
+    {
+      "country": "BEN",
+      "countryName": "BEN",
+      "year": 2024,
+      "value": 11.302349818
+    },
+    {
+      "country": "BEN",
+      "countryName": "BEN",
+      "year": 2024,
+      "value": 11.537773743
+    },
+    {
+      "country": "BFA",
+      "countryName": "BFA",
+      "year": 2024,
+      "value": 4.727384501
+    },
+    {
+      "country": "BFA",
+      "countryName": "BFA",
+      "year": 2024,
+      "value": 4.066311567
+    },
+    {
+      "country": "BFA",
+      "countryName": "BFA",
+      "year": 2024,
+      "value": 5.36786852
+    },
+    {
+      "country": "BGD",
+      "countryName": "BGD",
+      "year": 2024,
+      "value": 2.378593763
+    },
+    {
+      "country": "BGD",
+      "countryName": "BGD",
+      "year": 2024,
+      "value": 1.81163192
+    },
+    {
+      "country": "BGD",
+      "countryName": "BGD",
+      "year": 2024,
+      "value": 2.912711933
+    },
+    {
+      "country": "BGR",
+      "countryName": "BGR",
+      "year": 2024,
+      "value": 0.678680962
+    },
+    {
+      "country": "BGR",
+      "countryName": "BGR",
+      "year": 2024,
+      "value": 0.596853256
+    },
+    {
+      "country": "BGR",
+      "countryName": "BGR",
+      "year": 2024,
+      "value": 0.756014667
+    },
+    {
+      "country": "BHR",
+      "countryName": "BHR",
+      "year": 2024,
+      "value": 0.891197062
+    },
+    {
+      "country": "BHR",
+      "countryName": "BHR",
+      "year": 2024,
+      "value": 0.845507161
+    },
+    {
+      "country": "BHR",
+      "countryName": "BHR",
+      "year": 2024,
+      "value": 0.935345651
+    },
+    {
+      "country": "BHS",
+      "countryName": "BHS",
+      "year": 2024,
+      "value": 1.004772295
+    },
+    {
+      "country": "BHS",
+      "countryName": "BHS",
+      "year": 2024,
+      "value": 0.85826045
+    },
+    {
+      "country": "BHS",
+      "countryName": "BHS",
+      "year": 2024,
+      "value": 1.147559581
+    },
+    {
+      "country": "BIH",
+      "countryName": "BIH",
+      "year": 2024,
+      "value": 0.784861728
+    },
+    {
+      "country": "BIH",
+      "countryName": "BIH",
+      "year": 2024,
+      "value": 0.764798409
+    },
+    {
+      "country": "BIH",
+      "countryName": "BIH",
+      "year": 2024,
+      "value": 0.80359092
+    },
+    {
+      "country": "BLR",
+      "countryName": "BLR",
+      "year": 2024,
+      "value": 0.444871848
+    },
+    {
+      "country": "BLR",
+      "countryName": "BLR",
+      "year": 2024,
+      "value": 0.394337547
+    },
+    {
+      "country": "BLR",
+      "countryName": "BLR",
+      "year": 2024,
+      "value": 0.492527258
+    },
+    {
+      "country": "BLZ",
+      "countryName": "BLZ",
+      "year": 2024,
+      "value": 1.105422082
+    },
+    {
+      "country": "BLZ",
+      "countryName": "BLZ",
+      "year": 2024,
+      "value": 0.946746261
+    },
+    {
+      "country": "BLZ",
+      "countryName": "BLZ",
+      "year": 2024,
+      "value": 1.25674511
+    },
+    {
+      "country": "BOL",
+      "countryName": "BOL",
+      "year": 2024,
+      "value": 1.760516852
+    },
+    {
+      "country": "BOL",
+      "countryName": "BOL",
+      "year": 2024,
+      "value": 1.455757408
+    },
+    {
+      "country": "BOL",
+      "countryName": "BOL",
+      "year": 2024,
+      "value": 2.054767619
+    },
+    {
+      "country": "BRA",
+      "countryName": "BRA",
+      "year": 2024,
+      "value": 1.19820277
+    },
+    {
+      "country": "BRA",
+      "countryName": "BRA",
+      "year": 2024,
+      "value": 1.062063304
+    },
+    {
+      "country": "BRA",
+      "countryName": "BRA",
+      "year": 2024,
+      "value": 1.328921785
+    },
+    {
+      "country": "BRB",
+      "countryName": "BRB",
+      "year": 2024,
+      "value": 0.455107389
+    },
+    {
+      "country": "BRB",
+      "countryName": "BRB",
+      "year": 2024,
+      "value": 0.398986146
+    },
+    {
+      "country": "BRB",
+      "countryName": "BRB",
+      "year": 2024,
+      "value": 0.509414504
+    },
+    {
+      "country": "BRN",
+      "countryName": "BRN",
+      "year": 2024,
+      "value": 0.989525552
+    },
+    {
+      "country": "BRN",
+      "countryName": "BRN",
+      "year": 2024,
+      "value": 0.853491304
+    },
+    {
+      "country": "BRN",
+      "countryName": "BRN",
+      "year": 2024,
+      "value": 1.115456243
+    },
+    {
+      "country": "BTN",
+      "countryName": "BTN",
+      "year": 2024,
+      "value": 2.341261074
+    },
+    {
+      "country": "BTN",
+      "countryName": "BTN",
+      "year": 2024,
+      "value": 1.896521598
+    },
+    {
+      "country": "BTN",
+      "countryName": "BTN",
+      "year": 2024,
+      "value": 2.754162548
+    },
+    {
+      "country": "BWA",
+      "countryName": "BWA",
+      "year": 2024,
+      "value": 2.596072205
+    },
+    {
+      "country": "BWA",
+      "countryName": "BWA",
+      "year": 2024,
+      "value": 2.103483735
+    },
+    {
+      "country": "BWA",
+      "countryName": "BWA",
+      "year": 2024,
+      "value": 3.082778035
+    },
+    {
+      "country": "CAF",
+      "countryName": "CAF",
+      "year": 2024,
+      "value": 11.2264818
+    },
+    {
+      "country": "CAF",
+      "countryName": "CAF",
+      "year": 2024,
+      "value": 10.894337467
+    },
+    {
+      "country": "CAF",
+      "countryName": "CAF",
+      "year": 2024,
+      "value": 11.551937684
+    },
+    {
+      "country": "CAN",
+      "countryName": "CAN",
+      "year": 2024,
+      "value": 0.453133381
+    },
+    {
+      "country": "CAN",
+      "countryName": "CAN",
+      "year": 2024,
+      "value": 0.428253389
+    },
+    {
+      "country": "CAN",
+      "countryName": "CAN",
+      "year": 2024,
+      "value": 0.476820009
+    },
+    {
+      "country": "CHE",
+      "countryName": "CHE",
+      "year": 2024,
+      "value": 0.337661791
+    },
+    {
+      "country": "CHE",
+      "countryName": "CHE",
+      "year": 2024,
+      "value": 0.311785567
+    },
+    {
+      "country": "CHE",
+      "countryName": "CHE",
+      "year": 2024,
+      "value": 0.362202956
+    },
+    {
+      "country": "CHL",
+      "countryName": "CHL",
+      "year": 2024,
+      "value": 0.604874223
+    },
+    {
+      "country": "CHL",
+      "countryName": "CHL",
+      "year": 2024,
+      "value": 0.555608449
+    },
+    {
+      "country": "CHL",
+      "countryName": "CHL",
+      "year": 2024,
+      "value": 0.652400145
+    },
+    {
+      "country": "CHN",
+      "countryName": "CHN",
+      "year": 2024,
+      "value": 0.830058004
+    },
+    {
+      "country": "CHN",
+      "countryName": "CHN",
+      "year": 2024,
+      "value": 0.656216964
+    },
+    {
+      "country": "CHN",
+      "countryName": "CHN",
+      "year": 2024,
+      "value": 0.982276851
+    },
+    {
+      "country": "CIV",
+      "countryName": "CIV",
+      "year": 2024,
+      "value": 8.246444223
+    },
+    {
+      "country": "CIV",
+      "countryName": "CIV",
+      "year": 2024,
+      "value": 7.831833686
+    },
+    {
+      "country": "CIV",
+      "countryName": "CIV",
+      "year": 2024,
+      "value": 8.656905318
+    },
+    {
+      "country": "CMR",
+      "countryName": "CMR",
+      "year": 2024,
+      "value": 10.922030552
+    },
+    {
+      "country": "CMR",
+      "countryName": "CMR",
+      "year": 2024,
+      "value": 10.168332163
+    },
+    {
+      "country": "CMR",
+      "countryName": "CMR",
+      "year": 2024,
+      "value": 11.663250235
+    },
+    {
+      "country": "COD",
+      "countryName": "COD",
+      "year": 2024,
+      "value": 9.916341493
+    },
+    {
+      "country": "COD",
+      "countryName": "COD",
+      "year": 2024,
+      "value": 9.502059296
+    },
+    {
+      "country": "COD",
+      "countryName": "COD",
+      "year": 2024,
+      "value": 10.329159205
+    },
+    {
+      "country": "COG",
+      "countryName": "COG",
+      "year": 2024,
+      "value": 2.967574235
+    },
+    {
+      "country": "COG",
+      "countryName": "COG",
+      "year": 2024,
+      "value": 2.459087807
+    },
+    {
+      "country": "COG",
+      "countryName": "COG",
+      "year": 2024,
+      "value": 3.46647374
+    },
+    {
+      "country": "COK",
+      "countryName": "COK",
+      "year": 2024,
+      "value": 1.593646839
+    },
+    {
+      "country": "COK",
+      "countryName": "COK",
+      "year": 2024,
+      "value": 1.308918919
+    },
+    {
+      "country": "COK",
+      "countryName": "COK",
+      "year": 2024,
+      "value": 1.854061718
+    },
+    {
+      "country": "COL",
+      "countryName": "COL",
+      "year": 2024,
+      "value": 1.038478856
+    },
+    {
+      "country": "COL",
+      "countryName": "COL",
+      "year": 2024,
+      "value": 0.920740449
+    },
+    {
+      "country": "COL",
+      "countryName": "COL",
+      "year": 2024,
+      "value": 1.151538446
+    },
+    {
+      "country": "COM",
+      "countryName": "COM",
+      "year": 2024,
+      "value": 3.784427323
+    },
+    {
+      "country": "COM",
+      "countryName": "COM",
+      "year": 2024,
+      "value": 3.506721109
+    },
+    {
+      "country": "COM",
+      "countryName": "COM",
+      "year": 2024,
+      "value": 4.055109926
+    },
+    {
+      "country": "CPV",
+      "countryName": "CPV",
+      "year": 2024,
+      "value": 0.880789306
+    },
+    {
+      "country": "CPV",
+      "countryName": "CPV",
+      "year": 2024,
+      "value": 0.769880088
+    },
+    {
+      "country": "CPV",
+      "countryName": "CPV",
+      "year": 2024,
+      "value": 0.986473186
+    },
+    {
+      "country": "CRI",
+      "countryName": "CRI",
+      "year": 2024,
+      "value": 0.813130336
+    },
+    {
+      "country": "CRI",
+      "countryName": "CRI",
+      "year": 2024,
+      "value": 0.726243937
+    },
+    {
+      "country": "CRI",
+      "countryName": "CRI",
+      "year": 2024,
+      "value": 0.896419466
+    },
+    {
+      "country": "CUB",
+      "countryName": "CUB",
+      "year": 2024,
+      "value": 1.098777235
+    },
+    {
+      "country": "CUB",
+      "countryName": "CUB",
+      "year": 2024,
+      "value": 0.969804861
+    },
+    {
+      "country": "CUB",
+      "countryName": "CUB",
+      "year": 2024,
+      "value": 1.218739041
+    },
+    {
+      "country": "CYP",
+      "countryName": "CYP",
+      "year": 2024,
+      "value": 0.437997439
+    },
+    {
+      "country": "CYP",
+      "countryName": "CYP",
+      "year": 2024,
+      "value": 0.387427293
+    },
+    {
+      "country": "CYP",
+      "countryName": "CYP",
+      "year": 2024,
+      "value": 0.48563316
+    },
+    {
+      "country": "CZE",
+      "countryName": "CZE",
+      "year": 2024,
+      "value": 0.42391373
+    },
+    {
+      "country": "CZE",
+      "countryName": "CZE",
+      "year": 2024,
+      "value": 0.417232796
+    },
+    {
+      "country": "CZE",
+      "countryName": "CZE",
+      "year": 2024,
+      "value": 0.430276742
+    },
+    {
+      "country": "DEU",
+      "countryName": "DEU",
+      "year": 2024,
+      "value": 0.42971919
+    },
+    {
+      "country": "DEU",
+      "countryName": "DEU",
+      "year": 2024,
+      "value": 0.377767737
+    },
+    {
+      "country": "DEU",
+      "countryName": "DEU",
+      "year": 2024,
+      "value": 0.479036033
+    },
+    {
+      "country": "DJI",
+      "countryName": "DJI",
+      "year": 2024,
+      "value": 6.547429866
+    },
+    {
+      "country": "DJI",
+      "countryName": "DJI",
+      "year": 2024,
+      "value": 6.073341073
+    },
+    {
+      "country": "DJI",
+      "countryName": "DJI",
+      "year": 2024,
+      "value": 7.010481649
+    },
+    {
+      "country": "DMA",
+      "countryName": "DMA",
+      "year": 2024,
+      "value": 1.466232269
+    },
+    {
+      "country": "DMA",
+      "countryName": "DMA",
+      "year": 2024,
+      "value": 1.189066724
+    },
+    {
+      "country": "DMA",
+      "countryName": "DMA",
+      "year": 2024,
+      "value": 1.742334992
+    },
+    {
+      "country": "DNK",
+      "countryName": "DNK",
+      "year": 2024,
+      "value": 0.273677559
+    },
+    {
+      "country": "DNK",
+      "countryName": "DNK",
+      "year": 2024,
+      "value": 0.26891345
+    },
+    {
+      "country": "DNK",
+      "countryName": "DNK",
+      "year": 2024,
+      "value": 0.278182991
+    },
+    {
+      "country": "DOM",
+      "countryName": "DOM",
+      "year": 2024,
+      "value": 1.372127903
+    },
+    {
+      "country": "DOM",
+      "countryName": "DOM",
+      "year": 2024,
+      "value": 1.130705932
+    },
+    {
+      "country": "DOM",
+      "countryName": "DOM",
+      "year": 2024,
+      "value": 1.604536226
+    },
+    {
+      "country": "DZA",
+      "countryName": "DZA",
+      "year": 2024,
+      "value": 1.456202977
+    },
+    {
+      "country": "DZA",
+      "countryName": "DZA",
+      "year": 2024,
+      "value": 1.301074928
+    },
+    {
+      "country": "DZA",
+      "countryName": "DZA",
+      "year": 2024,
+      "value": 1.605218106
+    },
+    {
+      "country": "ECU",
+      "countryName": "ECU",
+      "year": 2024,
+      "value": 1.508123232
+    },
+    {
+      "country": "ECU",
+      "countryName": "ECU",
+      "year": 2024,
+      "value": 1.324125446
+    },
+    {
+      "country": "ECU",
+      "countryName": "ECU",
+      "year": 2024,
+      "value": 1.684541938
+    },
+    {
+      "country": "EGY",
+      "countryName": "EGY",
+      "year": 2024,
+      "value": 1.692089425
+    },
+    {
+      "country": "EGY",
+      "countryName": "EGY",
+      "year": 2024,
+      "value": 1.40153239
+    },
+    {
+      "country": "EGY",
+      "countryName": "EGY",
+      "year": 2024,
+      "value": 1.969425951
+    },
+    {
+      "country": "EMR",
+      "countryName": "EMR",
+      "year": 2024,
+      "value": 3.607763272
+    },
+    {
+      "country": "EMR",
+      "countryName": "EMR",
+      "year": 2024,
+      "value": 3.307677188
+    },
+    {
+      "country": "EMR",
+      "countryName": "EMR",
+      "year": 2024,
+      "value": 3.891266702
+    },
+    {
+      "country": "ERI",
+      "countryName": "ERI",
+      "year": 2024,
+      "value": 3.127055784
+    },
+    {
+      "country": "ERI",
+      "countryName": "ERI",
+      "year": 2024,
+      "value": 2.564676043
+    },
+    {
+      "country": "ERI",
+      "countryName": "ERI",
+      "year": 2024,
+      "value": 3.678282407
+    },
+    {
+      "country": "ESP",
+      "countryName": "ESP",
+      "year": 2024,
+      "value": 0.35688608
+    },
+    {
+      "country": "ESP",
+      "countryName": "ESP",
+      "year": 2024,
+      "value": 0.337258631
+    },
+    {
+      "country": "ESP",
+      "countryName": "ESP",
+      "year": 2024,
+      "value": 0.375415813
+    },
+    {
+      "country": "EST",
+      "countryName": "EST",
+      "year": 2024,
+      "value": 0.505586478
+    },
+    {
+      "country": "EST",
+      "countryName": "EST",
+      "year": 2024,
+      "value": 0.459750369
+    },
+    {
+      "country": "EST",
+      "countryName": "EST",
+      "year": 2024,
+      "value": 0.548578476
+    },
+    {
+      "country": "ETH",
+      "countryName": "ETH",
+      "year": 2024,
+      "value": 4.222493388
+    },
+    {
+      "country": "ETH",
+      "countryName": "ETH",
+      "year": 2024,
+      "value": 3.575774421
+    },
+    {
+      "country": "ETH",
+      "countryName": "ETH",
+      "year": 2024,
+      "value": 4.845450166
+    },
+    {
+      "country": "EUR",
+      "countryName": "EUR",
+      "year": 2024,
+      "value": 0.782636561
+    },
+    {
+      "country": "EUR",
+      "countryName": "EUR",
+      "year": 2024,
+      "value": 0.671011733
+    },
+    {
+      "country": "EUR",
+      "countryName": "EUR",
+      "year": 2024,
+      "value": 0.8872924
+    },
+    {
+      "country": "FIN",
+      "countryName": "FIN",
+      "year": 2024,
+      "value": 0.36258955
+    },
+    {
+      "country": "FIN",
+      "countryName": "FIN",
+      "year": 2024,
+      "value": 0.348746879
+    },
+    {
+      "country": "FIN",
+      "countryName": "FIN",
+      "year": 2024,
+      "value": 0.375819007
+    },
+    {
+      "country": "FJI",
+      "countryName": "FJI",
+      "year": 2024,
+      "value": 2.178614475
+    },
+    {
+      "country": "FJI",
+      "countryName": "FJI",
+      "year": 2024,
+      "value": 1.894290442
+    },
+    {
+      "country": "FJI",
+      "countryName": "FJI",
+      "year": 2024,
+      "value": 2.451859452
+    },
+    {
+      "country": "FRA",
+      "countryName": "FRA",
+      "year": 2024,
+      "value": 0.380763184
+    },
+    {
+      "country": "FRA",
+      "countryName": "FRA",
+      "year": 2024,
+      "value": 0.334841002
+    },
+    {
+      "country": "FRA",
+      "countryName": "FRA",
+      "year": 2024,
+      "value": 0.42459069
+    },
+    {
+      "country": "FSM",
+      "countryName": "FSM",
+      "year": 2024,
+      "value": 2.573883962
+    },
+    {
+      "country": "FSM",
+      "countryName": "FSM",
+      "year": 2024,
+      "value": 2.104611729
+    },
+    {
+      "country": "FSM",
+      "countryName": "FSM",
+      "year": 2024,
+      "value": 3.014681396
+    },
+    {
+      "country": "GAB",
+      "countryName": "GAB",
+      "year": 2024,
+      "value": 4.318980118
+    },
+    {
+      "country": "GAB",
+      "countryName": "GAB",
+      "year": 2024,
+      "value": 3.910037461
+    },
+    {
+      "country": "GAB",
+      "countryName": "GAB",
+      "year": 2024,
+      "value": 4.722936051
+    },
+    {
+      "country": "GBR",
+      "countryName": "GBR",
+      "year": 2024,
+      "value": 0.342296485
+    },
+    {
+      "country": "GBR",
+      "countryName": "GBR",
+      "year": 2024,
+      "value": 0.306475591
+    },
+    {
+      "country": "GBR",
+      "countryName": "GBR",
+      "year": 2024,
+      "value": 0.376292784
+    },
+    {
+      "country": "GEO",
+      "countryName": "GEO",
+      "year": 2024,
+      "value": 0.713187678
+    },
+    {
+      "country": "GEO",
+      "countryName": "GEO",
+      "year": 2024,
+      "value": 0.60039272
+    },
+    {
+      "country": "GEO",
+      "countryName": "GEO",
+      "year": 2024,
+      "value": 0.818599014
+    },
+    {
+      "country": "GHA",
+      "countryName": "GHA",
+      "year": 2024,
+      "value": 5.409579512
+    },
+    {
+      "country": "GHA",
+      "countryName": "GHA",
+      "year": 2024,
+      "value": 4.996850287
+    },
+    {
+      "country": "GHA",
+      "countryName": "GHA",
+      "year": 2024,
+      "value": 5.812229938
+    },
+    {
+      "country": "GIN",
+      "countryName": "GIN",
+      "year": 2024,
+      "value": 10.74884655
+    },
+    {
+      "country": "GIN",
+      "countryName": "GIN",
+      "year": 2024,
+      "value": 10.581965105
+    },
+    {
+      "country": "GIN",
+      "countryName": "GIN",
+      "year": 2024,
+      "value": 10.911095985
+    },
+    {
+      "country": "GLOBAL",
+      "countryName": "GLOBAL",
+      "year": 2024,
+      "value": 3.407788089
+    },
+    {
+      "country": "GLOBAL",
+      "countryName": "GLOBAL",
+      "year": 2024,
+      "value": 3.158949346
+    },
+    {
+      "country": "GLOBAL",
+      "countryName": "GLOBAL",
+      "year": 2024,
+      "value": 3.641485833
+    },
+    {
+      "country": "GMB",
+      "countryName": "GMB",
+      "year": 2024,
+      "value": 4.621679861
+    },
+    {
+      "country": "GMB",
+      "countryName": "GMB",
+      "year": 2024,
+      "value": 4.078008856
+    },
+    {
+      "country": "GMB",
+      "countryName": "GMB",
+      "year": 2024,
+      "value": 5.154343213
+    },
+    {
+      "country": "GNB",
+      "countryName": "GNB",
+      "year": 2024,
+      "value": 6.099792778
+    },
+    {
+      "country": "GNB",
+      "countryName": "GNB",
+      "year": 2024,
+      "value": 5.517851696
+    },
+    {
+      "country": "GNB",
+      "countryName": "GNB",
+      "year": 2024,
+      "value": 6.666861564
+    },
+    {
+      "country": "GNQ",
+      "countryName": "GNQ",
+      "year": 2024,
+      "value": 7.832384271
+    },
+    {
+      "country": "GNQ",
+      "countryName": "GNQ",
+      "year": 2024,
+      "value": 7.438301297
+    },
+    {
+      "country": "GNQ",
+      "countryName": "GNQ",
+      "year": 2024,
+      "value": 8.219902898
+    },
+    {
+      "country": "GRC",
+      "countryName": "GRC",
+      "year": 2024,
+      "value": 0.300746504
+    },
+    {
+      "country": "GRC",
+      "countryName": "GRC",
+      "year": 2024,
+      "value": 0.255108379
+    },
+    {
+      "country": "GRC",
+      "countryName": "GRC",
+      "year": 2024,
+      "value": 0.343982231
+    },
+    {
+      "country": "GRD",
+      "countryName": "GRD",
+      "year": 2024,
+      "value": 1.871623506
+    },
+    {
+      "country": "GRD",
+      "countryName": "GRD",
+      "year": 2024,
+      "value": 1.527997816
+    },
+    {
+      "country": "GRD",
+      "countryName": "GRD",
+      "year": 2024,
+      "value": 2.201783345
+    },
+    {
+      "country": "GTM",
+      "countryName": "GTM",
+      "year": 2024,
+      "value": 1.712922056
+    },
+    {
+      "country": "GTM",
+      "countryName": "GTM",
+      "year": 2024,
+      "value": 1.52946253
+    },
+    {
+      "country": "GTM",
+      "countryName": "GTM",
+      "year": 2024,
+      "value": 1.890907656
+    },
+    {
+      "country": "GUY",
+      "countryName": "GUY",
+      "year": 2024,
+      "value": 1.268770483
+    },
+    {
+      "country": "GUY",
+      "countryName": "GUY",
+      "year": 2024,
+      "value": 1.097309727
+    },
+    {
+      "country": "GUY",
+      "countryName": "GUY",
+      "year": 2024,
+      "value": 1.435320533
+    },
+    {
+      "country": "HND",
+      "countryName": "HND",
+      "year": 2024,
+      "value": 1.658142722
+    },
+    {
+      "country": "HND",
+      "countryName": "HND",
+      "year": 2024,
+      "value": 1.382478872
+    },
+    {
+      "country": "HND",
+      "countryName": "HND",
+      "year": 2024,
+      "value": 1.921136248
+    },
+    {
+      "country": "HRV",
+      "countryName": "HRV",
+      "year": 2024,
+      "value": 1.060209896
+    },
+    {
+      "country": "HRV",
+      "countryName": "HRV",
+      "year": 2024,
+      "value": 0.982828396
+    },
+    {
+      "country": "HRV",
+      "countryName": "HRV",
+      "year": 2024,
+      "value": 1.133197083
+    },
+    {
+      "country": "HTI",
+      "countryName": "HTI",
+      "year": 2024,
+      "value": 5.079442294
+    },
+    {
+      "country": "HTI",
+      "countryName": "HTI",
+      "year": 2024,
+      "value": 4.832976846
+    },
+    {
+      "country": "HTI",
+      "countryName": "HTI",
+      "year": 2024,
+      "value": 5.322046061
+    },
+    {
+      "country": "HUN",
+      "countryName": "HUN",
+      "year": 2024,
+      "value": 0.431205162
+    },
+    {
+      "country": "HUN",
+      "countryName": "HUN",
+      "year": 2024,
+      "value": 0.384227873
+    },
+    {
+      "country": "HUN",
+      "countryName": "HUN",
+      "year": 2024,
+      "value": 0.475712474
+    },
+    {
+      "country": "IDN",
+      "countryName": "IDN",
+      "year": 2024,
+      "value": 2.501757187
+    },
+    {
+      "country": "IDN",
+      "countryName": "IDN",
+      "year": 2024,
+      "value": 2.066520703
+    },
+    {
+      "country": "IDN",
+      "countryName": "IDN",
+      "year": 2024,
+      "value": 2.914656387
+    },
+    {
+      "country": "IND",
+      "countryName": "IND",
+      "year": 2024,
+      "value": 1.899750293
+    },
+    {
+      "country": "IND",
+      "countryName": "IND",
+      "year": 2024,
+      "value": 1.793466281
+    },
+    {
+      "country": "IND",
+      "countryName": "IND",
+      "year": 2024,
+      "value": 1.997365473
+    },
+    {
+      "country": "IRL",
+      "countryName": "IRL",
+      "year": 2024,
+      "value": 0.250291787
+    },
+    {
+      "country": "IRL",
+      "countryName": "IRL",
+      "year": 2024,
+      "value": 0.237767745
+    },
+    {
+      "country": "IRL",
+      "countryName": "IRL",
+      "year": 2024,
+      "value": 0.262287509
+    },
+    {
+      "country": "IRN",
+      "countryName": "IRN",
+      "year": 2024,
+      "value": 1.520333086
+    },
+    {
+      "country": "IRN",
+      "countryName": "IRN",
+      "year": 2024,
+      "value": 1.321642685
+    },
+    {
+      "country": "IRN",
+      "countryName": "IRN",
+      "year": 2024,
+      "value": 1.708083654
+    },
+    {
+      "country": "IRQ",
+      "countryName": "IRQ",
+      "year": 2024,
+      "value": 2.24421259
+    },
+    {
+      "country": "IRQ",
+      "countryName": "IRQ",
+      "year": 2024,
+      "value": 1.882474517
+    },
+    {
+      "country": "IRQ",
+      "countryName": "IRQ",
+      "year": 2024,
+      "value": 2.588178004
+    },
+    {
+      "country": "ISL",
+      "countryName": "ISL",
+      "year": 2024,
+      "value": 0.167569379
+    },
+    {
+      "country": "ISL",
+      "countryName": "ISL",
+      "year": 2024,
+      "value": 0.145644116
+    },
+    {
+      "country": "ISL",
+      "countryName": "ISL",
+      "year": 2024,
+      "value": 0.188141688
+    },
+    {
+      "country": "ISR",
+      "countryName": "ISR",
+      "year": 2024,
+      "value": 0.376189116
+    },
+    {
+      "country": "ISR",
+      "countryName": "ISR",
+      "year": 2024,
+      "value": 0.322763316
+    },
+    {
+      "country": "ISR",
+      "countryName": "ISR",
+      "year": 2024,
+      "value": 0.426788479
+    },
+    {
+      "country": "ITA",
+      "countryName": "ITA",
+      "year": 2024,
+      "value": 0.349896494
+    },
+    {
+      "country": "ITA",
+      "countryName": "ITA",
+      "year": 2024,
+      "value": 0.31809218
+    },
+    {
+      "country": "ITA",
+      "countryName": "ITA",
+      "year": 2024,
+      "value": 0.38001117
+    },
+    {
+      "country": "JAM",
+      "countryName": "JAM",
+      "year": 2024,
+      "value": 1.477066988
+    },
+    {
+      "country": "JAM",
+      "countryName": "JAM",
+      "year": 2024,
+      "value": 1.221571676
+    },
+    {
+      "country": "JAM",
+      "countryName": "JAM",
+      "year": 2024,
+      "value": 1.723625903
+    },
+    {
+      "country": "JOR",
+      "countryName": "JOR",
+      "year": 2024,
+      "value": 0.675121491
+    },
+    {
+      "country": "JOR",
+      "countryName": "JOR",
+      "year": 2024,
+      "value": 0.581839129
+    },
+    {
+      "country": "JOR",
+      "countryName": "JOR",
+      "year": 2024,
+      "value": 0.76425893
+    },
+    {
+      "country": "JPN",
+      "countryName": "JPN",
+      "year": 2024,
+      "value": 0.370034247
+    },
+    {
+      "country": "JPN",
+      "countryName": "JPN",
+      "year": 2024,
+      "value": 0.343955345
+    },
+    {
+      "country": "JPN",
+      "countryName": "JPN",
+      "year": 2024,
+      "value": 0.394753136
+    },
+    {
+      "country": "KAZ",
+      "countryName": "KAZ",
+      "year": 2024,
+      "value": 1.225135764
+    },
+    {
+      "country": "KAZ",
+      "countryName": "KAZ",
+      "year": 2024,
+      "value": 0.982833657
+    },
+    {
+      "country": "KAZ",
+      "countryName": "KAZ",
+      "year": 2024,
+      "value": 1.459332434
+    },
+    {
+      "country": "KEN",
+      "countryName": "KEN",
+      "year": 2024,
+      "value": 2.358052683
+    },
+    {
+      "country": "KEN",
+      "countryName": "KEN",
+      "year": 2024,
+      "value": 2.043427354
+    },
+    {
+      "country": "KEN",
+      "countryName": "KEN",
+      "year": 2024,
+      "value": 2.668216315
+    },
+    {
+      "country": "KGZ",
+      "countryName": "KGZ",
+      "year": 2024,
+      "value": 1.260957991
+    },
+    {
+      "country": "KGZ",
+      "countryName": "KGZ",
+      "year": 2024,
+      "value": 0.954635159
+    },
+    {
+      "country": "KGZ",
+      "countryName": "KGZ",
+      "year": 2024,
+      "value": 1.551912078
+    },
+    {
+      "country": "KHM",
+      "countryName": "KHM",
+      "year": 2024,
+      "value": 2.333091095
+    },
+    {
+      "country": "KHM",
+      "countryName": "KHM",
+      "year": 2024,
+      "value": 1.869262203
+    },
+    {
+      "country": "KHM",
+      "countryName": "KHM",
+      "year": 2024,
+      "value": 2.776816187
+    },
+    {
+      "country": "KIR",
+      "countryName": "KIR",
+      "year": 2024,
+      "value": 5.704586223
+    },
+    {
+      "country": "KIR",
+      "countryName": "KIR",
+      "year": 2024,
+      "value": 5.205777159
+    },
+    {
+      "country": "KIR",
+      "countryName": "KIR",
+      "year": 2024,
+      "value": 6.185231443
+    },
+    {
+      "country": "KNA",
+      "countryName": "KNA",
+      "year": 2024,
+      "value": 1.346728665
+    },
+    {
+      "country": "KNA",
+      "countryName": "KNA",
+      "year": 2024,
+      "value": 1.116432189
+    },
+    {
+      "country": "KNA",
+      "countryName": "KNA",
+      "year": 2024,
+      "value": 1.577438174
+    },
+    {
+      "country": "KOR",
+      "countryName": "KOR",
+      "year": 2024,
+      "value": 0.395042692
+    },
+    {
+      "country": "KOR",
+      "countryName": "KOR",
+      "year": 2024,
+      "value": 0.342172993
+    },
+    {
+      "country": "KOR",
+      "countryName": "KOR",
+      "year": 2024,
+      "value": 0.44531892
+    },
+    {
+      "country": "KWT",
+      "countryName": "KWT",
+      "year": 2024,
+      "value": 0.799004118
+    },
+    {
+      "country": "KWT",
+      "countryName": "KWT",
+      "year": 2024,
+      "value": 0.666603457
+    },
+    {
+      "country": "KWT",
+      "countryName": "KWT",
+      "year": 2024,
+      "value": 0.926004498
+    },
+    {
+      "country": "LAO",
+      "countryName": "LAO",
+      "year": 2024,
+      "value": 2.140516318
+    },
+    {
+      "country": "LAO",
+      "countryName": "LAO",
+      "year": 2024,
+      "value": 1.784797644
+    },
+    {
+      "country": "LAO",
+      "countryName": "LAO",
+      "year": 2024,
+      "value": 2.482270393
+    },
+    {
+      "country": "LBN",
+      "countryName": "LBN",
+      "year": 2024,
+      "value": 3.323824534
+    },
+    {
+      "country": "LBN",
+      "countryName": "LBN",
+      "year": 2024,
+      "value": 3.057485116
+    },
+    {
+      "country": "LBN",
+      "countryName": "LBN",
+      "year": 2024,
+      "value": 3.575088537
+    },
+    {
+      "country": "LBR",
+      "countryName": "LBR",
+      "year": 2024,
+      "value": 8.453911004
+    },
+    {
+      "country": "LBR",
+      "countryName": "LBR",
+      "year": 2024,
+      "value": 7.542655166
+    },
+    {
+      "country": "LBR",
+      "countryName": "LBR",
+      "year": 2024,
+      "value": 9.342211417
+    },
+    {
+      "country": "LBY",
+      "countryName": "LBY",
+      "year": 2024,
+      "value": 1.061501005
+    },
+    {
+      "country": "LBY",
+      "countryName": "LBY",
+      "year": 2024,
+      "value": 0.890463196
+    },
+    {
+      "country": "LBY",
+      "countryName": "LBY",
+      "year": 2024,
+      "value": 1.22369146
+    },
+    {
+      "country": "LCA",
+      "countryName": "LCA",
+      "year": 2024,
+      "value": 1.188820615
+    },
+    {
+      "country": "LCA",
+      "countryName": "LCA",
+      "year": 2024,
+      "value": 0.981542364
+    },
+    {
+      "country": "LCA",
+      "countryName": "LCA",
+      "year": 2024,
+      "value": 1.390634418
+    },
+    {
+      "country": "LKA",
+      "countryName": "LKA",
+      "year": 2024,
+      "value": 0.660457536
+    },
+    {
+      "country": "LKA",
+      "countryName": "LKA",
+      "year": 2024,
+      "value": 0.58939777
+    },
+    {
+      "country": "LKA",
+      "countryName": "LKA",
+      "year": 2024,
+      "value": 0.728670486
+    },
+    {
+      "country": "LSO",
+      "countryName": "LSO",
+      "year": 2024,
+      "value": 3.97195981
+    },
+    {
+      "country": "LSO",
+      "countryName": "LSO",
+      "year": 2024,
+      "value": 3.482801031
+    },
+    {
+      "country": "LSO",
+      "countryName": "LSO",
+      "year": 2024,
+      "value": 4.455125882
+    },
+    {
+      "country": "LTU",
+      "countryName": "LTU",
+      "year": 2024,
+      "value": 0.509367224
+    },
+    {
+      "country": "LTU",
+      "countryName": "LTU",
+      "year": 2024,
+      "value": 0.473619881
+    },
+    {
+      "country": "LTU",
+      "countryName": "LTU",
+      "year": 2024,
+      "value": 0.543201853
+    },
+    {
+      "country": "LUX",
+      "countryName": "LUX",
+      "year": 2024,
+      "value": 0.231832436
+    },
+    {
+      "country": "LUX",
+      "countryName": "LUX",
+      "year": 2024,
+      "value": 0.202832718
+    },
+    {
+      "country": "LUX",
+      "countryName": "LUX",
+      "year": 2024,
+      "value": 0.259607297
+    },
+    {
+      "country": "LVA",
+      "countryName": "LVA",
+      "year": 2024,
+      "value": 0.505571126
+    },
+    {
+      "country": "LVA",
+      "countryName": "LVA",
+      "year": 2024,
+      "value": 0.485173164
+    },
+    {
+      "country": "LVA",
+      "countryName": "LVA",
+      "year": 2024,
+      "value": 0.524439932
+    },
+    {
+      "country": "MAR",
+      "countryName": "MAR",
+      "year": 2024,
+      "value": 1.292195031
+    },
+    {
+      "country": "MAR",
+      "countryName": "MAR",
+      "year": 2024,
+      "value": 1.061588852
+    },
+    {
+      "country": "MAR",
+      "countryName": "MAR",
+      "year": 2024,
+      "value": 1.51145051
+    },
+    {
+      "country": "MCO",
+      "countryName": "MCO",
+      "year": 2024,
+      "value": 0.33156596
+    },
+    {
+      "country": "MCO",
+      "countryName": "MCO",
+      "year": 2024,
+      "value": 0.292229637
+    },
+    {
+      "country": "MCO",
+      "countryName": "MCO",
+      "year": 2024,
+      "value": 0.370120204
+    },
+    {
+      "country": "MDA",
+      "countryName": "MDA",
+      "year": 2024,
+      "value": 0.892906794
+    },
+    {
+      "country": "MDA",
+      "countryName": "MDA",
+      "year": 2024,
+      "value": 0.749044693
+    },
+    {
+      "country": "MDA",
+      "countryName": "MDA",
+      "year": 2024,
+      "value": 1.028179044
+    },
+    {
+      "country": "MDG",
+      "countryName": "MDG",
+      "year": 2024,
+      "value": 11.625371625
+    },
+    {
+      "country": "MDG",
+      "countryName": "MDG",
+      "year": 2024,
+      "value": 11.349587098
+    },
+    {
+      "country": "MDG",
+      "countryName": "MDG",
+      "year": 2024,
+      "value": 11.893903701
+    },
+    {
+      "country": "MDV",
+      "countryName": "MDV",
+      "year": 2024,
+      "value": 0.51532109
+    },
+    {
+      "country": "MDV",
+      "countryName": "MDV",
+      "year": 2024,
+      "value": 0.457569147
+    },
+    {
+      "country": "MDV",
+      "countryName": "MDV",
+      "year": 2024,
+      "value": 0.566208018
+    },
+    {
+      "country": "MEX",
+      "countryName": "MEX",
+      "year": 2024,
+      "value": 1.118613109
+    },
+    {
+      "country": "MEX",
+      "countryName": "MEX",
+      "year": 2024,
+      "value": 0.989175437
+    },
+    {
+      "country": "MEX",
+      "countryName": "MEX",
+      "year": 2024,
+      "value": 1.243550669
+    },
+    {
+      "country": "MHL",
+      "countryName": "MHL",
+      "year": 2024,
+      "value": 3.028738254
+    },
+    {
+      "country": "MHL",
+      "countryName": "MHL",
+      "year": 2024,
+      "value": 2.516191495
+    },
+    {
+      "country": "MHL",
+      "countryName": "MHL",
+      "year": 2024,
+      "value": 3.517867916
+    },
+    {
+      "country": "MKD",
+      "countryName": "MKD",
+      "year": 2024,
+      "value": 0.547549147
+    },
+    {
+      "country": "MKD",
+      "countryName": "MKD",
+      "year": 2024,
+      "value": 0.485102939
+    },
+    {
+      "country": "MKD",
+      "countryName": "MKD",
+      "year": 2024,
+      "value": 0.607334029
+    },
+    {
+      "country": "MLI",
+      "countryName": "MLI",
+      "year": 2024,
+      "value": 10.242993988
+    },
+    {
+      "country": "MLI",
+      "countryName": "MLI",
+      "year": 2024,
+      "value": 9.625763333
+    },
+    {
+      "country": "MLI",
+      "countryName": "MLI",
+      "year": 2024,
+      "value": 10.846837997
+    },
+    {
+      "country": "MLT",
+      "countryName": "MLT",
+      "year": 2024,
+      "value": 0.299133115
+    },
+    {
+      "country": "MLT",
+      "countryName": "MLT",
+      "year": 2024,
+      "value": 0.256069654
+    },
+    {
+      "country": "MLT",
+      "countryName": "MLT",
+      "year": 2024,
+      "value": 0.339069704
+    },
+    {
+      "country": "MMR",
+      "countryName": "MMR",
+      "year": 2024,
+      "value": 1.903393096
+    },
+    {
+      "country": "MMR",
+      "countryName": "MMR",
+      "year": 2024,
+      "value": 1.548852406
+    },
+    {
+      "country": "MMR",
+      "countryName": "MMR",
+      "year": 2024,
+      "value": 2.239148362
+    },
+    {
+      "country": "MNE",
+      "countryName": "MNE",
+      "year": 2024,
+      "value": 0.443880371
+    },
+    {
+      "country": "MNE",
+      "countryName": "MNE",
+      "year": 2024,
+      "value": 0.382443748
+    },
+    {
+      "country": "MNE",
+      "countryName": "MNE",
+      "year": 2024,
+      "value": 0.500599243
+    },
+    {
+      "country": "MNG",
+      "countryName": "MNG",
+      "year": 2024,
+      "value": 1.334529196
+    },
+    {
+      "country": "MNG",
+      "countryName": "MNG",
+      "year": 2024,
+      "value": 1.037822834
+    },
+    {
+      "country": "MNG",
+      "countryName": "MNG",
+      "year": 2024,
+      "value": 1.613984939
+    },
+    {
+      "country": "MOZ",
+      "countryName": "MOZ",
+      "year": 2024,
+      "value": 4.718409273
+    },
+    {
+      "country": "MOZ",
+      "countryName": "MOZ",
+      "year": 2024,
+      "value": 4.055605488
+    },
+    {
+      "country": "MOZ",
+      "countryName": "MOZ",
+      "year": 2024,
+      "value": 5.37507715
+    },
+    {
+      "country": "MRT",
+      "countryName": "MRT",
+      "year": 2024,
+      "value": 4.040386987
+    },
+    {
+      "country": "MRT",
+      "countryName": "MRT",
+      "year": 2024,
+      "value": 3.431578292
+    },
+    {
+      "country": "MRT",
+      "countryName": "MRT",
+      "year": 2024,
+      "value": 4.635010236
+    },
+    {
+      "country": "MSR",
+      "countryName": "MSR",
+      "year": 2024,
+      "value": 0.647874867
+    },
+    {
+      "country": "MSR",
+      "countryName": "MSR",
+      "year": 2024,
+      "value": 0.568205925
+    },
+    {
+      "country": "MSR",
+      "countryName": "MSR",
+      "year": 2024,
+      "value": 0.749621331
+    },
+    {
+      "country": "MUS",
+      "countryName": "MUS",
+      "year": 2024,
+      "value": 0.755283807
+    },
+    {
+      "country": "MUS",
+      "countryName": "MUS",
+      "year": 2024,
+      "value": 0.65757192
+    },
+    {
+      "country": "MUS",
+      "countryName": "MUS",
+      "year": 2024,
+      "value": 0.85473473
+    },
+    {
+      "country": "MWI",
+      "countryName": "MWI",
+      "year": 2024,
+      "value": 6.165717261
+    },
+    {
+      "country": "MWI",
+      "countryName": "MWI",
+      "year": 2024,
+      "value": 5.462492718
+    },
+    {
+      "country": "MWI",
+      "countryName": "MWI",
+      "year": 2024,
+      "value": 6.867367863
+    },
+    {
+      "country": "MYS",
+      "countryName": "MYS",
+      "year": 2024,
+      "value": 0.879351934
+    },
+    {
+      "country": "MYS",
+      "countryName": "MYS",
+      "year": 2024,
+      "value": 0.748516499
+    },
+    {
+      "country": "MYS",
+      "countryName": "MYS",
+      "year": 2024,
+      "value": 1.003939382
+    },
+    {
+      "country": "NAM",
+      "countryName": "NAM",
+      "year": 2024,
+      "value": 3.556643732
+    },
+    {
+      "country": "NAM",
+      "countryName": "NAM",
+      "year": 2024,
+      "value": 3.091952241
+    },
+    {
+      "country": "NAM",
+      "countryName": "NAM",
+      "year": 2024,
+      "value": 4.025672349
+    },
+    {
+      "country": "NER",
+      "countryName": "NER",
+      "year": 2024,
+      "value": 17.817185722
+    },
+    {
+      "country": "NER",
+      "countryName": "NER",
+      "year": 2024,
+      "value": 17.152579184
+    },
+    {
+      "country": "NER",
+      "countryName": "NER",
+      "year": 2024,
+      "value": 18.459697376
+    },
+    {
+      "country": "NGA",
+      "countryName": "NGA",
+      "year": 2024,
+      "value": 13.467376326
+    },
+    {
+      "country": "NGA",
+      "countryName": "NGA",
+      "year": 2024,
+      "value": 12.52718013
+    },
+    {
+      "country": "NGA",
+      "countryName": "NGA",
+      "year": 2024,
+      "value": 14.380593088
+    },
+    {
+      "country": "NIC",
+      "countryName": "NIC",
+      "year": 2024,
+      "value": 1.130779643
+    },
+    {
+      "country": "NIC",
+      "countryName": "NIC",
+      "year": 2024,
+      "value": 0.949546634
+    },
+    {
+      "country": "NIC",
+      "countryName": "NIC",
+      "year": 2024,
+      "value": 1.306609
+    },
+    {
+      "country": "NIU",
+      "countryName": "NIU",
+      "year": 2024,
+      "value": 2.718848631
+    },
+    {
+      "country": "NIU",
+      "countryName": "NIU",
+      "year": 2024,
+      "value": 2.214634981
+    },
+    {
+      "country": "NIU",
+      "countryName": "NIU",
+      "year": 2024,
+      "value": 3.157089141
+    },
+    {
+      "country": "NLD",
+      "countryName": "NLD",
+      "year": 2024,
+      "value": 0.358314911
+    },
+    {
+      "country": "NLD",
+      "countryName": "NLD",
+      "year": 2024,
+      "value": 0.347233263
+    },
+    {
+      "country": "NLD",
+      "countryName": "NLD",
+      "year": 2024,
+      "value": 0.368872189
+    },
+    {
+      "country": "NOR",
+      "countryName": "NOR",
+      "year": 2024,
+      "value": 0.289299327
+    },
+    {
+      "country": "NOR",
+      "countryName": "NOR",
+      "year": 2024,
+      "value": 0.277306882
+    },
+    {
+      "country": "NOR",
+      "countryName": "NOR",
+      "year": 2024,
+      "value": 0.300594137
+    },
+    {
+      "country": "NPL",
+      "countryName": "NPL",
+      "year": 2024,
+      "value": 2.326837623
+    },
+    {
+      "country": "NPL",
+      "countryName": "NPL",
+      "year": 2024,
+      "value": 1.949628861
+    },
+    {
+      "country": "NPL",
+      "countryName": "NPL",
+      "year": 2024,
+      "value": 2.676357711
+    },
+    {
+      "country": "NRU",
+      "countryName": "NRU",
+      "year": 2024,
+      "value": 1.023860336
+    },
+    {
+      "country": "NRU",
+      "countryName": "NRU",
+      "year": 2024,
+      "value": 0.855776452
+    },
+    {
+      "country": "NRU",
+      "countryName": "NRU",
+      "year": 2024,
+      "value": 1.180625644
+    },
+    {
+      "country": "NZL",
+      "countryName": "NZL",
+      "year": 2024,
+      "value": 0.390237978
+    },
+    {
+      "country": "NZL",
+      "countryName": "NZL",
+      "year": 2024,
+      "value": 0.326179466
+    },
+    {
+      "country": "NZL",
+      "countryName": "NZL",
+      "year": 2024,
+      "value": 0.450848568
+    },
+    {
+      "country": "OMN",
+      "countryName": "OMN",
+      "year": 2024,
+      "value": 1.198862948
+    },
+    {
+      "country": "OMN",
+      "countryName": "OMN",
+      "year": 2024,
+      "value": 0.997356982
+    },
+    {
+      "country": "OMN",
+      "countryName": "OMN",
+      "year": 2024,
+      "value": 1.392485587
+    },
+    {
+      "country": "PAK",
+      "countryName": "PAK",
+      "year": 2024,
+      "value": 3.010500683
+    },
+    {
+      "country": "PAK",
+      "countryName": "PAK",
+      "year": 2024,
+      "value": 2.601337618
+    },
+    {
+      "country": "PAK",
+      "countryName": "PAK",
+      "year": 2024,
+      "value": 3.402137654
+    },
+    {
+      "country": "PAN",
+      "countryName": "PAN",
+      "year": 2024,
+      "value": 1.395006733
+    },
+    {
+      "country": "PAN",
+      "countryName": "PAN",
+      "year": 2024,
+      "value": 1.249444854
+    },
+    {
+      "country": "PAN",
+      "countryName": "PAN",
+      "year": 2024,
+      "value": 1.532788688
+    },
+    {
+      "country": "PER",
+      "countryName": "PER",
+      "year": 2024,
+      "value": 1.324429382
+    },
+    {
+      "country": "PER",
+      "countryName": "PER",
+      "year": 2024,
+      "value": 1.154003947
+    },
+    {
+      "country": "PER",
+      "countryName": "PER",
+      "year": 2024,
+      "value": 1.488845088
+    },
+    {
+      "country": "PHL",
+      "countryName": "PHL",
+      "year": 2024,
+      "value": 2.087209961
+    },
+    {
+      "country": "PHL",
+      "countryName": "PHL",
+      "year": 2024,
+      "value": 1.902021482
+    },
+    {
+      "country": "PHL",
+      "countryName": "PHL",
+      "year": 2024,
+      "value": 2.266984117
+    },
+    {
+      "country": "PLW",
+      "countryName": "PLW",
+      "year": 2024,
+      "value": 2.468081573
+    },
+    {
+      "country": "PLW",
+      "countryName": "PLW",
+      "year": 2024,
+      "value": 2.013698992
+    },
+    {
+      "country": "PLW",
+      "countryName": "PLW",
+      "year": 2024,
+      "value": 2.879866465
+    },
+    {
+      "country": "PNG",
+      "countryName": "PNG",
+      "year": 2024,
+      "value": 4.329597284
+    },
+    {
+      "country": "PNG",
+      "countryName": "PNG",
+      "year": 2024,
+      "value": 3.773243173
+    },
+    {
+      "country": "PNG",
+      "countryName": "PNG",
+      "year": 2024,
+      "value": 4.846898732
+    },
+    {
+      "country": "POL",
+      "countryName": "POL",
+      "year": 2024,
+      "value": 0.441397279
+    },
+    {
+      "country": "POL",
+      "countryName": "POL",
+      "year": 2024,
+      "value": 0.415886693
+    },
+    {
+      "country": "POL",
+      "countryName": "POL",
+      "year": 2024,
+      "value": 0.465565628
+    },
+    {
+      "country": "PRK",
+      "countryName": "PRK",
+      "year": 2024,
+      "value": 1.957117399
+    },
+    {
+      "country": "PRK",
+      "countryName": "PRK",
+      "year": 2024,
+      "value": 1.603027685
+    },
+    {
+      "country": "PRK",
+      "countryName": "PRK",
+      "year": 2024,
+      "value": 2.292787706
+    },
+    {
+      "country": "PRT",
+      "countryName": "PRT",
+      "year": 2024,
+      "value": 0.376673527
+    },
+    {
+      "country": "PRT",
+      "countryName": "PRT",
+      "year": 2024,
+      "value": 0.369526637
+    },
+    {
+      "country": "PRT",
+      "countryName": "PRT",
+      "year": 2024,
+      "value": 0.383490783
+    },
+    {
+      "country": "PRY",
+      "countryName": "PRY",
+      "year": 2024,
+      "value": 0.836340067
+    },
+    {
+      "country": "PRY",
+      "countryName": "PRY",
+      "year": 2024,
+      "value": 0.787969211
+    },
+    {
+      "country": "PRY",
+      "countryName": "PRY",
+      "year": 2024,
+      "value": 0.882572788
+    },
+    {
+      "country": "PSE",
+      "countryName": "PSE",
+      "year": 2024,
+      "value": 28.135831859
+    },
+    {
+      "country": "PSE",
+      "countryName": "PSE",
+      "year": 2024,
+      "value": 31.19453225
+    },
+    {
+      "country": "PSE",
+      "countryName": "PSE",
+      "year": 2024,
+      "value": 25.203198602
+    },
+    {
+      "country": "QAT",
+      "countryName": "QAT",
+      "year": 2024,
+      "value": 0.765405398
+    },
+    {
+      "country": "QAT",
+      "countryName": "QAT",
+      "year": 2024,
+      "value": 0.668248964
+    },
+    {
+      "country": "QAT",
+      "countryName": "QAT",
+      "year": 2024,
+      "value": 0.856850667
+    },
+    {
+      "country": "ROU",
+      "countryName": "ROU",
+      "year": 2024,
+      "value": 0.630137048
+    },
+    {
+      "country": "ROU",
+      "countryName": "ROU",
+      "year": 2024,
+      "value": 0.561904566
+    },
+    {
+      "country": "ROU",
+      "countryName": "ROU",
+      "year": 2024,
+      "value": 0.695416653
+    },
+    {
+      "country": "RUS",
+      "countryName": "RUS",
+      "year": 2024,
+      "value": 0.728655415
+    },
+    {
+      "country": "RUS",
+      "countryName": "RUS",
+      "year": 2024,
+      "value": 0.614300822
+    },
+    {
+      "country": "RUS",
+      "countryName": "RUS",
+      "year": 2024,
+      "value": 0.836893348
+    },
+    {
+      "country": "RWA",
+      "countryName": "RWA",
+      "year": 2024,
+      "value": 2.373027399
+    },
+    {
+      "country": "RWA",
+      "countryName": "RWA",
+      "year": 2024,
+      "value": 1.892280626
+    },
+    {
+      "country": "RWA",
+      "countryName": "RWA",
+      "year": 2024,
+      "value": 2.849327661
+    },
+    {
+      "country": "SAU",
+      "countryName": "SAU",
+      "year": 2024,
+      "value": 0.78430561
+    },
+    {
+      "country": "SAU",
+      "countryName": "SAU",
+      "year": 2024,
+      "value": 0.665247415
+    },
+    {
+      "country": "SAU",
+      "countryName": "SAU",
+      "year": 2024,
+      "value": 0.89911155
+    },
+    {
+      "country": "SDN",
+      "countryName": "SDN",
+      "year": 2024,
+      "value": 8.558072176
+    },
+    {
+      "country": "SDN",
+      "countryName": "SDN",
+      "year": 2024,
+      "value": 8.344863935
+    },
+    {
+      "country": "SDN",
+      "countryName": "SDN",
+      "year": 2024,
+      "value": 8.765501868
+    },
+    {
+      "country": "SEAR",
+      "countryName": "SEAR",
+      "year": 2024,
+      "value": 1.942393838
+    },
+    {
+      "country": "SEAR",
+      "countryName": "SEAR",
+      "year": 2024,
+      "value": 1.767031056
+    },
+    {
+      "country": "SEAR",
+      "countryName": "SEAR",
+      "year": 2024,
+      "value": 2.10410408
+    },
+    {
+      "country": "SEN",
+      "countryName": "SEN",
+      "year": 2024,
+      "value": 4.241199842
+    },
+    {
+      "country": "SEN",
+      "countryName": "SEN",
+      "year": 2024,
+      "value": 3.309491557
+    },
+    {
+      "country": "SEN",
+      "countryName": "SEN",
+      "year": 2024,
+      "value": 5.090672383
+    },
+    {
+      "country": "SGP",
+      "countryName": "SGP",
+      "year": 2024,
+      "value": 0.349513136
+    },
+    {
+      "country": "SGP",
+      "countryName": "SGP",
+      "year": 2024,
+      "value": 0.322799298
+    },
+    {
+      "country": "SGP",
+      "countryName": "SGP",
+      "year": 2024,
+      "value": 0.375191204
+    },
+    {
+      "country": "SLB",
+      "countryName": "SLB",
+      "year": 2024,
+      "value": 2.317489478
+    },
+    {
+      "country": "SLB",
+      "countryName": "SLB",
+      "year": 2024,
+      "value": 1.890990985
+    },
+    {
+      "country": "SLB",
+      "countryName": "SLB",
+      "year": 2024,
+      "value": 2.717705431
+    },
+    {
+      "country": "SLE",
+      "countryName": "SLE",
+      "year": 2024,
+      "value": 13.710101816
+    },
+    {
+      "country": "SLE",
+      "countryName": "SLE",
+      "year": 2024,
+      "value": 14.043696129
+    },
+    {
+      "country": "SLE",
+      "countryName": "SLE",
+      "year": 2024,
+      "value": 13.380931105
+    },
+    {
+      "country": "SLV",
+      "countryName": "SLV",
+      "year": 2024,
+      "value": 1.52818977
+    },
+    {
+      "country": "SLV",
+      "countryName": "SLV",
+      "year": 2024,
+      "value": 1.30972514
+    },
+    {
+      "country": "SLV",
+      "countryName": "SLV",
+      "year": 2024,
+      "value": 1.73593853
+    },
+    {
+      "country": "SMR",
+      "countryName": "SMR",
+      "year": 2024,
+      "value": 0.171149711
+    },
+    {
+      "country": "SMR",
+      "countryName": "SMR",
+      "year": 2024,
+      "value": 0.150808801
+    },
+    {
+      "country": "SMR",
+      "countryName": "SMR",
+      "year": 2024,
+      "value": 0.191099618
+    },
+    {
+      "country": "SOM",
+      "countryName": "SOM",
+      "year": 2024,
+      "value": 14.092374289
+    },
+    {
+      "country": "SOM",
+      "countryName": "SOM",
+      "year": 2024,
+      "value": 13.853338381
+    },
+    {
+      "country": "SOM",
+      "countryName": "SOM",
+      "year": 2024,
+      "value": 14.32475196
+    },
+    {
+      "country": "SRB",
+      "countryName": "SRB",
+      "year": 2024,
+      "value": 0.549031142
+    },
+    {
+      "country": "SRB",
+      "countryName": "SRB",
+      "year": 2024,
+      "value": 0.462099015
+    },
+    {
+      "country": "SRB",
+      "countryName": "SRB",
+      "year": 2024,
+      "value": 0.634813479
+    },
+    {
+      "country": "SSD",
+      "countryName": "SSD",
+      "year": 2024,
+      "value": 13.452808951
+    },
+    {
+      "country": "SSD",
+      "countryName": "SSD",
+      "year": 2024,
+      "value": 13.199791104
+    },
+    {
+      "country": "SSD",
+      "countryName": "SSD",
+      "year": 2024,
+      "value": 13.700838336
+    },
+    {
+      "country": "STP",
+      "countryName": "STP",
+      "year": 2024,
+      "value": 1.290854081
+    },
+    {
+      "country": "STP",
+      "countryName": "STP",
+      "year": 2024,
+      "value": 1.070891539
+    },
+    {
+      "country": "STP",
+      "countryName": "STP",
+      "year": 2024,
+      "value": 1.508272038
+    },
+    {
+      "country": "SUR",
+      "countryName": "SUR",
+      "year": 2024,
+      "value": 1.996792814
+    },
+    {
+      "country": "SUR",
+      "countryName": "SUR",
+      "year": 2024,
+      "value": 1.709993458
+    },
+    {
+      "country": "SUR",
+      "countryName": "SUR",
+      "year": 2024,
+      "value": 2.273471463
+    },
+    {
+      "country": "SVK",
+      "countryName": "SVK",
+      "year": 2024,
+      "value": 0.527472091
+    },
+    {
+      "country": "SVK",
+      "countryName": "SVK",
+      "year": 2024,
+      "value": 0.488887402
+    },
+    {
+      "country": "SVK",
+      "countryName": "SVK",
+      "year": 2024,
+      "value": 0.564111453
+    },
+    {
+      "country": "SVN",
+      "countryName": "SVN",
+      "year": 2024,
+      "value": 0.291749592
+    },
+    {
+      "country": "SVN",
+      "countryName": "SVN",
+      "year": 2024,
+      "value": 0.263047238
+    },
+    {
+      "country": "SVN",
+      "countryName": "SVN",
+      "year": 2024,
+      "value": 0.318970294
+    },
+    {
+      "country": "SWE",
+      "countryName": "SWE",
+      "year": 2024,
+      "value": 0.316006568
+    },
+    {
+      "country": "SWE",
+      "countryName": "SWE",
+      "year": 2024,
+      "value": 0.298127398
+    },
+    {
+      "country": "SWE",
+      "countryName": "SWE",
+      "year": 2024,
+      "value": 0.332868598
+    },
+    {
+      "country": "SWZ",
+      "countryName": "SWZ",
+      "year": 2024,
+      "value": 3.64764574
+    },
+    {
+      "country": "SWZ",
+      "countryName": "SWZ",
+      "year": 2024,
+      "value": 3.078629056
+    },
+    {
+      "country": "SWZ",
+      "countryName": "SWZ",
+      "year": 2024,
+      "value": 4.21061119
+    },
+    {
+      "country": "SYC",
+      "countryName": "SYC",
+      "year": 2024,
+      "value": 0.971377823
+    },
+    {
+      "country": "SYC",
+      "countryName": "SYC",
+      "year": 2024,
+      "value": 0.773571504
+    },
+    {
+      "country": "SYC",
+      "countryName": "SYC",
+      "year": 2024,
+      "value": 1.158087779
+    },
+    {
+      "country": "SYR",
+      "countryName": "SYR",
+      "year": 2024,
+      "value": 2.199319785
+    },
+    {
+      "country": "SYR",
+      "countryName": "SYR",
+      "year": 2024,
+      "value": 1.988479801
+    },
+    {
+      "country": "SYR",
+      "countryName": "SYR",
+      "year": 2024,
+      "value": 2.400898512
+    },
+    {
+      "country": "TCA",
+      "countryName": "TCA",
+      "year": 2024,
+      "value": 0.504847152
+    },
+    {
+      "country": "TCA",
+      "countryName": "TCA",
+      "year": 2024,
+      "value": 0.445033663
+    },
+    {
+      "country": "TCA",
+      "countryName": "TCA",
+      "year": 2024,
+      "value": 0.565316052
+    },
+    {
+      "country": "TCD",
+      "countryName": "TCD",
+      "year": 2024,
+      "value": 10.702240106
+    },
+    {
+      "country": "TCD",
+      "countryName": "TCD",
+      "year": 2024,
+      "value": 10.499628273
+    },
+    {
+      "country": "TCD",
+      "countryName": "TCD",
+      "year": 2024,
+      "value": 10.899667971
+    },
+    {
+      "country": "TGO",
+      "countryName": "TGO",
+      "year": 2024,
+      "value": 5.584515165
+    },
+    {
+      "country": "TGO",
+      "countryName": "TGO",
+      "year": 2024,
+      "value": 5.281340814
+    },
+    {
+      "country": "TGO",
+      "countryName": "TGO",
+      "year": 2024,
+      "value": 5.875227643
+    },
+    {
+      "country": "THA",
+      "countryName": "THA",
+      "year": 2024,
+      "value": 1.640703331
+    },
+    {
+      "country": "THA",
+      "countryName": "THA",
+      "year": 2024,
+      "value": 1.344271545
+    },
+    {
+      "country": "THA",
+      "countryName": "THA",
+      "year": 2024,
+      "value": 1.91998265
+    },
+    {
+      "country": "TJK",
+      "countryName": "TJK",
+      "year": 2024,
+      "value": 0.874334428
+    },
+    {
+      "country": "TJK",
+      "countryName": "TJK",
+      "year": 2024,
+      "value": 0.74554467
+    },
+    {
+      "country": "TJK",
+      "countryName": "TJK",
+      "year": 2024,
+      "value": 0.99992063
+    },
+    {
+      "country": "TKM",
+      "countryName": "TKM",
+      "year": 2024,
+      "value": 1.818393286
+    },
+    {
+      "country": "TKM",
+      "countryName": "TKM",
+      "year": 2024,
+      "value": 1.472364795
+    },
+    {
+      "country": "TKM",
+      "countryName": "TKM",
+      "year": 2024,
+      "value": 2.149283663
+    },
+    {
+      "country": "TLS",
+      "countryName": "TLS",
+      "year": 2024,
+      "value": 5.159525069
+    },
+    {
+      "country": "TLS",
+      "countryName": "TLS",
+      "year": 2024,
+      "value": 4.620512495
+    },
+    {
+      "country": "TLS",
+      "countryName": "TLS",
+      "year": 2024,
+      "value": 5.684322852
+    },
+    {
+      "country": "TON",
+      "countryName": "TON",
+      "year": 2024,
+      "value": 1.072519213
+    },
+    {
+      "country": "TON",
+      "countryName": "TON",
+      "year": 2024,
+      "value": 0.859579406
+    },
+    {
+      "country": "TON",
+      "countryName": "TON",
+      "year": 2024,
+      "value": 1.272306109
+    },
+    {
+      "country": "TTO",
+      "countryName": "TTO",
+      "year": 2024,
+      "value": 1.004806014
+    },
+    {
+      "country": "TTO",
+      "countryName": "TTO",
+      "year": 2024,
+      "value": 0.888555115
+    },
+    {
+      "country": "TTO",
+      "countryName": "TTO",
+      "year": 2024,
+      "value": 1.116966776
+    },
+    {
+      "country": "TUN",
+      "countryName": "TUN",
+      "year": 2024,
+      "value": 1.369593984
+    },
+    {
+      "country": "TUN",
+      "countryName": "TUN",
+      "year": 2024,
+      "value": 1.185604097
+    },
+    {
+      "country": "TUN",
+      "countryName": "TUN",
+      "year": 2024,
+      "value": 1.543907564
+    },
+    {
+      "country": "TUR",
+      "countryName": "TUR",
+      "year": 2024,
+      "value": 0.904822752
+    },
+    {
+      "country": "TUR",
+      "countryName": "TUR",
+      "year": 2024,
+      "value": 0.787420228
+    },
+    {
+      "country": "TUR",
+      "countryName": "TUR",
+      "year": 2024,
+      "value": 1.018099638
+    },
+    {
+      "country": "TUV",
+      "countryName": "TUV",
+      "year": 2024,
+      "value": 2.227570718
+    },
+    {
+      "country": "TUV",
+      "countryName": "TUV",
+      "year": 2024,
+      "value": 1.81321446
+    },
+    {
+      "country": "TUV",
+      "countryName": "TUV",
+      "year": 2024,
+      "value": 2.604493188
+    },
+    {
+      "country": "TZA",
+      "countryName": "TZA",
+      "year": 2024,
+      "value": 8.222447383
+    },
+    {
+      "country": "TZA",
+      "countryName": "TZA",
+      "year": 2024,
+      "value": 7.997813696
+    },
+    {
+      "country": "TZA",
+      "countryName": "TZA",
+      "year": 2024,
+      "value": 8.442533031
+    },
+    {
+      "country": "UGA",
+      "countryName": "UGA",
+      "year": 2024,
+      "value": 6.756786263
+    },
+    {
+      "country": "UGA",
+      "countryName": "UGA",
+      "year": 2024,
+      "value": 6.329584607
+    },
+    {
+      "country": "UGA",
+      "countryName": "UGA",
+      "year": 2024,
+      "value": 7.176616781
+    },
+    {
+      "country": "UKR",
+      "countryName": "UKR",
+      "year": 2024,
+      "value": 0.799139647
+    },
+    {
+      "country": "UKR",
+      "countryName": "UKR",
+      "year": 2024,
+      "value": 0.738278933
+    },
+    {
+      "country": "UKR",
+      "countryName": "UKR",
+      "year": 2024,
+      "value": 0.856261638
+    },
+    {
+      "country": "UNICEF_EAPRO",
+      "countryName": "UNICEF_EAPRO",
+      "year": 2024,
+      "value": 1.334186604
+    },
+    {
+      "country": "UNICEF_EAPRO",
+      "countryName": "UNICEF_EAPRO",
+      "year": 2024,
+      "value": 1.107548839
+    },
+    {
+      "country": "UNICEF_EAPRO",
+      "countryName": "UNICEF_EAPRO",
+      "year": 2024,
+      "value": 1.539295687
+    },
+    {
+      "country": "UNICEF_ECARO",
+      "countryName": "UNICEF_ECARO",
+      "year": 2024,
+      "value": 1.281665408
+    },
+    {
+      "country": "UNICEF_ECARO",
+      "countryName": "UNICEF_ECARO",
+      "year": 2024,
+      "value": 1.078324124
+    },
+    {
+      "country": "UNICEF_ECARO",
+      "countryName": "UNICEF_ECARO",
+      "year": 2024,
+      "value": 1.472774062
+    },
+    {
+      "country": "UNICEF_ESARO",
+      "countryName": "UNICEF_ESARO",
+      "year": 2024,
+      "value": 6.003825635
+    },
+    {
+      "country": "UNICEF_ESARO",
+      "countryName": "UNICEF_ESARO",
+      "year": 2024,
+      "value": 5.547479993
+    },
+    {
+      "country": "UNICEF_ESARO",
+      "countryName": "UNICEF_ESARO",
+      "year": 2024,
+      "value": 6.45087113
+    },
+    {
+      "country": "UNICEF_LACRO",
+      "countryName": "UNICEF_LACRO",
+      "year": 2024,
+      "value": 1.295131003
+    },
+    {
+      "country": "UNICEF_LACRO",
+      "countryName": "UNICEF_LACRO",
+      "year": 2024,
+      "value": 1.147804745
+    },
+    {
+      "country": "UNICEF_LACRO",
+      "countryName": "UNICEF_LACRO",
+      "year": 2024,
+      "value": 1.435949356
+    },
+    {
+      "country": "UNICEF_MENARO",
+      "countryName": "UNICEF_MENARO",
+      "year": 2024,
+      "value": 3.029381286
+    },
+    {
+      "country": "UNICEF_MENARO",
+      "countryName": "UNICEF_MENARO",
+      "year": 2024,
+      "value": 2.812418779
+    },
+    {
+      "country": "UNICEF_MENARO",
+      "countryName": "UNICEF_MENARO",
+      "year": 2024,
+      "value": 3.230689127
+    },
+    {
+      "country": "UNICEF_ROSA",
+      "countryName": "UNICEF_ROSA",
+      "year": 2024,
+      "value": 2.241757171
+    },
+    {
+      "country": "UNICEF_ROSA",
+      "countryName": "UNICEF_ROSA",
+      "year": 2024,
+      "value": 2.027475917
+    },
+    {
+      "country": "UNICEF_ROSA",
+      "countryName": "UNICEF_ROSA",
+      "year": 2024,
+      "value": 2.440326055
+    },
+    {
+      "country": "UNICEF_WCARO",
+      "countryName": "UNICEF_WCARO",
+      "year": 2024,
+      "value": 10.875486743
+    },
+    {
+      "country": "UNICEF_WCARO",
+      "countryName": "UNICEF_WCARO",
+      "year": 2024,
+      "value": 10.234030731
+    },
+    {
+      "country": "UNICEF_WCARO",
+      "countryName": "UNICEF_WCARO",
+      "year": 2024,
+      "value": 11.494111092
+    },
+    {
+      "country": "UNICEFREGIONEAC",
+      "countryName": "UNICEFREGIONEAC",
+      "year": 2024,
+      "value": 0.789046472
+    },
+    {
+      "country": "UNICEFREGIONEAC",
+      "countryName": "UNICEFREGIONEAC",
+      "year": 2024,
+      "value": 0.67641275
+    },
+    {
+      "country": "UNICEFREGIONEAC",
+      "countryName": "UNICEFREGIONEAC",
+      "year": 2024,
+      "value": 0.894643595
+    },
+    {
+      "country": "UNICEFREGIONEAP",
+      "countryName": "UNICEFREGIONEAP",
+      "year": 2024,
+      "value": 1.279090127
+    },
+    {
+      "country": "UNICEFREGIONEAP",
+      "countryName": "UNICEFREGIONEAP",
+      "year": 2024,
+      "value": 1.062303938
+    },
+    {
+      "country": "UNICEFREGIONEAP",
+      "countryName": "UNICEFREGIONEAP",
+      "year": 2024,
+      "value": 1.475707717
+    },
+    {
+      "country": "UNICEFREGIONEECA",
+      "countryName": "UNICEFREGIONEECA",
+      "year": 2024,
+      "value": 1.13318398
+    },
+    {
+      "country": "UNICEFREGIONEECA",
+      "countryName": "UNICEFREGIONEECA",
+      "year": 2024,
+      "value": 0.954110018
+    },
+    {
+      "country": "UNICEFREGIONEECA",
+      "countryName": "UNICEFREGIONEECA",
+      "year": 2024,
+      "value": 1.301620117
+    },
+    {
+      "country": "UNICEFREGIONESA",
+      "countryName": "UNICEFREGIONESA",
+      "year": 2024,
+      "value": 6.202673064
+    },
+    {
+      "country": "UNICEFREGIONESA",
+      "countryName": "UNICEFREGIONESA",
+      "year": 2024,
+      "value": 5.764617382
+    },
+    {
+      "country": "UNICEFREGIONESA",
+      "countryName": "UNICEFREGIONESA",
+      "year": 2024,
+      "value": 6.630673631
+    },
+    {
+      "country": "UNICEFREGIONLAC",
+      "countryName": "UNICEFREGIONLAC",
+      "year": 2024,
+      "value": 1.29503001
+    },
+    {
+      "country": "UNICEFREGIONLAC",
+      "countryName": "UNICEFREGIONLAC",
+      "year": 2024,
+      "value": 1.147675619
+    },
+    {
+      "country": "UNICEFREGIONLAC",
+      "countryName": "UNICEFREGIONLAC",
+      "year": 2024,
+      "value": 1.435874934
+    },
+    {
+      "country": "UNICEFREGIONMENA",
+      "countryName": "UNICEFREGIONMENA",
+      "year": 2024,
+      "value": 2.2420853
+    },
+    {
+      "country": "UNICEFREGIONMENA",
+      "countryName": "UNICEFREGIONMENA",
+      "year": 2024,
+      "value": 2.022524271
+    },
+    {
+      "country": "UNICEFREGIONMENA",
+      "countryName": "UNICEFREGIONMENA",
+      "year": 2024,
+      "value": 2.449584162
+    },
+    {
+      "country": "UNICEFREGIONNA",
+      "countryName": "UNICEFREGIONNA",
+      "year": 2024,
+      "value": 0.605436081
+    },
+    {
+      "country": "UNICEFREGIONNA",
+      "countryName": "UNICEFREGIONNA",
+      "year": 2024,
+      "value": 0.546990649
+    },
+    {
+      "country": "UNICEFREGIONNA",
+      "countryName": "UNICEFREGIONNA",
+      "year": 2024,
+      "value": 0.66027684
+    },
+    {
+      "country": "UNICEFREGIONSA",
+      "countryName": "UNICEFREGIONSA",
+      "year": 2024,
+      "value": 2.241757171
+    },
+    {
+      "country": "UNICEFREGIONSA",
+      "countryName": "UNICEFREGIONSA",
+      "year": 2024,
+      "value": 2.027475917
+    },
+    {
+      "country": "UNICEFREGIONSA",
+      "countryName": "UNICEFREGIONSA",
+      "year": 2024,
+      "value": 2.440326055
+    },
+    {
+      "country": "UNICEFREGIONSSA",
+      "countryName": "UNICEFREGIONSSA",
+      "year": 2024,
+      "value": 8.578061786
+    },
+    {
+      "country": "UNICEFREGIONSSA",
+      "countryName": "UNICEFREGIONSSA",
+      "year": 2024,
+      "value": 8.035651824
+    },
+    {
+      "country": "UNICEFREGIONSSA",
+      "countryName": "UNICEFREGIONSSA",
+      "year": 2024,
+      "value": 9.106346285
+    },
+    {
+      "country": "UNICEFREGIONWCA",
+      "countryName": "UNICEFREGIONWCA",
+      "year": 2024,
+      "value": 10.875486743
+    },
+    {
+      "country": "UNICEFREGIONWCA",
+      "countryName": "UNICEFREGIONWCA",
+      "year": 2024,
+      "value": 10.234030731
+    },
+    {
+      "country": "UNICEFREGIONWCA",
+      "countryName": "UNICEFREGIONWCA",
+      "year": 2024,
+      "value": 11.494111092
+    },
+    {
+      "country": "UNICEFREGIONWE",
+      "countryName": "UNICEFREGIONWE",
+      "year": 2024,
+      "value": 0.375912204
+    },
+    {
+      "country": "UNICEFREGIONWE",
+      "countryName": "UNICEFREGIONWE",
+      "year": 2024,
+      "value": 0.343105317
+    },
+    {
+      "country": "UNICEFREGIONWE",
+      "countryName": "UNICEFREGIONWE",
+      "year": 2024,
+      "value": 0.406345316
+    },
+    {
+      "country": "UNSDG_AUSTRALIANEWZEALAND",
+      "countryName": "UNSDG_AUSTRALIANEWZEALAND",
+      "year": 2024,
+      "value": 0.375472447
+    },
+    {
+      "country": "UNSDG_AUSTRALIANEWZEALAND",
+      "countryName": "UNSDG_AUSTRALIANEWZEALAND",
+      "year": 2024,
+      "value": 0.325682155
+    },
+    {
+      "country": "UNSDG_AUSTRALIANEWZEALAND",
+      "countryName": "UNSDG_AUSTRALIANEWZEALAND",
+      "year": 2024,
+      "value": 0.420476164
+    },
+    {
+      "country": "UNSDG_CENTRALASIA",
+      "countryName": "UNSDG_CENTRALASIA",
+      "year": 2024,
+      "value": 1.944077185
+    },
+    {
+      "country": "UNSDG_CENTRALASIA",
+      "countryName": "UNSDG_CENTRALASIA",
+      "year": 2024,
+      "value": 1.592394016
+    },
+    {
+      "country": "UNSDG_CENTRALASIA",
+      "countryName": "UNSDG_CENTRALASIA",
+      "year": 2024,
+      "value": 2.276678394
+    },
+    {
+      "country": "UNSDG_CENTRALASIASOUTHERNASIA",
+      "countryName": "UNSDG_CENTRALASIASOUTHERNASIA",
+      "year": 2024,
+      "value": 2.20029559
+    },
+    {
+      "country": "UNSDG_CENTRALASIASOUTHERNASIA",
+      "countryName": "UNSDG_CENTRALASIASOUTHERNASIA",
+      "year": 2024,
+      "value": 1.979938319
+    },
+    {
+      "country": "UNSDG_CENTRALASIASOUTHERNASIA",
+      "countryName": "UNSDG_CENTRALASIASOUTHERNASIA",
+      "year": 2024,
+      "value": 2.404759732
+    },
+    {
+      "country": "UNSDG_EASTERNASIA",
+      "countryName": "UNSDG_EASTERNASIA",
+      "year": 2024,
+      "value": 0.820192407
+    },
+    {
+      "country": "UNSDG_EASTERNASIA",
+      "countryName": "UNSDG_EASTERNASIA",
+      "year": 2024,
+      "value": 0.65230206
+    },
+    {
+      "country": "UNSDG_EASTERNASIA",
+      "countryName": "UNSDG_EASTERNASIA",
+      "year": 2024,
+      "value": 0.968251465
+    },
+    {
+      "country": "UNSDG_EASTERNASIASOUTHEASTERNASIA",
+      "countryName": "UNSDG_EASTERNASIASOUTHEASTERNASIA",
+      "year": 2024,
+      "value": 1.264347766
+    },
+    {
+      "country": "UNSDG_EASTERNASIASOUTHEASTERNASIA",
+      "countryName": "UNSDG_EASTERNASIASOUTHEASTERNASIA",
+      "year": 2024,
+      "value": 1.048379292
+    },
+    {
+      "country": "UNSDG_EASTERNASIASOUTHEASTERNASIA",
+      "countryName": "UNSDG_EASTERNASIASOUTHEASTERNASIA",
+      "year": 2024,
+      "value": 1.4602075
+    },
+    {
+      "country": "UNSDG_EUROPE",
+      "countryName": "UNSDG_EUROPE",
+      "year": 2024,
+      "value": 0.498321561
+    },
+    {
+      "country": "UNSDG_EUROPE",
+      "countryName": "UNSDG_EUROPE",
+      "year": 2024,
+      "value": 0.442070965
+    },
+    {
+      "country": "UNSDG_EUROPE",
+      "countryName": "UNSDG_EUROPE",
+      "year": 2024,
+      "value": 0.550860276
+    },
+    {
+      "country": "UNSDG_EUROPENORTHERNAMR",
+      "countryName": "UNSDG_EUROPENORTHERNAMR",
+      "year": 2024,
+      "value": 0.537002423
+    },
+    {
+      "country": "UNSDG_EUROPENORTHERNAMR",
+      "countryName": "UNSDG_EUROPENORTHERNAMR",
+      "year": 2024,
+      "value": 0.480027918
+    },
+    {
+      "country": "UNSDG_EUROPENORTHERNAMR",
+      "countryName": "UNSDG_EUROPENORTHERNAMR",
+      "year": 2024,
+      "value": 0.590362267
+    },
+    {
+      "country": "UNSDG_LAC",
+      "countryName": "UNSDG_LAC",
+      "year": 2024,
+      "value": 1.29503001
+    },
+    {
+      "country": "UNSDG_LAC",
+      "countryName": "UNSDG_LAC",
+      "year": 2024,
+      "value": 1.147675619
+    },
+    {
+      "country": "UNSDG_LAC",
+      "countryName": "UNSDG_LAC",
+      "year": 2024,
+      "value": 1.435874934
+    },
+    {
+      "country": "UNSDG_LDC",
+      "countryName": "UNSDG_LDC",
+      "year": 2024,
+      "value": 6.834383005
+    },
+    {
+      "country": "UNSDG_LDC",
+      "countryName": "UNSDG_LDC",
+      "year": 2024,
+      "value": 6.390608979
+    },
+    {
+      "country": "UNSDG_LDC",
+      "countryName": "UNSDG_LDC",
+      "year": 2024,
+      "value": 7.264839716
+    },
+    {
+      "country": "UNSDG_LLDC",
+      "countryName": "UNSDG_LLDC",
+      "year": 2024,
+      "value": 5.872797311
+    },
+    {
+      "country": "UNSDG_LLDC",
+      "countryName": "UNSDG_LLDC",
+      "year": 2024,
+      "value": 5.387003805
+    },
+    {
+      "country": "UNSDG_LLDC",
+      "countryName": "UNSDG_LLDC",
+      "year": 2024,
+      "value": 6.345341092
+    },
+    {
+      "country": "UNSDG_NORTHAFR",
+      "countryName": "UNSDG_NORTHAFR",
+      "year": 2024,
+      "value": 3.151163382
+    },
+    {
+      "country": "UNSDG_NORTHAFR",
+      "countryName": "UNSDG_NORTHAFR",
+      "year": 2024,
+      "value": 2.923563055
+    },
+    {
+      "country": "UNSDG_NORTHAFR",
+      "countryName": "UNSDG_NORTHAFR",
+      "year": 2024,
+      "value": 3.363497622
+    },
+    {
+      "country": "UNSDG_NORTHERNAMR",
+      "countryName": "UNSDG_NORTHERNAMR",
+      "year": 2024,
+      "value": 0.605436081
+    },
+    {
+      "country": "UNSDG_NORTHERNAMR",
+      "countryName": "UNSDG_NORTHERNAMR",
+      "year": 2024,
+      "value": 0.546990649
+    },
+    {
+      "country": "UNSDG_NORTHERNAMR",
+      "countryName": "UNSDG_NORTHERNAMR",
+      "year": 2024,
+      "value": 0.66027684
+    },
+    {
+      "country": "UNSDG_OCEANIA",
+      "countryName": "UNSDG_OCEANIA",
+      "year": 2024,
+      "value": 1.93254745
+    },
+    {
+      "country": "UNSDG_OCEANIA",
+      "countryName": "UNSDG_OCEANIA",
+      "year": 2024,
+      "value": 1.667674474
+    },
+    {
+      "country": "UNSDG_OCEANIA",
+      "countryName": "UNSDG_OCEANIA",
+      "year": 2024,
+      "value": 2.173157784
+    },
+    {
+      "country": "UNSDG_OCEANIAexAUSNZL",
+      "countryName": "UNSDG_OCEANIAexAUSNZL",
+      "year": 2024,
+      "value": 3.900999518
+    },
+    {
+      "country": "UNSDG_OCEANIAexAUSNZL",
+      "countryName": "UNSDG_OCEANIAexAUSNZL",
+      "year": 2024,
+      "value": 3.380142769
+    },
+    {
+      "country": "UNSDG_OCEANIAexAUSNZL",
+      "countryName": "UNSDG_OCEANIAexAUSNZL",
+      "year": 2024,
+      "value": 4.382548665
+    },
+    {
+      "country": "UNSDG_SIDS",
+      "countryName": "UNSDG_SIDS",
+      "year": 2024,
+      "value": 3.110597769
+    },
+    {
+      "country": "UNSDG_SIDS",
+      "countryName": "UNSDG_SIDS",
+      "year": 2024,
+      "value": 2.799206357
+    },
+    {
+      "country": "UNSDG_SIDS",
+      "countryName": "UNSDG_SIDS",
+      "year": 2024,
+      "value": 3.399502441
+    },
+    {
+      "country": "UNSDG_SOUTHASIA",
+      "countryName": "UNSDG_SOUTHASIA",
+      "year": 2024,
+      "value": 2.212424447
+    },
+    {
+      "country": "UNSDG_SOUTHASIA",
+      "countryName": "UNSDG_SOUTHASIA",
+      "year": 2024,
+      "value": 1.998479065
+    },
+    {
+      "country": "UNSDG_SOUTHASIA",
+      "countryName": "UNSDG_SOUTHASIA",
+      "year": 2024,
+      "value": 2.410767494
+    },
+    {
+      "country": "UNSDG_SOUTHEASTERNASIA",
+      "countryName": "UNSDG_SOUTHEASTERNASIA",
+      "year": 2024,
+      "value": 2.008132124
+    },
+    {
+      "country": "UNSDG_SOUTHEASTERNASIA",
+      "countryName": "UNSDG_SOUTHEASTERNASIA",
+      "year": 2024,
+      "value": 1.6856832
+    },
+    {
+      "country": "UNSDG_SOUTHEASTERNASIA",
+      "countryName": "UNSDG_SOUTHEASTERNASIA",
+      "year": 2024,
+      "value": 2.314819365
+    },
+    {
+      "country": "UNSDG_SUBSAHARANAFRICA",
+      "countryName": "UNSDG_SUBSAHARANAFRICA",
+      "year": 2024,
+      "value": 8.578863133
+    },
+    {
+      "country": "UNSDG_SUBSAHARANAFRICA",
+      "countryName": "UNSDG_SUBSAHARANAFRICA",
+      "year": 2024,
+      "value": 8.023161976
+    },
+    {
+      "country": "UNSDG_SUBSAHARANAFRICA",
+      "countryName": "UNSDG_SUBSAHARANAFRICA",
+      "year": 2024,
+      "value": 9.120124238
+    },
+    {
+      "country": "UNSDG_WESTERNASIA",
+      "countryName": "UNSDG_WESTERNASIA",
+      "year": 2024,
+      "value": 2.634006635
+    },
+    {
+      "country": "UNSDG_WESTERNASIA",
+      "countryName": "UNSDG_WESTERNASIA",
+      "year": 2024,
+      "value": 2.452734855
+    },
+    {
+      "country": "UNSDG_WESTERNASIA",
+      "countryName": "UNSDG_WESTERNASIA",
+      "year": 2024,
+      "value": 2.803846611
+    },
+    {
+      "country": "UNSDG_WESTERNASIANORTHERNAFR",
+      "countryName": "UNSDG_WESTERNASIANORTHERNAFR",
+      "year": 2024,
+      "value": 2.897706748
+    },
+    {
+      "country": "UNSDG_WESTERNASIANORTHERNAFR",
+      "countryName": "UNSDG_WESTERNASIANORTHERNAFR",
+      "year": 2024,
+      "value": 2.69287915
+    },
+    {
+      "country": "UNSDG_WESTERNASIANORTHERNAFR",
+      "countryName": "UNSDG_WESTERNASIANORTHERNAFR",
+      "year": 2024,
+      "value": 3.088748083
+    },
+    {
+      "country": "URY",
+      "countryName": "URY",
+      "year": 2024,
+      "value": 0.633898654
+    },
+    {
+      "country": "URY",
+      "countryName": "URY",
+      "year": 2024,
+      "value": 0.60252815
+    },
+    {
+      "country": "URY",
+      "countryName": "URY",
+      "year": 2024,
+      "value": 0.66360992
+    },
+    {
+      "country": "USA",
+      "countryName": "USA",
+      "year": 2024,
+      "value": 0.620477
+    },
+    {
+      "country": "USA",
+      "countryName": "USA",
+      "year": 2024,
+      "value": 0.559000452
+    },
+    {
+      "country": "USA",
+      "countryName": "USA",
+      "year": 2024,
+      "value": 0.678974925
+    },
+    {
+      "country": "UZB",
+      "countryName": "UZB",
+      "year": 2024,
+      "value": 2.90209718
+    },
+    {
+      "country": "UZB",
+      "countryName": "UZB",
+      "year": 2024,
+      "value": 2.419120272
+    },
+    {
+      "country": "UZB",
+      "countryName": "UZB",
+      "year": 2024,
+      "value": 3.349688228
+    },
+    {
+      "country": "VCT",
+      "countryName": "VCT",
+      "year": 2024,
+      "value": 1.072639786
+    },
+    {
+      "country": "VCT",
+      "countryName": "VCT",
+      "year": 2024,
+      "value": 0.816616707
+    },
+    {
+      "country": "VCT",
+      "countryName": "VCT",
+      "year": 2024,
+      "value": 1.321076515
+    },
+    {
+      "country": "VEN",
+      "countryName": "VEN",
+      "year": 2024,
+      "value": 1.323466245
+    },
+    {
+      "country": "VEN",
+      "countryName": "VEN",
+      "year": 2024,
+      "value": 1.126950592
+    },
+    {
+      "country": "VEN",
+      "countryName": "VEN",
+      "year": 2024,
+      "value": 1.509217193
+    },
+    {
+      "country": "VGB",
+      "countryName": "VGB",
+      "year": 2024,
+      "value": 1.104588702
+    },
+    {
+      "country": "VGB",
+      "countryName": "VGB",
+      "year": 2024,
+      "value": 0.920945093
+    },
+    {
+      "country": "VGB",
+      "countryName": "VGB",
+      "year": 2024,
+      "value": 1.281595055
+    },
+    {
+      "country": "VNM",
+      "countryName": "VNM",
+      "year": 2024,
+      "value": 0.958225066
+    },
+    {
+      "country": "VNM",
+      "countryName": "VNM",
+      "year": 2024,
+      "value": 0.733855294
+    },
+    {
+      "country": "VNM",
+      "countryName": "VNM",
+      "year": 2024,
+      "value": 1.169797923
+    },
+    {
+      "country": "VUT",
+      "countryName": "VUT",
+      "year": 2024,
+      "value": 2.008989764
+    },
+    {
+      "country": "VUT",
+      "countryName": "VUT",
+      "year": 2024,
+      "value": 1.646267059
+    },
+    {
+      "country": "VUT",
+      "countryName": "VUT",
+      "year": 2024,
+      "value": 2.350356524
+    },
+    {
+      "country": "WB_HI",
+      "countryName": "WB_HI",
+      "year": 2024,
+      "value": 0.533354408
+    },
+    {
+      "country": "WB_HI",
+      "countryName": "WB_HI",
+      "year": 2024,
+      "value": 0.475091274
+    },
+    {
+      "country": "WB_HI",
+      "countryName": "WB_HI",
+      "year": 2024,
+      "value": 0.58823808
+    },
+    {
+      "country": "WB_LI",
+      "countryName": "WB_LI",
+      "year": 2024,
+      "value": 8.338841678
+    },
+    {
+      "country": "WB_LI",
+      "countryName": "WB_LI",
+      "year": 2024,
+      "value": 7.906634643
+    },
+    {
+      "country": "WB_LI",
+      "countryName": "WB_LI",
+      "year": 2024,
+      "value": 8.755126819
+    },
+    {
+      "country": "WB_LMI",
+      "countryName": "WB_LMI",
+      "year": 2024,
+      "value": 4.04767362
+    },
+    {
+      "country": "WB_LMI",
+      "countryName": "WB_LMI",
+      "year": 2024,
+      "value": 3.755597048
+    },
+    {
+      "country": "WB_LMI",
+      "countryName": "WB_LMI",
+      "year": 2024,
+      "value": 4.324410635
+    },
+    {
+      "country": "WB_UMI",
+      "countryName": "WB_UMI",
+      "year": 2024,
+      "value": 1.274949336
+    },
+    {
+      "country": "WB_UMI",
+      "countryName": "WB_UMI",
+      "year": 2024,
+      "value": 1.074832015
+    },
+    {
+      "country": "WB_UMI",
+      "countryName": "WB_UMI",
+      "year": 2024,
+      "value": 1.458904118
+    },
+    {
+      "country": "WPR",
+      "countryName": "WPR",
+      "year": 2024,
+      "value": 1.238282746
+    },
+    {
+      "country": "WPR",
+      "countryName": "WPR",
+      "year": 2024,
+      "value": 1.028948897
+    },
+    {
+      "country": "WPR",
+      "countryName": "WPR",
+      "year": 2024,
+      "value": 1.427636569
+    },
+    {
+      "country": "WSM",
+      "countryName": "WSM",
+      "year": 2024,
+      "value": 1.054220226
+    },
+    {
+      "country": "WSM",
+      "countryName": "WSM",
+      "year": 2024,
+      "value": 0.910433675
+    },
+    {
+      "country": "WSM",
+      "countryName": "WSM",
+      "year": 2024,
+      "value": 1.189752328
+    },
+    {
+      "country": "XKX",
+      "countryName": "XKX",
+      "year": 2024,
+      "value": 0.93587525
+    },
+    {
+      "country": "XKX",
+      "countryName": "XKX",
+      "year": 2024,
+      "value": 0.782542152
+    },
+    {
+      "country": "XKX",
+      "countryName": "XKX",
+      "year": 2024,
+      "value": 1.074531855
+    },
+    {
+      "country": "YEM",
+      "countryName": "YEM",
+      "year": 2024,
+      "value": 4.349979639
+    },
+    {
+      "country": "YEM",
+      "countryName": "YEM",
+      "year": 2024,
+      "value": 3.79262656
+    },
+    {
+      "country": "YEM",
+      "countryName": "YEM",
+      "year": 2024,
+      "value": 4.880694467
+    },
+    {
+      "country": "ZAF",
+      "countryName": "ZAF",
+      "year": 2024,
+      "value": 2.404331727
+    },
+    {
+      "country": "ZAF",
+      "countryName": "ZAF",
+      "year": 2024,
+      "value": 2.060590792
+    },
+    {
+      "country": "ZAF",
+      "countryName": "ZAF",
+      "year": 2024,
+      "value": 2.746340903
+    },
+    {
+      "country": "ZMB",
+      "countryName": "ZMB",
+      "year": 2024,
+      "value": 5.813704877
+    },
+    {
+      "country": "ZMB",
+      "countryName": "ZMB",
+      "year": 2024,
+      "value": 5.168002108
+    },
+    {
+      "country": "ZMB",
+      "countryName": "ZMB",
+      "year": 2024,
+      "value": 6.459495547
+    },
+    {
+      "country": "ZWE",
+      "countryName": "ZWE",
+      "year": 2024,
+      "value": 3.982921709
+    },
+    {
+      "country": "ZWE",
+      "countryName": "ZWE",
+      "year": 2024,
+      "value": 3.521165351
+    },
+    {
+      "country": "ZWE",
+      "countryName": "ZWE",
+      "year": 2024,
+      "value": 4.438139846
+    }
+  ]
+}
