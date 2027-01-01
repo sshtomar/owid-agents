@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+  .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 24px; max-width: 520px; line-height: 1.5; }
+  .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 20px; letter-spacing: 0.3px; text-transform: uppercase; }
+  svg text { font-family: 'Inter', sans-serif; }
+  .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; z-index: 10; }
+</style></head><body>
+<h1>Child Mortality at Ages 5–9: A 165-fold gap (2024)</h1>
+<p class="subtitle">Deaths per 1,000 children aged 5. Niger and Somalia lose 14–18 children per 1,000; Iceland and Norway lose fewer than 0.3. Many of these deaths are preventable through nutrition, clean water, and primary care.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: WHO Global Health Observatory WHOSIS_000016 — Mortality Rate, Ages 5–9 Years</p>
+<script>
+const data = [
+  {"n":"Niger","v":17.82},{"n":"Somalia","v":14.09},{"n":"Sierra Leone","v":13.71},
+  {"n":"Nigeria","v":13.47},{"n":"South Sudan","v":13.45},{"n":"Madagascar","v":11.63},
+  {"n":"Cameroon","v":10.92},{"n":"Guinea","v":10.75},{"n":"Chad","v":10.7},
+  {"n":"Mali","v":10.24},{"n":"DR Congo","v":9.92},{"n":"Tanzania","v":8.22},
+  {"n":"Uganda","v":6.76},{"n":"Angola","v":6.57},{"n":"Malawi","v":6.17},
+  {"n":"Zambia","v":5.81},{"n":"Ghana","v":5.41},{"n":"Haiti","v":5.08},
+  {"n":"Ethiopia","v":4.22},{"n":"Pakistan","v":3.01},
+  {"n":"Indonesia","v":2.5},{"n":"South Africa","v":2.4},
+  {"n":"Bangladesh","v":2.38},{"n":"Kenya","v":2.36},{"n":"India","v":1.9},
+  {"n":"Egypt","v":1.69},{"n":"Brazil","v":1.2},{"n":"China","v":0.83},
+  {"n":"United States","v":0.62},{"n":"Germany","v":0.43},
+  {"n":"South Korea","v":0.4},{"n":"Japan","v":0.37},
+  {"n":"UK","v":0.34},{"n":"Sweden","v":0.32},{"n":"Norway","v":0.29},{"n":"Iceland","v":0.17}
+];
+
+const W = 680, ROW = 14, PAD_LEFT = 115, PAD_RIGHT = 50, PAD_TOP = 30, PAD_BOTTOM = 20;
+const H = PAD_TOP + data.length * ROW + PAD_BOTTOM;
+const maxV = 19;
+const barW = W - PAD_LEFT - PAD_RIGHT;
+const xScale = v => PAD_LEFT + v / maxV * barW;
+
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+
+function mkEl(tag, attrs) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+function colorForVal(v) {
+  if (v > 10) return "#EA5E33";
+  if (v > 5)  return "#F29A44";
+  if (v > 1)  return "#F5D38A";
+  return "#A6C4A2";
+}
+
+// Grid lines
+[0, 5, 10, 15].forEach(v => {
+  const x = xScale(v);
+  svg.appendChild(mkEl("line", { x1: x, y1: PAD_TOP - 8, x2: x, y2: H - PAD_BOTTOM, stroke: "#E2E0D5", "stroke-width": "0.5" }));
+  const t = mkEl("text", { x, y: PAD_TOP - 11, "text-anchor": "middle", "font-size": "8", fill: "#9A9890", "font-family": "'JetBrains Mono', monospace" });
+  t.textContent = v;
+  svg.appendChild(t);
+});
+// Axis label
+const axLabel = mkEl("text", { x: PAD_LEFT + barW / 2, y: 10, "text-anchor": "middle", "font-size": "8", fill: "#7A786F", "font-family": "'JetBrains Mono', monospace" });
+axLabel.textContent = "DEATHS PER 1,000 CHILDREN AGED 5 (2024)";
+svg.appendChild(axLabel);
+
+const rows = [];
+data.forEach((d, i) => {
+  const y = PAD_TOP + i * ROW;
+  const col = colorForVal(d.v);
+  const bw = xScale(d.v) - PAD_LEFT;
+  const g = mkEl("g", {});
+
+  // Background hover rect
+  const bg = mkEl("rect", { x: 0, y: y, width: W, height: ROW, fill: "transparent" });
+  bg.style.cursor = "pointer";
+  g.appendChild(bg);
+
+  // Country label
+  const lbl = mkEl("text", { x: PAD_LEFT - 5, y: y + ROW * 0.68, "text-anchor": "end", "font-size": "9.5", fill: "#2B2A27" });
+  lbl.textContent = d.n;
+  g.appendChild(lbl);
+
+  // Bar
+  const bar = mkEl("rect", { x: PAD_LEFT, y: y + 2, width: Math.max(bw, 1), height: ROW - 4, fill: col, rx: "1" });
+  g.appendChild(bar);
+
+  // Value label
+  const vLabel = mkEl("text", { x: xScale(d.v) + 4, y: y + ROW * 0.68, "font-size": "9", fill: "#7A786F", "font-family": "'JetBrains Mono', monospace" });
+  vLabel.textContent = d.v.toFixed(1);
+  g.appendChild(vLabel);
+
+  svg.appendChild(g);
+  rows.push({ g, bar, lbl, vLabel, d });
+});
+
+document.getElementById("chart").appendChild(svg);
+
+const tip = document.getElementById("tip");
+let activeIdx = -1;
+
+function highlight(idx) {
+  if (idx === activeIdx) return;
+  activeIdx = idx;
+  rows.forEach((row, i) => {
+    if (idx === -1) {
+      row.bar.setAttribute("opacity", "0.85");
+      row.lbl.setAttribute("fill", "#2B2A27");
+    } else if (i === idx) {
+      row.bar.setAttribute("opacity", "1");
+      row.lbl.setAttribute("font-weight", "600");
+      row.lbl.setAttribute("fill", "#2B2A27");
+    } else {
+      row.bar.setAttribute("opacity", "0.2");
+      row.lbl.setAttribute("fill", "#9A9890");
+      row.lbl.setAttribute("font-weight", "400");
+    }
+  });
+}
+
+svg.addEventListener("mousemove", e => {
+  const rect = svg.getBoundingClientRect();
+  const sy = (e.clientY - rect.top) / rect.height * H;
+  const idx = Math.floor((sy - PAD_TOP) / ROW);
+  if (idx >= 0 && idx < data.length) {
+    highlight(idx);
+    const d = data[idx];
+    tip.textContent = `${d.n}: ${d.v.toFixed(2)} deaths per 1,000 children aged 5`;
+    tip.style.opacity = "1";
+    tip.style.left = (e.clientX + 12) + "px";
+    tip.style.top = (e.clientY - 20) + "px";
+  } else {
+    highlight(-1);
+    tip.style.opacity = "0";
+  }
+});
+svg.addEventListener("mouseleave", () => { highlight(-1); tip.style.opacity = "0"; });
+</script>
+</body></html>
