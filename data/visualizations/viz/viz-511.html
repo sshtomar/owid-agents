@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+    body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+    h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+    .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 20px; max-width: 600px; line-height: 1.5; }
+    .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 12px; letter-spacing: 0.3px; text-transform: uppercase; }
+    .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.12s; z-index: 10; }
+  </style>
+</head>
+<body>
+<h1>Diverging Fortunes: GDP per Capita, 1990–2024</h1>
+<p class="subtitle">GDP per capita in constant 2021 purchasing-power-adjusted dollars. China grew 14x; Japan barely moved. Log scale shows proportional gains — a doubling looks the same at any income level.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank NY.GDP.PCAP.PP.KD</p>
+<script>
+// Data from notebook viz-511.py — do not modify
+const data = [{"n":"China","pts":[{"y":1990,"v":1667},{"y":1991,"v":1798},{"y":1992,"v":2030},{"y":1993,"v":2287},{"y":1994,"v":2557},{"y":1995,"v":2808},{"y":1996,"v":3056},{"y":1997,"v":3306},{"y":1998,"v":3534},{"y":1999,"v":3774},{"y":2000,"v":4066},{"y":2001,"v":4372},{"y":2002,"v":4744},{"y":2003,"v":5192},{"y":2004,"v":5684},{"y":2005,"v":6298},{"y":2006,"v":7057},{"y":2007,"v":8014},{"y":2008,"v":8744},{"y":2009,"v":9519},{"y":2010,"v":10476},{"y":2011,"v":11405},{"y":2012,"v":12218},{"y":2013,"v":13081},{"y":2014,"v":13969},{"y":2015,"v":14857},{"y":2016,"v":15773},{"y":2017,"v":16758},{"y":2018,"v":17807},{"y":2019,"v":18821},{"y":2020,"v":19215},{"y":2021,"v":20843},{"y":2022,"v":21499},{"y":2023,"v":22687},{"y":2024,"v":23841}]},{"n":"Korea, Rep.","pts":[{"y":1990,"v":14378},{"y":1991,"v":15785},{"y":1992,"v":16614},{"y":1993,"v":17596},{"y":1994,"v":19053},{"y":1995,"v":20698},{"y":1996,"v":22140},{"y":1997,"v":23311},{"y":1998,"v":22001},{"y":1999,"v":24383},{"y":2000,"v":26405},{"y":2001,"v":27441},{"y":2002,"v":29396},{"y":2003,"v":30143},{"y":2004,"v":31580},{"y":2005,"v":32887},{"y":2006,"v":34430},{"y":2007,"v":36258},{"y":2008,"v":37065},{"y":2009,"v":37177},{"y":2010,"v":39575},{"y":2011,"v":40720},{"y":2012,"v":41538},{"y":2013,"v":42711},{"y":2014,"v":43808},{"y":2015,"v":44850},{"y":2016,"v":46089},{"y":2017,"v":47537},{"y":2018,"v":48835},{"y":2019,"v":49792},{"y":2020,"v":49375},{"y":2021,"v":51760},{"y":2022,"v":53366},{"y":2023,"v":54115},{"y":2024,"v":55261}]},{"n":"India","pts":[{"y":1990,"v":2140},{"y":1991,"v":2116},{"y":1992,"v":2185},{"y":1993,"v":2241},{"y":1994,"v":2342},{"y":1995,"v":2469},{"y":1996,"v":2603},{"y":1997,"v":2656},{"y":1998,"v":2766},{"y":1999,"v":2954},{"y":2000,"v":3010},{"y":2001,"v":3097},{"y":2002,"v":3157},{"y":2003,"v":3347},{"y":2004,"v":3551},{"y":2005,"v":3770},{"y":2006,"v":4011},{"y":2007,"v":4254},{"y":2008,"v":4322},{"y":2009,"v":4595},{"y":2010,"v":4914},{"y":2011,"v":5099},{"y":2012,"v":5304},{"y":2013,"v":5567},{"y":2014,"v":5905},{"y":2015,"v":6302},{"y":2016,"v":6741},{"y":2017,"v":7116},{"y":2018,"v":7493},{"y":2019,"v":7702},{"y":2020,"v":7187},{"y":2021,"v":7819},{"y":2022,"v":8366},{"y":2023,"v":8900},{"y":2024,"v":9456}]},{"n":"Indonesia","pts":[{"y":1990,"v":4873},{"y":1991,"v":5118},{"y":1992,"v":5357},{"y":1993,"v":5609},{"y":1994,"v":5931},{"y":1995,"v":6313},{"y":1996,"v":6695},{"y":1997,"v":6897},{"y":1998,"v":5898},{"y":1999,"v":5856},{"y":2000,"v":6056},{"y":2001,"v":6191},{"y":2002,"v":6382},{"y":2003,"v":6599},{"y":2004,"v":6844},{"y":2005,"v":7141},{"y":2006,"v":7434},{"y":2007,"v":7802},{"y":2008,"v":8165},{"y":2009,"v":8435},{"y":2010,"v":8848},{"y":2011,"v":9275},{"y":2012,"v":9709},{"y":2013,"v":10122},{"y":2014,"v":10504},{"y":2015,"v":10894},{"y":2016,"v":11320},{"y":2017,"v":11773},{"y":2018,"v":12262},{"y":2019,"v":12758},{"y":2020,"v":12389},{"y":2021,"v":12757},{"y":2022,"v":13334},{"y":2023,"v":13890},{"y":2024,"v":14471}]},{"n":"Ireland","pts":[{"y":1990,"v":29485},{"y":1991,"v":29882},{"y":1992,"v":30671},{"y":1993,"v":31340},{"y":1994,"v":33013},{"y":1995,"v":36009},{"y":1996,"v":38361},{"y":1997,"v":42164},{"y":1998,"v":45385},{"y":1999,"v":49601},{"y":2000,"v":53547},{"y":2001,"v":55498},{"y":2002,"v":57789},{"y":2003,"v":58569},{"y":2004,"v":61366},{"y":2005,"v":63495},{"y":2006,"v":64880},{"y":2007,"v":66391},{"y":2008,"v":62134},{"y":2009,"v":58373},{"y":2010,"v":59036},{"y":2011,"v":59724},{"y":2012,"v":59233},{"y":2013,"v":60213},{"y":2014,"v":65392},{"y":2015,"v":80744},{"y":2016,"v":80687},{"y":2017,"v":87651},{"y":2018,"v":93026},{"y":2019,"v":96118},{"y":2020,"v":101538},{"y":2021,"v":116709},{"y":2022,"v":123754},{"y":2023,"v":117440},{"y":2024,"v":119789}]},{"n":"Ethiopia","pts":[{"y":1990,"v":874},{"y":1991,"v":778},{"y":1992,"v":681},{"y":1993,"v":744},{"y":1994,"v":741},{"y":1995,"v":760},{"y":1996,"v":827},{"y":1997,"v":826},{"y":1998,"v":773},{"y":1999,"v":788},{"y":2000,"v":810},{"y":2001,"v":851},{"y":2002,"v":838},{"y":2003,"v":796},{"y":2004,"v":877},{"y":2005,"v":952},{"y":2006,"v":1025},{"y":2007,"v":1109},{"y":2008,"v":1194},{"y":2009,"v":1262},{"y":2010,"v":1381},{"y":2011,"v":1493},{"y":2012,"v":1577},{"y":2013,"v":1697},{"y":2014,"v":1821},{"y":2015,"v":1957},{"y":2016,"v":2085},{"y":2017,"v":2223},{"y":2018,"v":2311},{"y":2019,"v":2438},{"y":2020,"v":2517},{"y":2021,"v":2588},{"y":2022,"v":2656},{"y":2023,"v":2758},{"y":2024,"v":2892}]},{"n":"Bangladesh","pts":[{"y":1990,"v":2070},{"y":1991,"v":2101},{"y":1992,"v":2174},{"y":1993,"v":2235},{"y":1994,"v":2279},{"y":1995,"v":2352},{"y":1996,"v":2414},{"y":1997,"v":2476},{"y":1998,"v":2555},{"y":1999,"v":2624},{"y":2000,"v":2713},{"y":2001,"v":2804},{"y":2002,"v":2866},{"y":2003,"v":2959},{"y":2004,"v":3072},{"y":2005,"v":3232},{"y":2006,"v":3407},{"y":2007,"v":3609},{"y":2008,"v":3788},{"y":2009,"v":3942},{"y":2010,"v":4125},{"y":2011,"v":4352},{"y":2012,"v":4592},{"y":2013,"v":4823},{"y":2014,"v":5069},{"y":2015,"v":5353},{"y":2016,"v":5683},{"y":2017,"v":6006},{"y":2018,"v":6393},{"y":2019,"v":6838},{"y":2020,"v":7015},{"y":2021,"v":7441},{"y":2022,"v":7888},{"y":2023,"v":8242},{"y":2024,"v":8487}]},{"n":"Japan","pts":[{"y":1990,"v":36138},{"y":1991,"v":37226},{"y":1992,"v":37403},{"y":1993,"v":37089},{"y":1994,"v":37353},{"y":1995,"v":38138},{"y":1996,"v":39222},{"y":1997,"v":39662},{"y":1998,"v":38853},{"y":1999,"v":38647},{"y":2000,"v":39732},{"y":2001,"v":39749},{"y":2002,"v":39690},{"y":2003,"v":40152},{"y":2004,"v":40987},{"y":2005,"v":41740},{"y":2006,"v":42359},{"y":2007,"v":43042},{"y":2008,"v":42519},{"y":2009,"v":40000},{"y":2010,"v":41647},{"y":2011,"v":41641},{"y":2012,"v":42395},{"y":2013,"v":43304},{"y":2014,"v":43754},{"y":2015,"v":44589},{"y":2016,"v":44927},{"y":2017,"v":45693},{"y":2018,"v":46133},{"y":2019,"v":46055},{"y":2020,"v":44213},{"y":2021,"v":45999},{"y":2022,"v":46819},{"y":2023,"v":47387},{"y":2024,"v":47480}]},{"n":"Germany","pts":[{"y":1990,"v":42362},{"y":1991,"v":44202},{"y":1992,"v":44751},{"y":1993,"v":44022},{"y":1994,"v":45012},{"y":1995,"v":45560},{"y":1996,"v":45897},{"y":1997,"v":46680},{"y":1998,"v":47653},{"y":1999,"v":48638},{"y":2000,"v":49967},{"y":2001,"v":50700},{"y":2002,"v":50498},{"y":2003,"v":50201},{"y":2004,"v":50800},{"y":2005,"v":51276},{"y":2006,"v":53315},{"y":2007,"v":54929},{"y":2008,"v":55526},{"y":2009,"v":52575},{"y":2010,"v":54837},{"y":2011,"v":57972},{"y":2012,"v":58153},{"y":2013,"v":58264},{"y":2014,"v":59319},{"y":2015,"v":59854},{"y":2016,"v":60729},{"y":2017,"v":62257},{"y":2018,"v":62838},{"y":2019,"v":63378},{"y":2020,"v":60774},{"y":2021,"v":63154},{"y":2022,"v":64346},{"y":2023,"v":63613},{"y":2024,"v":63438}]},{"n":"Brazil","pts":[{"y":1990,"v":12633},{"y":1991,"v":12547},{"y":1992,"v":12272},{"y":1993,"v":12669},{"y":1994,"v":13203},{"y":1995,"v":13550},{"y":1996,"v":13642},{"y":1997,"v":13897},{"y":1998,"v":13738},{"y":1999,"v":13602},{"y":2000,"v":14005},{"y":2001,"v":14016},{"y":2002,"v":14266},{"y":2003,"v":14259},{"y":2004,"v":14911},{"y":2005,"v":15221},{"y":2006,"v":15657},{"y":2007,"v":16441},{"y":2008,"v":17113},{"y":2009,"v":16939},{"y":2010,"v":18062},{"y":2011,"v":18628},{"y":2012,"v":18832},{"y":2013,"v":19242},{"y":2014,"v":19183},{"y":2015,"v":18357},{"y":2016,"v":17621},{"y":2017,"v":17724},{"y":2018,"v":17918},{"y":2019,"v":18019},{"y":2020,"v":17328},{"y":2021,"v":18076},{"y":2022,"v":18554},{"y":2023,"v":19080},{"y":2024,"v":19652}]},{"n":"Ghana","pts":[{"y":1990,"v":2786},{"y":1991,"v":2860},{"y":1992,"v":2898},{"y":1993,"v":2964},{"y":1994,"v":2989},{"y":1995,"v":3040},{"y":1996,"v":3106},{"y":1997,"v":3160},{"y":1998,"v":3229},{"y":1999,"v":3290},{"y":2000,"v":3327},{"y":2001,"v":3370},{"y":2002,"v":3426},{"y":2003,"v":3508},{"y":2004,"v":3607},{"y":2005,"v":3721},{"y":2006,"v":3858},{"y":2007,"v":3923},{"y":2008,"v":4175},{"y":2009,"v":4269},{"y":2010,"v":4496},{"y":2011,"v":5005},{"y":2012,"v":5340},{"y":2013,"v":5594},{"y":2014,"v":5619},{"y":2015,"v":5607},{"y":2016,"v":5666},{"y":2017,"v":5994},{"y":2018,"v":6235},{"y":2019,"v":6508},{"y":2020,"v":6413},{"y":2021,"v":6608},{"y":2022,"v":6728},{"y":2023,"v":6809},{"y":2024,"v":7073}]},{"n":"Iran, Islamic Rep.","pts":[{"y":1990,"v":9813},{"y":1991,"v":10764},{"y":1992,"v":10901},{"y":1993,"v":10703},{"y":1994,"v":10501},{"y":1995,"v":10635},{"y":1996,"v":11189},{"y":1997,"v":11281},{"y":1998,"v":11341},{"y":1999,"v":11535},{"y":2000,"v":11830},{"y":2001,"v":11883},{"y":2002,"v":12728},{"y":2003,"v":13646},{"y":2004,"v":13806},{"y":2005,"v":13975},{"y":2006,"v":14341},{"y":2007,"v":15244},{"y":2008,"v":15094},{"y":2009,"v":15051},{"y":2010,"v":15715},{"y":2011,"v":15948},{"y":2012,"v":15159},{"y":2013,"v":14735},{"y":2014,"v":15263},{"y":2015,"v":14842},{"y":2016,"v":15920},{"y":2017,"v":16168},{"y":2018,"v":15365},{"y":2019,"v":14841},{"y":2020,"v":15382},{"y":2021,"v":15884},{"y":2022,"v":16378},{"y":2023,"v":17045},{"y":2024,"v":17495}]}];
+
+const W = 820, H = 480;
+const margin = { top: 30, right: 150, bottom: 36, left: 72 };
+const innerW = W - margin.left - margin.right;
+const innerH = H - margin.top - margin.bottom;
+
+const yearMin = 1990, yearMax = 2024;
+const logMin = Math.log10(600), logMax = Math.log10(130000);
+
+const xScale = yr => margin.left + (yr - yearMin) / (yearMax - yearMin) * innerW;
+const yScale = v => margin.top + (logMax - Math.log10(Math.max(v, 1))) / (logMax - logMin) * innerH;
+
+// Color by 2024/1990 growth multiple
+function colorForGrowth(series) {
+  const v0 = series.pts[0].v;
+  const v1 = series.pts[series.pts.length - 1].v;
+  const mult = v1 / v0;
+  if (mult > 10) return "#EA5E33";
+  if (mult > 4) return "#F29A44";
+  if (mult > 2.5) return "#8BAD72";
+  return "#6B9FBF";
+}
+
+const mkEl = (tag, attrs) => {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+};
+
+const svg = mkEl("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%" });
+svg.style.maxWidth = W + "px";
+
+// Y-axis grid lines at log ticks
+const yticks = [1000, 2000, 5000, 10000, 20000, 50000, 100000];
+yticks.forEach(t => {
+  const y = yScale(t);
+  svg.appendChild(mkEl("line", { x1: margin.left, y1: y, x2: W - margin.right, y2: y,
+    stroke: "#E2E0D9", "stroke-width": "0.5" }));
+  const lab = document.createElementNS("http://www.w3.org/2000/svg", "text");
+  lab.setAttribute("x", margin.left - 6); lab.setAttribute("y", y + 3.5);
+  lab.setAttribute("text-anchor", "end"); lab.setAttribute("font-size", "9");
+  lab.setAttribute("fill", "#9A9891"); lab.setAttribute("font-family", "'JetBrains Mono', monospace");
+  lab.textContent = t >= 1000 ? `$${t/1000}k` : `$${t}`;
+  svg.appendChild(lab);
+});
+
+// X-axis ticks
+[1990, 2000, 2010, 2020, 2024].forEach(yr => {
+  const x = xScale(yr);
+  svg.appendChild(mkEl("line", { x1: x, y1: margin.top, x2: x, y2: H - margin.bottom,
+    stroke: "#E2E0D9", "stroke-width": "0.5", "stroke-dasharray": "3,3" }));
+  const lab = document.createElementNS("http://www.w3.org/2000/svg", "text");
+  lab.setAttribute("x", x); lab.setAttribute("y", H - margin.bottom + 14);
+  lab.setAttribute("text-anchor", "middle"); lab.setAttribute("font-size", "9");
+  lab.setAttribute("fill", "#9A9891"); lab.setAttribute("font-family", "'JetBrains Mono', monospace");
+  lab.textContent = yr;
+  svg.appendChild(lab);
+});
+
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 30; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i - 1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i - 1].y = Math.max(margin.top + 4, sorted[i - 1].y - shift);
+        sorted[i].y = Math.min(H - margin.bottom - 4, sorted[i].y + shift);
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  return sorted;
+}
+
+// Build endpoint labels
+const endLabels = data.map(s => {
+  const last = s.pts[s.pts.length - 1];
+  return { n: s.n.replace('Iran, Islamic Rep.', 'Iran').replace('Korea, Rep.', 'Korea'), y: yScale(last.v), origY: yScale(last.v), v: last.v, s };
+});
+resolveCollisions(endLabels, 11);
+
+const rows = [];
+
+data.forEach((s, i) => {
+  const col = colorForGrowth(s);
+  const g = mkEl("g", {});
+
+  const pathD = s.pts.map((p, j) =>
+    `${j === 0 ? "M" : "L"} ${xScale(p.y).toFixed(1)} ${yScale(p.v).toFixed(1)}`
+  ).join(" ");
+
+  const line = mkEl("path", { d: pathD, stroke: col, "stroke-width": "1.5", fill: "none",
+    "stroke-linejoin": "round", "stroke-linecap": "round" });
+  g.appendChild(line);
+
+  const hit = mkEl("path", { d: pathD, stroke: "transparent", "stroke-width": "12", fill: "none" });
+  hit.style.cursor = "pointer";
+  g.appendChild(hit);
+
+  // Endpoint dot
+  const last = s.pts[s.pts.length - 1];
+  g.appendChild(mkEl("circle", { cx: xScale(last.y), cy: yScale(last.v), r: "3",
+    fill: col, stroke: "#F6F5EE", "stroke-width": "1" }));
+
+  // End label with leader line
+  const el = endLabels.find(e => e.s === s);
+  if (el) {
+    const lx1 = xScale(last.y) + 6;
+    const lx2 = W - margin.right + 6;
+    if (Math.abs(el.y - el.origY) > 2) {
+      g.appendChild(mkEl("line", { x1: lx1, y1: el.origY, x2: lx2 - 2, y2: el.y,
+        stroke: col, "stroke-width": "0.5", opacity: "0.4" }));
+    }
+    const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    t.setAttribute("x", lx2 + 2); t.setAttribute("y", el.y + 3.5);
+    t.setAttribute("font-size", "9"); t.setAttribute("fill", "#2B2A27");
+    t.setAttribute("font-family", "'JetBrains Mono', monospace");
+    t.textContent = el.n;
+    g.appendChild(t);
+  }
+
+  svg.appendChild(g);
+  rows.push({ g, line, s, col });
+});
+
+// Legend
+const legendItems = [
+  { col: "#EA5E33", label: ">10x growth" },
+  { col: "#F29A44", label: "4–10x" },
+  { col: "#8BAD72", label: "2.5–4x" },
+  { col: "#6B9FBF", label: "<2.5x" },
+];
+legendItems.forEach((li, i) => {
+  const x = margin.left + i * 110;
+  const y = H - 4;
+  svg.appendChild(mkEl("rect", { x, y: y - 5, width: 12, height: 3, fill: li.col, rx: "1" }));
+  const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+  t.setAttribute("x", x + 16); t.setAttribute("y", y);
+  t.setAttribute("font-size", "8.5"); t.setAttribute("fill", "#7A786F");
+  t.setAttribute("font-family", "'JetBrains Mono', monospace");
+  t.textContent = li.label;
+  svg.appendChild(t);
+});
+
+document.getElementById("chart").appendChild(svg);
+
+// Interactivity
+const tip = document.getElementById("tip");
+let activeIdx = -1;
+
+function highlight(idx) {
+  if (idx === activeIdx) return;
+  activeIdx = idx;
+  rows.forEach((row, i) => {
+    if (idx === -1) {
+      row.g.style.opacity = "1";
+      row.line.setAttribute("stroke-width", "1.5");
+    } else if (i === idx) {
+      row.g.style.opacity = "1";
+      row.line.setAttribute("stroke-width", "2.5");
+    } else {
+      row.g.style.opacity = "0.1";
+      row.line.setAttribute("stroke-width", "1");
+    }
+  });
+}
+
+svg.addEventListener("mousemove", e => {
+  const rect = svg.getBoundingClientRect();
+  const scaleX = W / rect.width;
+  const sx = (e.clientX - rect.left) * scaleX;
+  const sy = (e.clientY - rect.top) * (H / rect.height);
+
+  const yr = yearMin + (sx - margin.left) / innerW * (yearMax - yearMin);
+  const yrIdx = Math.max(0, Math.min(34, Math.round(yr - yearMin)));
+
+  let best = -1, bestDist = 20;
+  rows.forEach((row, i) => {
+    if (yrIdx >= row.s.pts.length) return;
+    const lineY = yScale(row.s.pts[yrIdx].v);
+    const dist = Math.abs(sy - lineY);
+    if (dist < bestDist) { bestDist = dist; best = i; }
+  });
+
+  highlight(best);
+  if (best >= 0) {
+    const s = rows[best].s;
+    const pt = s.pts[Math.min(yrIdx, s.pts.length - 1)];
+    tip.textContent = `${s.n.replace('Iran, Islamic Rep.','Iran').replace('Korea, Rep.','Korea')} ${pt.y}: $${pt.v.toLocaleString()}`;
+    tip.style.opacity = "1";
+    tip.style.left = (e.clientX + 12) + "px";
+    tip.style.top = (e.clientY - 20) + "px";
+  } else {
+    tip.style.opacity = "0";
+  }
+});
+
+svg.addEventListener("mouseleave", () => {
+  highlight(-1);
+  tip.style.opacity = "0";
+});
+</script>
+</body>
+</html>
