@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+    body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+    h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; }
+    .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 20px; max-width: 640px; line-height: 1.5; }
+    .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 12px; letter-spacing: 0.3px; text-transform: uppercase; }
+    .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.12s; z-index: 10; }
+  </style>
+</head>
+<body>
+<h1>Male Suicide Rates: High-Burden Countries, 2000–2021</h1>
+<p class="subtitle">Male suicide mortality rate (per 100,000 men) for the 14 countries with the highest rates in 2021. Belarus fell from 72 to 27.7 — a stunning decline. South Korea rose from 20 to 38. Eswatini surged.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank SH.STA.SUIC.MA.P5</p>
+<script>
+// Data from notebook viz-514.py — do not modify
+const data = [{"n":"Eswatini","pts":[{"y":2000,"v":21.48},{"y":2001,"v":23.62},{"y":2002,"v":25.2},{"y":2003,"v":27.21},{"y":2004,"v":27.83},{"y":2005,"v":28.18},{"y":2006,"v":28.45},{"y":2007,"v":28.48},{"y":2008,"v":28.85},{"y":2009,"v":28.94},{"y":2010,"v":39.25},{"y":2011,"v":26.65},{"y":2012,"v":28.28},{"y":2013,"v":31.34},{"y":2014,"v":35.92},{"y":2015,"v":41.58},{"y":2016,"v":45.53},{"y":2017,"v":49.35},{"y":2018,"v":49.83},{"y":2019,"v":48},{"y":2020,"v":41.1},{"y":2021,"v":45}]},{"n":"Guyana","pts":[{"y":2000,"v":41.19},{"y":2001,"v":46.26},{"y":2002,"v":45.88},{"y":2003,"v":43.33},{"y":2004,"v":41.51},{"y":2005,"v":40.74},{"y":2006,"v":40.52},{"y":2007,"v":40.78},{"y":2008,"v":39.86},{"y":2009,"v":40.67},{"y":2010,"v":44.05},{"y":2011,"v":45.14},{"y":2012,"v":47.41},{"y":2013,"v":51.49},{"y":2014,"v":53.33},{"y":2015,"v":51.59},{"y":2016,"v":53.59},{"y":2017,"v":51.23},{"y":2018,"v":47.68},{"y":2019,"v":44.7},{"y":2020,"v":47.8},{"y":2021,"v":39.95}]},{"n":"Korea, Rep.","pts":[{"y":2000,"v":20.59},{"y":2001,"v":22.24},{"y":2002,"v":26.64},{"y":2003,"v":33.97},{"y":2004,"v":35.66},{"y":2005,"v":36.63},{"y":2006,"v":32.78},{"y":2007,"v":34.99},{"y":2008,"v":37.68},{"y":2009,"v":45.23},{"y":2010,"v":46.13},{"y":2011,"v":48.41},{"y":2012,"v":42.07},{"y":2013,"v":43.46},{"y":2014,"v":41.29},{"y":2015,"v":39.92},{"y":2016,"v":38.21},{"y":2017,"v":36.67},{"y":2018,"v":40.89},{"y":2019,"v":40.21},{"y":2020,"v":37.56},{"y":2021,"v":38.16}]},{"n":"Kiribati","pts":[{"y":2000,"v":32.73},{"y":2001,"v":32.57},{"y":2002,"v":32.33},{"y":2003,"v":31.14},{"y":2004,"v":31.28},{"y":2005,"v":33.23},{"y":2006,"v":31.78},{"y":2007,"v":34.61},{"y":2008,"v":35.81},{"y":2009,"v":35.28},{"y":2010,"v":35.13},{"y":2011,"v":36.29},{"y":2012,"v":35.41},{"y":2013,"v":36.47},{"y":2014,"v":35.46},{"y":2015,"v":35.28},{"y":2016,"v":36.24},{"y":2017,"v":34.2},{"y":2018,"v":33.49},{"y":2019,"v":34.8},{"y":2020,"v":32.86},{"y":2021,"v":31}]},{"n":"Belarus","pts":[{"y":2000,"v":71.98},{"y":2001,"v":71.85},{"y":2002,"v":73.05},{"y":2003,"v":73.16},{"y":2004,"v":72.91},{"y":2005,"v":72.89},{"y":2006,"v":67.14},{"y":2007,"v":61.08},{"y":2008,"v":65.03},{"y":2009,"v":64.78},{"y":2010,"v":61.46},{"y":2011,"v":61.73},{"y":2012,"v":50.94},{"y":2013,"v":45.53},{"y":2014,"v":42.5},{"y":2015,"v":39.36},{"y":2016,"v":37.21},{"y":2017,"v":33.46},{"y":2018,"v":32.9},{"y":2019,"v":30.87},{"y":2020,"v":29.13},{"y":2021,"v":27.7}]},{"n":"Belgium","pts":[{"y":2000,"v":31.62},{"y":2001,"v":32.88},{"y":2002,"v":30.36},{"y":2003,"v":31.73},{"y":2004,"v":29.87},{"y":2005,"v":30.29},{"y":2006,"v":29.16},{"y":2007,"v":26.75},{"y":2008,"v":29.34},{"y":2009,"v":29.66},{"y":2010,"v":29.16},{"y":2011,"v":29.85},{"y":2012,"v":30.31},{"y":2013,"v":27.58},{"y":2014,"v":26.93},{"y":2015,"v":25.76},{"y":2016,"v":27.01},{"y":2017,"v":25.92},{"y":2018,"v":26.23},{"y":2019,"v":26.09},{"y":2020,"v":23.76},{"y":2021,"v":26.25}]},{"n":"Hungary","pts":[{"y":2000,"v":52.46},{"y":2001,"v":47.89},{"y":2002,"v":46.24},{"y":2003,"v":45.5},{"y":2004,"v":44.03},{"y":2005,"v":42.72},{"y":2006,"v":39.43},{"y":2007,"v":40.02},{"y":2008,"v":40.85},{"y":2009,"v":40.98},{"y":2010,"v":41.64},{"y":2011,"v":40.4},{"y":2012,"v":40.03},{"y":2013,"v":35.37},{"y":2014,"v":32.9},{"y":2015,"v":31.08},{"y":2016,"v":29.23},{"y":2017,"v":27.52},{"y":2018,"v":28.36},{"y":2019,"v":25.81},{"y":2020,"v":29.06},{"y":2021,"v":26.2}]},{"n":"Cabo Verde","pts":[{"y":2000,"v":19.73},{"y":2001,"v":19.69},{"y":2002,"v":20.1},{"y":2003,"v":20.16},{"y":2004,"v":20.41},{"y":2005,"v":21.85},{"y":2006,"v":21.29},{"y":2007,"v":21.89},{"y":2008,"v":22.63},{"y":2009,"v":23.39},{"y":2010,"v":24.05},{"y":2011,"v":24.4},{"y":2012,"v":24.74},{"y":2013,"v":25.13},{"y":2014,"v":25.07},{"y":2015,"v":25.03},{"y":2016,"v":24.53},{"y":2017,"v":24.88},{"y":2018,"v":24.23},{"y":2019,"v":24.43},{"y":2020,"v":22.89},{"y":2021,"v":25.27}]},{"n":"Estonia","pts":[{"y":2000,"v":48.3},{"y":2001,"v":51.15},{"y":2002,"v":48.8},{"y":2003,"v":46.32},{"y":2004,"v":45.05},{"y":2005,"v":38.98},{"y":2006,"v":34.81},{"y":2007,"v":38.25},{"y":2008,"v":33.25},{"y":2009,"v":39.13},{"y":2010,"v":31.74},{"y":2011,"v":31},{"y":2012,"v":33.63},{"y":2013,"v":30.81},{"y":2014,"v":33},{"y":2015,"v":27.6},{"y":2016,"v":25.37},{"y":2017,"v":29.36},{"y":2018,"v":25.41},{"y":2019,"v":25.74},{"y":2020,"v":28.73},{"y":2021,"v":25.1}]},{"n":"Croatia","pts":[{"y":2000,"v":31.68},{"y":2001,"v":30.21},{"y":2002,"v":29.64},{"y":2003,"v":31.75},{"y":2004,"v":30.55},{"y":2005,"v":30.92},{"y":2006,"v":27.09},{"y":2007,"v":27.27},{"y":2008,"v":28.86},{"y":2009,"v":29.24},{"y":2010,"v":27.85},{"y":2011,"v":24.87},{"y":2012,"v":28.78},{"y":2013,"v":26.48},{"y":2014,"v":25.95},{"y":2015,"v":26.21},{"y":2016,"v":25.16},{"y":2017,"v":23.95},{"y":2018,"v":26.11},{"y":2019,"v":24.04},{"y":2020,"v":23.1},{"y":2021,"v":25.09}]},{"n":"Kazakhstan","pts":[{"y":2000,"v":59},{"y":2001,"v":60.14},{"y":2002,"v":58.54},{"y":2003,"v":61.49},{"y":2004,"v":65.4},{"y":2005,"v":63.04},{"y":2006,"v":60.36},{"y":2007,"v":60.15},{"y":2008,"v":55.01},{"y":2009,"v":48.98},{"y":2010,"v":47.83},{"y":2011,"v":45.3},{"y":2012,"v":43.18},{"y":2013,"v":42.08},{"y":2014,"v":38.35},{"y":2015,"v":36.92},{"y":2016,"v":34.07},{"y":2017,"v":32.17},{"y":2018,"v":31.81},{"y":2019,"v":32.21},{"y":2020,"v":29},{"y":2021,"v":24.4}]},{"n":"France","pts":[{"y":2000,"v":29.42},{"y":2001,"v":28.29},{"y":2002,"v":28.36},{"y":2003,"v":29.31},{"y":2004,"v":28.09},{"y":2005,"v":27.78},{"y":2006,"v":26.77},{"y":2007,"v":26.12},{"y":2008,"v":26.65},{"y":2009,"v":26.96},{"y":2010,"v":26.49},{"y":2011,"v":26.64},{"y":2012,"v":25.34},{"y":2013,"v":24.96},{"y":2014,"v":22.89},{"y":2015,"v":23.31},{"y":2016,"v":21.86},{"y":2017,"v":21.48},{"y":2018,"v":22.21},{"y":2019,"v":22.02},{"y":2020,"v":23.4},{"y":2021,"v":24.1}]},{"n":"Japan","pts":[{"y":2000,"v":35},{"y":2001,"v":34.14},{"y":2002,"v":35.4},{"y":2003,"v":38.25},{"y":2004,"v":35.88},{"y":2005,"v":36.31},{"y":2006,"v":35.07},{"y":2007,"v":36.66},{"y":2008,"v":35.79},{"y":2009,"v":37},{"y":2010,"v":35.29},{"y":2011,"v":33.16},{"y":2012,"v":31.08},{"y":2013,"v":30.57},{"y":2014,"v":28.49},{"y":2015,"v":27.5},{"y":2016,"v":25.08},{"y":2017,"v":24.52},{"y":2018,"v":23.78},{"y":2019,"v":23.54},{"y":2020,"v":23.48},{"y":2021,"v":23.6}]},{"n":"Austria","pts":[{"y":2000,"v":29.66},{"y":2001,"v":27.57},{"y":2002,"v":30.59},{"y":2003,"v":27.09},{"y":2004,"v":26.93},{"y":2005,"v":26.41},{"y":2006,"v":25.61},{"y":2007,"v":24.5},{"y":2008,"v":24.37},{"y":2009,"v":24.63},{"y":2010,"v":25.04},{"y":2011,"v":25.09},{"y":2012,"v":25.47},{"y":2013,"v":24.68},{"y":2014,"v":25.42},{"y":2015,"v":24.92},{"y":2016,"v":23.78},{"y":2017,"v":24.71},{"y":2018,"v":24.86},{"y":2019,"v":22.77},{"y":2020,"v":21.98},{"y":2021,"v":23.56}]}];
+
+const W = 820, H = 480;
+const margin = { top: 30, right: 130, bottom: 36, left: 50 };
+const innerW = W - margin.left - margin.right;
+const innerH = H - margin.top - margin.bottom;
+const yearMin = 2000, yearMax = 2021;
+const valMin = 0, valMax = 78;
+
+const xScale = yr => margin.left + (yr - yearMin) / (yearMax - yearMin) * innerW;
+const yScale = v => margin.top + (valMax - v) / (valMax - valMin) * innerH;
+
+function colorFor2021(v) {
+  if (v > 40) return "#EA5E33";
+  if (v > 30) return "#F29A44";
+  if (v > 25) return "#C49A45";
+  return "#6B9FBF";
+}
+
+const mkEl = (tag, attrs) => {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+};
+
+const svg = mkEl("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%" });
+svg.style.maxWidth = W + "px";
+
+// Y-axis grid
+[20, 40, 60].forEach(t => {
+  const y = yScale(t);
+  svg.appendChild(mkEl("line", { x1: margin.left, y1: y, x2: W - margin.right, y2: y,
+    stroke: "#E2E0D9", "stroke-width": "0.5" }));
+  const lab = document.createElementNS("http://www.w3.org/2000/svg", "text");
+  lab.setAttribute("x", margin.left - 6); lab.setAttribute("y", y + 3.5);
+  lab.setAttribute("text-anchor", "end"); lab.setAttribute("font-size", "9");
+  lab.setAttribute("fill", "#9A9891"); lab.setAttribute("font-family", "'JetBrains Mono', monospace");
+  lab.textContent = t;
+  svg.appendChild(lab);
+});
+
+// Y-axis label
+const yLabel = document.createElementNS("http://www.w3.org/2000/svg", "text");
+yLabel.setAttribute("x", 10); yLabel.setAttribute("y", margin.top + innerH / 2);
+yLabel.setAttribute("text-anchor", "middle");
+yLabel.setAttribute("transform", `rotate(-90, 10, ${margin.top + innerH / 2})`);
+yLabel.setAttribute("font-size", "8.5"); yLabel.setAttribute("fill", "#9A9891");
+yLabel.setAttribute("font-family", "'JetBrains Mono', monospace");
+yLabel.textContent = "per 100,000 men";
+svg.appendChild(yLabel);
+
+// X-axis ticks
+[2000, 2005, 2010, 2015, 2021].forEach(yr => {
+  const x = xScale(yr);
+  svg.appendChild(mkEl("line", { x1: x, y1: margin.top, x2: x, y2: H - margin.bottom,
+    stroke: "#E2E0D9", "stroke-width": "0.5", "stroke-dasharray": "3,3" }));
+  const lab = document.createElementNS("http://www.w3.org/2000/svg", "text");
+  lab.setAttribute("x", x); lab.setAttribute("y", H - margin.bottom + 14);
+  lab.setAttribute("text-anchor", "middle"); lab.setAttribute("font-size", "9");
+  lab.setAttribute("fill", "#9A9891"); lab.setAttribute("font-family", "'JetBrains Mono', monospace");
+  lab.textContent = yr;
+  svg.appendChild(lab);
+});
+
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 30; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i - 1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i - 1].y = Math.max(margin.top + 4, sorted[i - 1].y - shift);
+        sorted[i].y = Math.min(H - margin.bottom - 4, sorted[i].y + shift);
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  return sorted;
+}
+
+const lastPts = data.map(s => {
+  const last = s.pts[s.pts.length - 1];
+  return { n: s.n.replace('Korea, Rep.', 'Korea').replace('Cabo Verde', 'Cabo Verde'), y: yScale(last.v), origY: yScale(last.v), s };
+});
+resolveCollisions(lastPts, 11);
+
+const rows = [];
+data.forEach((s, i) => {
+  const lastV = s.pts[s.pts.length - 1].v;
+  const col = colorFor2021(lastV);
+  const g = mkEl("g", {});
+
+  const pathD = s.pts.map((p, j) =>
+    `${j === 0 ? "M" : "L"} ${xScale(p.y).toFixed(1)} ${yScale(p.v).toFixed(1)}`
+  ).join(" ");
+
+  const line = mkEl("path", { d: pathD, stroke: col, "stroke-width": "1.5", fill: "none",
+    "stroke-linejoin": "round", "stroke-linecap": "round" });
+  g.appendChild(line);
+
+  const hit = mkEl("path", { d: pathD, stroke: "transparent", "stroke-width": "12", fill: "none" });
+  hit.style.cursor = "pointer";
+  g.appendChild(hit);
+
+  const last = s.pts[s.pts.length - 1];
+  g.appendChild(mkEl("circle", { cx: xScale(last.y), cy: yScale(last.v), r: "2.5",
+    fill: col, stroke: "#F6F5EE", "stroke-width": "1" }));
+
+  const el = lastPts.find(e => e.s === s);
+  if (el) {
+    const lx = W - margin.right + 6;
+    if (Math.abs(el.y - el.origY) > 2) {
+      g.appendChild(mkEl("line", { x1: xScale(last.y) + 4, y1: el.origY, x2: lx - 2, y2: el.y,
+        stroke: col, "stroke-width": "0.4", opacity: "0.4" }));
+    }
+    const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    t.setAttribute("x", lx + 2); t.setAttribute("y", el.y + 3.5);
+    t.setAttribute("font-size", "9"); t.setAttribute("fill", "#2B2A27");
+    t.setAttribute("font-family", "'JetBrains Mono', monospace");
+    t.textContent = el.n;
+    g.appendChild(t);
+  }
+
+  svg.appendChild(g);
+  rows.push({ g, line, s, col });
+});
+
+document.getElementById("chart").appendChild(svg);
+
+const tip = document.getElementById("tip");
+let activeIdx = -1;
+
+function highlight(idx) {
+  if (idx === activeIdx) return;
+  activeIdx = idx;
+  rows.forEach((row, i) => {
+    if (idx === -1) { row.g.style.opacity = "1"; row.line.setAttribute("stroke-width", "1.5"); }
+    else if (i === idx) { row.g.style.opacity = "1"; row.line.setAttribute("stroke-width", "2.5"); }
+    else { row.g.style.opacity = "0.1"; }
+  });
+}
+
+svg.addEventListener("mousemove", e => {
+  const rect = svg.getBoundingClientRect();
+  const sx = (e.clientX - rect.left) * (W / rect.width);
+  const sy = (e.clientY - rect.top) * (H / rect.height);
+
+  const yr = yearMin + (sx - margin.left) / innerW * (yearMax - yearMin);
+  const yrIdx = Math.max(0, Math.min(21, Math.round(yr - yearMin)));
+
+  let best = -1, bestDist = 20;
+  rows.forEach((row, i) => {
+    if (yrIdx >= row.s.pts.length) return;
+    const lineY = yScale(row.s.pts[yrIdx].v);
+    if (Math.abs(sy - lineY) < bestDist) { bestDist = Math.abs(sy - lineY); best = i; }
+  });
+
+  highlight(best);
+  if (best >= 0) {
+    const s = rows[best].s;
+    const pt = s.pts[Math.min(yrIdx, s.pts.length - 1)];
+    const name = s.n.replace('Korea, Rep.', 'Korea');
+    tip.textContent = `${name} ${pt.y}: ${pt.v} per 100k`;
+    tip.style.opacity = "1";
+    tip.style.left = (e.clientX + 12) + "px";
+    tip.style.top = (e.clientY - 20) + "px";
+  } else { tip.style.opacity = "0"; }
+});
+
+svg.addEventListener("mouseleave", () => { highlight(-1); tip.style.opacity = "0"; });
+</script>
+</body>
+</html>

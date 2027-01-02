@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+    body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+    h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; color: #2B2A27; }
+    .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 20px; max-width: 600px; line-height: 1.5; }
+    .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 12px; letter-spacing: 0.3px; text-transform: uppercase; }
+    .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.12s; z-index: 10; }
+  </style>
+</head>
+<body>
+<h1>Anemia in Pregnancy: A Persistent Burden</h1>
+<p class="subtitle">Prevalence of anemia among pregnant women (%) in 2000 vs 2022 for 20 high-burden countries. Lines slope downward where progress was made. In much of West Africa, more than half of pregnant women remain anemic.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank SH.PRG.ANEM</p>
+<script>
+// Data from notebook viz-512.py — do not modify
+const data = [{"n":"Benin","a":68,"b":60.1},{"n":"Cote d'Ivoire","a":57.9,"b":56.9},{"n":"Gabon","a":59.6,"b":54.7},{"n":"Gambia, The","a":66.7,"b":54.5},{"n":"Chad","a":61.2,"b":51.1},{"n":"Guinea-Bissau","a":56.1,"b":50.9},{"n":"Guinea","a":60.8,"b":50.2},{"n":"Burkina Faso","a":57.8,"b":49.2},{"n":"Congo, Rep.","a":57.3,"b":47},{"n":"India","a":51.6,"b":46.6},{"n":"Angola","a":52.3,"b":45.7},{"n":"Haiti","a":55.6,"b":45.5},{"n":"Ghana","a":54.1,"b":45.2},{"n":"Congo, Dem. Rep.","a":50.7,"b":44.7},{"n":"Burundi","a":42.7,"b":43.9},{"n":"Cabo Verde","a":51.2,"b":43.8},{"n":"Equatorial Guinea","a":51.8,"b":42.8},{"n":"Cambodia","a":56.6,"b":41.4},{"n":"Eritrea","a":44.2,"b":41.1},{"n":"Cameroon","a":49,"b":40.8}];
+
+const W = 700, H = 580;
+const pad = { left: 160, right: 145, top: 30, bottom: 20 };
+const minV = 25, maxV = 72;
+const scale = v => pad.top + (maxV - v) / (maxV - minV) * (H - pad.top - pad.bottom);
+
+const mkEl = (tag, attrs) => {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+};
+
+const svg = mkEl("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%" });
+svg.style.maxWidth = W + "px";
+
+// Column headers
+const hdrY = pad.top - 10;
+[{ x: pad.left, t: "2000" }, { x: W - pad.right, t: "2022" }].forEach(h => {
+  const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+  t.setAttribute("x", h.x); t.setAttribute("y", hdrY);
+  t.setAttribute("text-anchor", "middle");
+  t.setAttribute("font-family", "'JetBrains Mono', monospace");
+  t.setAttribute("font-size", "10"); t.setAttribute("fill", "#7A786F");
+  t.setAttribute("letter-spacing", "0.5");
+  t.textContent = h.t;
+  svg.appendChild(t);
+});
+
+// Reference line at 50%
+const refY = scale(50);
+svg.appendChild(mkEl("line", { x1: pad.left, y1: refY, x2: W - pad.right, y2: refY,
+  stroke: "#C2C0B5", "stroke-dasharray": "4,3", "stroke-width": "0.7" }));
+const refT = document.createElementNS("http://www.w3.org/2000/svg", "text");
+refT.setAttribute("x", pad.left + 4); refT.setAttribute("y", refY - 3);
+refT.setAttribute("font-size", "8"); refT.setAttribute("fill", "#9A9891");
+refT.setAttribute("font-family", "'JetBrains Mono', monospace");
+refT.textContent = "50% threshold";
+svg.appendChild(refT);
+
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 30; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i - 1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i - 1].y = Math.max(pad.top + 4, sorted[i - 1].y - shift);
+        sorted[i].y = Math.min(H - pad.bottom - 4, sorted[i].y + shift);
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  return sorted;
+}
+
+const leftLabels = data.map(d => ({ n: d.n, y: scale(d.a), origY: scale(d.a), v: d.a, d }));
+const rightLabels = data.map(d => ({ n: d.n, y: scale(d.b), origY: scale(d.b), v: d.b, d }));
+resolveCollisions(leftLabels, 12.5);
+resolveCollisions(rightLabels, 12.5);
+
+const x1 = pad.left + 4, x2 = W - pad.right - 4;
+const rows = [];
+
+data.forEach((d, i) => {
+  const improved = d.b < d.a;
+  const col = improved ? "#5B9E78" : "#EA5E33";
+  const ya = scale(d.a), yb = scale(d.b);
+  const g = mkEl("g", {});
+
+  const line = mkEl("line", { x1, y1: ya, x2, y2: yb,
+    stroke: col, "stroke-width": "1.5", opacity: "0.75" });
+  g.appendChild(line);
+
+  [{ x: x1, y: ya }, { x: x2, y: yb }].forEach(p => {
+    g.appendChild(mkEl("circle", { cx: p.x, cy: p.y, r: "3", fill: col }));
+  });
+
+  const ll = leftLabels.find(l => l.d === d);
+  const rt1 = document.createElementNS("http://www.w3.org/2000/svg", "text");
+  rt1.setAttribute("x", x1 - 8); rt1.setAttribute("y", ll.y + 3.5);
+  rt1.setAttribute("text-anchor", "end"); rt1.setAttribute("font-size", "9.5");
+  rt1.setAttribute("fill", "#2B2A27"); rt1.setAttribute("font-family", "'Inter', sans-serif");
+  const nameShort = d.n.replace("Cote d'Ivoire","Côte d'Ivoire").replace("Congo, Rep.","Congo").replace("Congo, Dem. Rep.","DR Congo").replace("Gambia, The","Gambia").replace("Cabo Verde","Cabo Verde");
+  rt1.textContent = `${nameShort}  ${d.a}%`;
+  if (Math.abs(ll.y - ll.origY) > 1) {
+    g.appendChild(mkEl("line", { x1: x1 - 5, y1: ya, x2: x1 - 5, y2: ll.y,
+      stroke: col, "stroke-width": "0.4", opacity: "0.4" }));
+  }
+  g.appendChild(rt1);
+
+  const rl = rightLabels.find(l => l.d === d);
+  const rt2 = document.createElementNS("http://www.w3.org/2000/svg", "text");
+  rt2.setAttribute("x", x2 + 8); rt2.setAttribute("y", rl.y + 3.5);
+  rt2.setAttribute("text-anchor", "start"); rt2.setAttribute("font-size", "9.5");
+  rt2.setAttribute("fill", "#2B2A27"); rt2.setAttribute("font-family", "'JetBrains Mono', monospace");
+  rt2.textContent = `${d.b}%`;
+  if (Math.abs(rl.y - rl.origY) > 1) {
+    g.appendChild(mkEl("line", { x1: x2 + 5, y1: yb, x2: x2 + 5, y2: rl.y,
+      stroke: col, "stroke-width": "0.4", opacity: "0.4" }));
+  }
+  g.appendChild(rt2);
+
+  const hit = mkEl("line", { x1, y1: ya, x2, y2: yb, stroke: "transparent", "stroke-width": "14" });
+  hit.style.cursor = "pointer";
+  g.appendChild(hit);
+
+  svg.appendChild(g);
+  rows.push({ g, line, d, col });
+});
+
+document.getElementById("chart").appendChild(svg);
+
+const tip = document.getElementById("tip");
+let activeIdx = -1;
+
+function highlight(idx) {
+  if (idx === activeIdx) return;
+  activeIdx = idx;
+  rows.forEach((row, i) => {
+    if (idx === -1) { row.g.style.opacity = "1"; row.line.setAttribute("stroke-width", "1.5"); }
+    else if (i === idx) { row.g.style.opacity = "1"; row.line.setAttribute("stroke-width", "3"); }
+    else { row.g.style.opacity = "0.12"; row.line.setAttribute("stroke-width", "1"); }
+  });
+}
+
+svg.addEventListener("mousemove", e => {
+  const rect = svg.getBoundingClientRect();
+  const scaleXR = W / rect.width;
+  const sx = (e.clientX - rect.left) * scaleXR;
+  const sy = (e.clientY - rect.top) * (H / rect.height);
+  const t = Math.max(0, Math.min(1, (sx - x1) / (x2 - x1)));
+
+  let best = -1, bestDist = 20;
+  rows.forEach((row, i) => {
+    const lineY = scale(row.d.a) + (scale(row.d.b) - scale(row.d.a)) * t;
+    if (Math.abs(sy - lineY) < bestDist) { bestDist = Math.abs(sy - lineY); best = i; }
+  });
+
+  highlight(best);
+  if (best >= 0) {
+    const d = rows[best].d;
+    const val = t < 0.5 ? d.a : d.b;
+    const yr = t < 0.5 ? 2000 : 2022;
+    const delta = d.b - d.a;
+    tip.textContent = `${d.n} ${yr}: ${val}% (${delta > 0 ? '+' : ''}${delta.toFixed(1)} pp)`;
+    tip.style.opacity = "1";
+    tip.style.left = (e.clientX + 12) + "px";
+    tip.style.top = (e.clientY - 20) + "px";
+  } else { tip.style.opacity = "0"; }
+});
+
+svg.addEventListener("mouseleave", () => { highlight(-1); tip.style.opacity = "0"; });
+</script>
+</body>
+</html>

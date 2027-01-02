@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Male vs Female Suicide Rates, 2021</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #fff; color: #1a1a1a; }
+  #chart-wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 16px; }
+  h1 { font-size: 17px; font-weight: 700; line-height: 1.3; color: #111; }
+  .subtitle { font-size: 13px; color: #555; margin-top: 4px; margin-bottom: 20px; }
+  svg { display: block; overflow: visible; }
+  .dot { cursor: pointer; transition: opacity 0.12s; }
+  .dot:hover { opacity: 1 !important; }
+  #tooltip {
+    position: fixed; background: #1a1a1a; color: #fff;
+    padding: 8px 11px; border-radius: 6px;
+    font-size: 12.5px; line-height: 1.5; pointer-events: none;
+    opacity: 0; transition: opacity 0.1s; z-index: 99; max-width: 200px;
+    white-space: nowrap;
+  }
+  .source { font-size: 11px; color: #999; margin-top: 10px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 16px; font-size: 12px; color: #444; align-items: center; }
+  .legend-item { display: flex; align-items: center; gap: 5px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+</style>
+</head>
+<body>
+<div id="chart-wrap">
+  <h1>Male vs Female Suicide Rates, 2021</h1>
+  <p class="subtitle">Deaths per 100,000 population &mdash; 87 countries &mdash; nearly all above the 2:1 line</p>
+
+  <div class="legend">
+    <span style="color:#888;font-size:11px;margin-right:2px">Gender ratio (M:F):</span>
+    <div class="legend-item"><div class="legend-dot" style="background:#C8DCE8"></div> &lt;2:1</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#6B9FBF"></div> 2&ndash;3:1</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#3A6E8A"></div> 3&ndash;4:1</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#1C3D52"></div> &gt;4:1</div>
+  </div>
+
+  <svg id="chart"></svg>
+  <div id="tooltip"></div>
+  <p class="source">Source: World Bank &mdash; SH.STA.SUIC.MA.P5, SH.STA.SUIC.FE.P5 (2021)</p>
+</div>
+<script>
+const DATA = [{"n":"Afghanistan","m":4.8,"f":2.4},{"n":"Albania","m":3.2,"f":2.3},{"n":"Algeria","m":3.0,"f":1.3},{"n":"Angola","m":12.5,"f":3.9},{"n":"Antigua and Barbuda","m":1.6,"f":1.3},{"n":"Argentina","m":12.6,"f":3.4},{"n":"Armenia","m":4.2,"f":1.0},{"n":"Australia","m":19.5,"f":6.7},{"n":"Austria","m":23.6,"f":5.8},{"n":"Azerbaijan","m":2.3,"f":0.8},{"n":"Bahamas, The","m":5.9,"f":0.8},{"n":"Bahrain","m":6.6,"f":1.4},{"n":"Bangladesh","m":3.6,"f":2},{"n":"Barbados","m":6.2,"f":1.0},{"n":"Belarus","m":27.7,"f":5.1},{"n":"Belgium","m":26.2,"f":10.7},{"n":"Belize","m":6.8,"f":1.5},{"n":"Benin","m":11.1,"f":3.1},{"n":"Bhutan","m":6.2,"f":3.4},{"n":"Bolivia","m":6.0,"f":2.4},{"n":"Bosnia and Herzegovina","m":13.7,"f":4.7},{"n":"Botswana","m":11.2,"f":5.5},{"n":"Brazil","m":11.4,"f":3.9},{"n":"Brunei Darussalam","m":5.2,"f":0.6},{"n":"Bulgaria","m":15.2,"f":4.2},{"n":"Burkina Faso","m":13.0,"f":4.0},{"n":"Burundi","m":11.5,"f":3.9},{"n":"Cabo Verde","m":25.3,"f":4.2},{"n":"Cambodia","m":6.3,"f":2.7},{"n":"Cameroon","m":13.5,"f":3.5},{"n":"Canada","m":14.2,"f":4.8},{"n":"Chad","m":7.4,"f":3.0},{"n":"Chile","m":12.3,"f":3.1},{"n":"China","m":10.3,"f":7.5},{"n":"Colombia","m":7.9,"f":2.1},{"n":"Comoros","m":7.5,"f":4.5},{"n":"Congo, Dem. Rep.","m":13.7,"f":3.9},{"n":"Congo, Rep.","m":10.1,"f":3.3},{"n":"Costa Rica","m":13.4,"f":2.8},{"n":"Cote d'Ivoire","m":12,"f":2.6},{"n":"Croatia","m":25.1,"f":6.9},{"n":"Cuba","m":23.5,"f":4.3},{"n":"Cyprus","m":3.8,"f":2.2},{"n":"Czechia","m":21.2,"f":5.7},{"n":"Denmark","m":14.7,"f":6.3},{"n":"Djibouti","m":9.6,"f":6.4},{"n":"Dominican Republic","m":6.9,"f":1.5},{"n":"Ecuador","m":12.5,"f":2.6},{"n":"El Salvador","m":12.6,"f":3.1},{"n":"Equatorial Guinea","m":10.2,"f":3.5},{"n":"Eritrea","m":19.4,"f":7.2},{"n":"Estonia","m":25.1,"f":5.8},{"n":"Eswatini","m":45,"f":10.1},{"n":"Ethiopia","m":9.1,"f":3.1},{"n":"Fiji","m":11.2,"f":5.3},{"n":"Finland","m":20.5,"f":8.8},{"n":"France","m":24.1,"f":9.5},{"n":"Gabon","m":12.0,"f":2.4},{"n":"Gambia, The","m":6.5,"f":3.1},{"n":"Georgia","m":9.5,"f":1.3},{"n":"Germany","m":18.4,"f":7.6},{"n":"Ghana","m":8.3,"f":2.3},{"n":"Greece","m":7.9,"f":1.6},{"n":"Grenada","m":1.9,"f":0.7},{"n":"Guatemala","m":7.1,"f":2.8},{"n":"Guinea","m":6.1,"f":3.5},{"n":"Guinea-Bissau","m":11.6,"f":3.9},{"n":"Guyana","m":40.0,"f":10.3},{"n":"Haiti","m":10.6,"f":5.1},{"n":"Honduras","m":5.0,"f":0.9},{"n":"Hungary","m":26.2,"f":7.5},{"n":"Iceland","m":14.4,"f":9.3},{"n":"India","m":13.8,"f":11.2},{"n":"Indonesia","m":1.5,"f":0.9},{"n":"Iran, Islamic Rep.","m":5.8,"f":2.3},{"n":"Iraq","m":4.4,"f":1.5},{"n":"Ireland","m":12.6,"f":4.6},{"n":"Israel","m":6.3,"f":2.5},{"n":"Italy","m":10.5,"f":3.6},{"n":"Jamaica","m":3.0,"f":0.4},{"n":"Japan","m":23.6,"f":11.5},{"n":"Jordan","m":0.9,"f":0.3},{"n":"Kazakhstan","m":24.4,"f":5.3},{"n":"Kenya","m":6.7,"f":2.5},{"n":"Kiribati","m":31,"f":4.8},{"n":"Korea, Dem. People's Rep.","m":10.5,"f":8.1},{"n":"Korea, Rep.","m":38.2,"f":16.9}];
+
+const W = 700, H = 480;
+const ML = 52, MR = 20, MT = 14, MB = 48;
+const PW = W - ML - MR, PH = H - MT - MB;
+
+const MAX_F = 20, MAX_M = 55;
+
+function px(f) { return ML + (f / MAX_F) * PW; }
+function py(m) { return MT + PH - (m / MAX_M) * PH; }
+
+const svg = document.getElementById("chart");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", "100%");
+svg.style.maxWidth = W + "px";
+
+function el(tag, attrs, text) {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+// Grid
+const gridG = el("g", {});
+const yTicks = [0, 10, 20, 30, 40, 50];
+const xTicks = [0, 5, 10, 15, 20];
+
+for (const y of yTicks) {
+  const yp = py(y);
+  gridG.appendChild(el("line", { x1: ML, y1: yp, x2: ML + PW, y2: yp, stroke: "#e8e8e8", "stroke-width": 1 }));
+  gridG.appendChild(el("text", { x: ML - 6, y: yp + 4, "text-anchor": "end", "font-size": 11, fill: "#999" }, y));
+}
+for (const x of xTicks) {
+  const xp = px(x);
+  gridG.appendChild(el("line", { x1: xp, y1: MT, x2: xp, y2: MT + PH, stroke: "#e8e8e8", "stroke-width": 1 }));
+  gridG.appendChild(el("text", { x: xp, y: MT + PH + 16, "text-anchor": "middle", "font-size": 11, fill: "#999" }, x));
+}
+svg.appendChild(gridG);
+
+// Axes
+svg.appendChild(el("line", { x1: ML, y1: MT, x2: ML, y2: MT + PH, stroke: "#ccc", "stroke-width": 1 }));
+svg.appendChild(el("line", { x1: ML, y1: MT + PH, x2: ML + PW, y2: MT + PH, stroke: "#ccc", "stroke-width": 1 }));
+
+// Axis labels
+svg.appendChild(el("text", { x: ML + PW / 2, y: H - 4, "text-anchor": "middle", "font-size": 12, fill: "#666" }, "Female suicide rate (per 100,000)"));
+const yLabel = el("text", { x: 12, y: MT + PH / 2, "text-anchor": "middle", "font-size": 12, fill: "#666", transform: `rotate(-90 12 ${MT + PH / 2})` }, "Male suicide rate (per 100,000)");
+svg.appendChild(yLabel);
+
+// Ratio reference lines: 1:1, 2:1, 3:1, 4:1
+const ratioLines = [
+  { ratio: 1, label: "1:1", dash: "3,4", color: "#bbb" },
+  { ratio: 2, label: "2:1", dash: "4,3", color: "#aaa" },
+  { ratio: 3, label: "3:1", dash: "4,3", color: "#999" },
+  { ratio: 4, label: "4:1", dash: "4,3", color: "#888" },
+];
+
+for (const { ratio, label, dash, color } of ratioLines) {
+  // Line goes from origin to edge of chart
+  // m = ratio * f; stop at MAX_F or MAX_M / ratio
+  const fMax = Math.min(MAX_F, MAX_M / ratio);
+  const mMax = ratio * fMax;
+  const x1 = px(0), y1 = py(0);
+  const x2 = px(fMax), y2 = py(mMax);
+  svg.appendChild(el("line", { x1, y1: y1, x2, y2, stroke: color, "stroke-width": 1, "stroke-dasharray": dash }));
+  // Label at end of line
+  const lx = x2 + 4;
+  const ly = y2 + 4;
+  if (fMax <= MAX_F - 0.5 && mMax <= MAX_M - 1) {
+    svg.appendChild(el("text", { x: lx, y: ly, "font-size": 10, fill: "#aaa" }, label));
+  } else {
+    // Label at right edge
+    svg.appendChild(el("text", { x: x2 - 2, y: y2 - 4, "text-anchor": "end", "font-size": 10, fill: "#aaa" }, label));
+  }
+}
+
+// Color by ratio
+function dotColor(m, f) {
+  if (f === 0) return "#C8DCE8";
+  const r = m / f;
+  if (r < 2) return "#C8DCE8";
+  if (r < 3) return "#6B9FBF";
+  if (r < 4) return "#3A6E8A";
+  return "#1C3D52";
+}
+
+// Dots
+const dotsG = el("g", {});
+const tooltip = document.getElementById("tooltip");
+
+// Notable countries to always label
+const LABELS = new Set([
+  "Korea, Rep.", "Japan", "India", "Eswatini", "Guyana", "Belarus",
+  "China", "France", "Kiribati"
+]);
+
+for (const d of DATA) {
+  const cx = px(d.f), cy = py(d.m);
+  const r = d.m / (d.f || 0.01);
+  const c = dotColor(d.m, d.f);
+  const circle = el("circle", {
+    cx, cy, r: 5, fill: c, opacity: 0.82,
+    stroke: "#fff", "stroke-width": 0.8,
+    class: "dot"
+  });
+  circle.addEventListener("mousemove", (e) => {
+    tooltip.style.opacity = 1;
+    tooltip.style.left = (e.clientX + 14) + "px";
+    tooltip.style.top = (e.clientY - 36) + "px";
+    tooltip.innerHTML = `<strong>${d.n}</strong><br>Male: ${d.m} &nbsp; Female: ${d.f}<br>Ratio: ${r.toFixed(1)}:1`;
+  });
+  circle.addEventListener("mouseleave", () => { tooltip.style.opacity = 0; });
+  dotsG.appendChild(circle);
+
+  if (LABELS.has(d.n)) {
+    // Decide label placement
+    let tx = cx + 7, ty = cy + 4, anchor = "start";
+    if (d.n === "Korea, Rep.") { tx = cx + 7; ty = cy - 5; }
+    if (d.n === "India") { tx = cx - 7; ty = cy - 7; anchor = "end"; }
+    if (d.n === "Japan") { tx = cx + 7; ty = cy + 4; }
+    if (d.n === "Eswatini") { tx = cx + 7; ty = cy - 3; }
+    if (d.n === "Guyana") { tx = cx + 7; ty = cy - 3; }
+    if (d.n === "Belarus") { tx = cx - 7; ty = cy - 5; anchor = "end"; }
+    if (d.n === "China") { tx = cx + 7; ty = cy + 4; }
+    if (d.n === "Kiribati") { tx = cx + 7; ty = cy - 3; }
+    if (d.n === "France") { tx = cx + 7; ty = cy + 4; }
+    const shortName = d.n === "Korea, Rep." ? "South Korea"
+      : d.n === "Iran, Islamic Rep." ? "Iran"
+      : d.n === "Korea, Dem. People's Rep." ? "N. Korea"
+      : d.n;
+    svg.appendChild(el("text", {
+      x: tx, y: ty, "text-anchor": anchor,
+      "font-size": 10.5, fill: "#333", "font-weight": "600",
+      "pointer-events": "none"
+    }, shortName));
+  }
+}
+svg.appendChild(dotsG);
+</script>
+</body>
+</html>

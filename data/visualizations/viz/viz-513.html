@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+    body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px 40px; background: #F6F5EE; color: #2B2A27; }
+    h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 4px; }
+    .subtitle { font-size: 11px; color: #7A786F; margin: 0 0 20px; max-width: 600px; line-height: 1.5; }
+    .source { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #7A786F; margin-top: 12px; letter-spacing: 0.3px; text-transform: uppercase; }
+    .tooltip { position: fixed; pointer-events: none; background: #2B2A27; color: #F6F5EE; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; transition: opacity 0.12s; z-index: 10; }
+  </style>
+</head>
+<body>
+<h1>Male Literacy: 35 Years of Progress</h1>
+<p class="subtitle">Adult male literacy rate (% of males 15+) in 1990 vs most recent year. Countries below universal literacy are shown. Lines slope upward everywhere — but the gap between Chad at 44% and Colombia at 95% persists.</p>
+<div id="chart" style="position:relative;"></div>
+<div class="tooltip" id="tip"></div>
+<p class="source">Source: World Bank SE.ADT.LITR.MA.ZS</p>
+<script>
+// Data from notebook viz-513.py — do not modify
+const data = [{"n":"Chad","a":18.3,"b":44.5,"yr_b":2019},{"n":"Burkina Faso","a":19.6,"b":48.7,"yr_b":2023},{"n":"Benin","a":39.9,"b":62.6,"yr_b":2022},{"n":"Burundi","a":48.2,"b":77.9,"yr_b":2020},{"n":"Bangladesh","a":44.3,"b":81.4,"yr_b":2022},{"n":"India","a":61.6,"b":85.7,"yr_b":2024},{"n":"Belize","a":70.3,"b":87.9,"yr_b":2022},{"n":"Gabon","a":79.4,"b":90.8,"yr_b":2021},{"n":"El Salvador","a":77.4,"b":91.6,"yr_b":2024},{"n":"Cabo Verde","a":74.8,"b":92.9,"yr_b":2024},{"n":"Iran, Islamic Rep.","a":74.3,"b":93.0,"yr_b":2024},{"n":"Ecuador","a":90.5,"b":94.5,"yr_b":2024},{"n":"Colombia","a":91.0,"b":95.0,"yr_b":2024},{"n":"Brunei Darussalam","a":92.4,"b":96.9,"yr_b":2021}];
+
+const W = 700, H = 500;
+const pad = { left: 160, right: 145, top: 30, bottom: 20 };
+const minV = 15, maxV = 100;
+const scale = v => pad.top + (maxV - v) / (maxV - minV) * (H - pad.top - pad.bottom);
+
+const mkEl = (tag, attrs) => {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+};
+
+const svg = mkEl("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%" });
+svg.style.maxWidth = W + "px";
+
+// Column headers
+[{ x: pad.left, t: "1990" }, { x: W - pad.right, t: "Latest" }].forEach(h => {
+  const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+  t.setAttribute("x", h.x); t.setAttribute("y", pad.top - 10);
+  t.setAttribute("text-anchor", "middle");
+  t.setAttribute("font-family", "'JetBrains Mono', monospace");
+  t.setAttribute("font-size", "10"); t.setAttribute("fill", "#7A786F");
+  t.textContent = h.t;
+  svg.appendChild(t);
+});
+
+// Reference line at 80% and 50%
+[80, 50].forEach(ref => {
+  const y = scale(ref);
+  svg.appendChild(mkEl("line", { x1: pad.left, y1: y, x2: W - pad.right, y2: y,
+    stroke: "#C2C0B5", "stroke-dasharray": "3,3", "stroke-width": "0.6" }));
+  const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+  t.setAttribute("x", pad.left + 4); t.setAttribute("y", y - 3);
+  t.setAttribute("font-size", "8"); t.setAttribute("fill", "#9A9891");
+  t.setAttribute("font-family", "'JetBrains Mono', monospace");
+  t.textContent = `${ref}%`;
+  svg.appendChild(t);
+});
+
+function colorForRate(v) {
+  if (v < 50) return "#EA5E33";
+  if (v < 70) return "#F29A44";
+  if (v < 85) return "#C49A45";
+  return "#5B9E78";
+}
+
+function resolveCollisions(items, minGap) {
+  const sorted = items.slice().sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 30; pass++) {
+    let moved = false;
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i].y - sorted[i - 1].y;
+      if (gap < minGap) {
+        const shift = (minGap - gap) / 2;
+        sorted[i - 1].y = Math.max(pad.top + 4, sorted[i - 1].y - shift);
+        sorted[i].y = Math.min(H - pad.bottom - 4, sorted[i].y + shift);
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  return sorted;
+}
+
+const x1 = pad.left + 4, x2 = W - pad.right - 4;
+const leftLabels = data.map(d => ({ d, y: scale(d.a), origY: scale(d.a) }));
+const rightLabels = data.map(d => ({ d, y: scale(d.b), origY: scale(d.b) }));
+resolveCollisions(leftLabels, 12.5);
+resolveCollisions(rightLabels, 12.5);
+
+const rows = [];
+data.forEach((d, i) => {
+  const col = colorForRate(d.b);
+  const ya = scale(d.a), yb = scale(d.b);
+  const g = mkEl("g", {});
+
+  const line = mkEl("line", { x1, y1: ya, x2, y2: yb, stroke: col, "stroke-width": "1.5", opacity: "0.8" });
+  g.appendChild(line);
+
+  [{ x: x1, y: ya }, { x: x2, y: yb }].forEach(p => {
+    g.appendChild(mkEl("circle", { cx: p.x, cy: p.y, r: "3", fill: col }));
+  });
+
+  const ll = leftLabels.find(l => l.d === d);
+  const nameShort = d.n.replace("Iran, Islamic Rep.", "Iran").replace("Brunei Darussalam", "Brunei").replace("El Salvador", "El Salvador");
+  if (Math.abs(ll.y - ll.origY) > 1) {
+    g.appendChild(mkEl("line", { x1: x1 - 4, y1: ya, x2: x1 - 4, y2: ll.y,
+      stroke: col, "stroke-width": "0.4", opacity: "0.4" }));
+  }
+  const lt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+  lt.setAttribute("x", x1 - 8); lt.setAttribute("y", ll.y + 3.5);
+  lt.setAttribute("text-anchor", "end"); lt.setAttribute("font-size", "9.5");
+  lt.setAttribute("fill", "#2B2A27"); lt.setAttribute("font-family", "'Inter', sans-serif");
+  lt.textContent = `${nameShort}  ${d.a}%`;
+  g.appendChild(lt);
+
+  const rl = rightLabels.find(l => l.d === d);
+  if (Math.abs(rl.y - rl.origY) > 1) {
+    g.appendChild(mkEl("line", { x1: x2 + 4, y1: yb, x2: x2 + 4, y2: rl.y,
+      stroke: col, "stroke-width": "0.4", opacity: "0.4" }));
+  }
+  const rt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+  rt.setAttribute("x", x2 + 8); rt.setAttribute("y", rl.y + 3.5);
+  rt.setAttribute("text-anchor", "start"); rt.setAttribute("font-size", "9.5");
+  rt.setAttribute("fill", "#2B2A27"); rt.setAttribute("font-family", "'JetBrains Mono', monospace");
+  rt.textContent = `${d.b}%  (${d.yr_b})`;
+  g.appendChild(rt);
+
+  const hit = mkEl("line", { x1, y1: ya, x2, y2: yb, stroke: "transparent", "stroke-width": "14" });
+  hit.style.cursor = "pointer";
+  g.appendChild(hit);
+
+  svg.appendChild(g);
+  rows.push({ g, line, d });
+});
+
+document.getElementById("chart").appendChild(svg);
+
+const tip = document.getElementById("tip");
+let activeIdx = -1;
+
+function highlight(idx) {
+  if (idx === activeIdx) return;
+  activeIdx = idx;
+  rows.forEach((row, i) => {
+    if (idx === -1) { row.g.style.opacity = "1"; row.line.setAttribute("stroke-width", "1.5"); }
+    else if (i === idx) { row.g.style.opacity = "1"; row.line.setAttribute("stroke-width", "3"); }
+    else { row.g.style.opacity = "0.12"; }
+  });
+}
+
+svg.addEventListener("mousemove", e => {
+  const rect = svg.getBoundingClientRect();
+  const sx = (e.clientX - rect.left) * (W / rect.width);
+  const sy = (e.clientY - rect.top) * (H / rect.height);
+  const t = Math.max(0, Math.min(1, (sx - x1) / (x2 - x1)));
+
+  let best = -1, bestDist = 20;
+  rows.forEach((row, i) => {
+    const lineY = scale(row.d.a) + (scale(row.d.b) - scale(row.d.a)) * t;
+    if (Math.abs(sy - lineY) < bestDist) { bestDist = Math.abs(sy - lineY); best = i; }
+  });
+
+  highlight(best);
+  if (best >= 0) {
+    const d = rows[best].d;
+    const nameShort = d.n.replace("Iran, Islamic Rep.", "Iran");
+    tip.textContent = `${nameShort}: 1990=${d.a}% → ${d.yr_b}=${d.b}% (+${(d.b - d.a).toFixed(1)} pp)`;
+    tip.style.opacity = "1";
+    tip.style.left = (e.clientX + 12) + "px";
+    tip.style.top = (e.clientY - 20) + "px";
+  } else { tip.style.opacity = "0"; }
+});
+
+svg.addEventListener("mouseleave", () => { highlight(-1); tip.style.opacity = "0"; });
+</script>
+</body>
+</html>
